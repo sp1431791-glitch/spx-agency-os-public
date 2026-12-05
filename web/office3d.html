@@ -28,7 +28,7 @@
 <body>
 <canvas id="c"></canvas>
 <div id="hud"><h1>SPX Office - Live 3D</h1><div class="counts" id="counts">loading...</div></div>
-<div id="legend"><span class="dot" style="background:#3ddc84"></span>working<span class="dot" style="background:#3b82f6"></span>idle<span class="dot" style="background:#f59e0b"></span>review<span class="dot" style="background:#64748b"></span>offline<span class="dot" style="background:#ef4444"></span>blocked</div>
+<div id="legend"><span class="dot" style="background:#3ddc84"></span>working<span class="dot" style="background:#3b82f6"></span>idle<span class="dot" style="background:#93c5fd"></span>review<span class="dot" style="background:#64748b"></span>offline<span class="dot" style="background:#ef4444"></span>blocked</div>
 <div id="toast"><span class="x" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="this.parentElement.style.display='none'">x</span><h2 id="tname"></h2><div class="role" id="trole"></div><div class="st" id="tstate"></div><div class="dt" id="tdetail"></div></div>
 <div id="load"><div>Building the office...</div><div id="bar"><div id="barfill"></div></div><div id="loadmsg" style="font-size:11px">loading models</div></div>
 <div id="fallback"><a href="office25d.html">2.5D version</a></div>
@@ -41,7 +41,7 @@ import {clone as skClone} from '/vendor/utils/SkeletonUtils.js';
 
 const CHARS = ['character-male-a','character-male-b','character-male-c','character-male-d','character-male-e','character-male-f','character-male-g','character-female-a','character-female-b','character-female-c','character-female-d','character-female-e','character-female-f','character-worker'];
 const FURN = ['desk','chairDesk','computerScreen','computerKeyboard','rugRectangle','pottedPlant','lampRoundFloor','loungeSofa','table','bookcaseClosedWide'];
-const DEPT_COLORS = {build:0x3b82f6,qa:0x8b5cf6,growth:0x10b981,research:0xf59e0b,ops:0xec4899,finance:0x14b8a6,sales:0xf97316,other:0x64748b};
+const DEPT_COLORS = {build:0x3b82f6,qa:0x60a5fa,growth:0x10b981,research:0x93c5fd,ops:0x38bdf8,finance:0x14b8a6,sales:0x2563eb,other:0x64748b};
 
 const canvas = document.getElementById('c');
 const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
@@ -147,7 +147,7 @@ const raycaster = new THREE.Raycaster(); const pointer = new THREE.Vector2();
 function stateColor(s){
   s = (s||'').toLowerCase();
   if(/work|busy|doing|run/.test(s)) return 0x3ddc84;
-  if(/review/.test(s)) return 0xf59e0b;
+  if(/review/.test(s)) return 0x93c5fd;
   if(/error|block|fail|stuck/.test(s)) return 0xef4444;
   if(/idle|ready|online|awake|wait/.test(s)) return 0x3b82f6;
   return 0x64748b;
@@ -257,7 +257,7 @@ function refreshStates(states){
     a.detail = st.detail || '';
     const col = stateColor(a.state);
     a.dot.material.color.setHex(col);
-    if(col===0x3ddc84) w++; else if(col===0xef4444) b++; else if(col===0x3b82f6) i++; else if(col===0xf59e0b) rv++; else o++;
+    if(col===0x3ddc84) w++; else if(col===0xef4444) b++; else if(col===0x3b82f6) i++; else if(col===0x93c5fd) rv++; else o++;
     if(a.screen) a.screen.traverse(m => { if(m.isMesh && /screen|display|monitor/i.test(m.name)) { m.material = m.material.clone(); m.material.emissive = new THREE.Color(col); m.material.emissiveIntensity = .5; }});
   });
   document.getElementById('counts').textContent = agents.length + ' agents - ' + w + ' working - ' + rv + ' in review - ' + i + ' idle - ' + o + ' offline' + (b? ' - '+b+' blocked':'');

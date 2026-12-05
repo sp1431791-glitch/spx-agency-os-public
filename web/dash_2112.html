@@ -48,10 +48,10 @@
             margin-bottom: 20px;
         }
         .accent {
-            color: #fb923c;
+            color: #60a5fa;
         }
-            .topbar h2, th { color: #fb923c; }
-        .sidebar h2 { color: #fb923c; }
+            .topbar h2, th { color: #60a5fa; }
+        .sidebar h2 { color: #60a5fa; }
     </style>
 <link rel="stylesheet" href="skin.css">
 </head>
@@ -110,7 +110,7 @@
             .catch(error => {
                 console.error('Error fetching tasks data:', error);
                 const taskCount = document.getElementById('task-count');
-                taskCount.innerText = 'Failed to load tasks data';
+                taskCount.innerText = 'No live task data on the public server (live state stays in the private sandbox).';
             });
 
         // Fetch roster data
