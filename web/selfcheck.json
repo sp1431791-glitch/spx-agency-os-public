@@ -1,0 +1,51 @@
+{
+ "ts": "2026-12-01 01:02:43",
+ "checks": [
+  {
+   "check": "dashboard server :8899",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "check": "stream/Jarvis :8898",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "check": "phone server :8897 (404 = alive)",
+   "ok": true,
+   "detail": "HTTP Error 404: Not Found"
+  },
+  {
+   "check": "worker heartbeat fresh (<120 s)",
+   "ok": true,
+   "detail": "age 4 s"
+  },
+  {
+   "check": "tasks.json readable",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "roster.json readable",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "approvals.json readable",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "kill switch file absent (phone link on)",
+   "ok": true,
+   "detail": "present = phone link is OFF"
+  },
+  {
+   "check": "audit log (created on the first decision)",
+   "ok": true,
+   "detail": "not created yet, no decision made"
+  }
+ ],
+ "ok": true
+}

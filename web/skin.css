@@ -1,0 +1,15 @@
+/* SPX shared skin: glass panels, soft depth, one type scale. Own CSS. */
+html body{background:radial-gradient(900px 560px at 6% 0,#12294dcc,transparent),#070b14 !important;color:#e4ecf8 !important;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif !important;line-height:1.45;-webkit-font-smoothing:antialiased}
+html body h1{font-size:22px;font-weight:650;letter-spacing:.01em;color:#f2f7ff !important}
+html body h2,html body h3{font-weight:600;color:#dbe8fa}
+html body .c,html body .p,html body .card,html body .dep,html body .st,html body .db,html body .kv,html body .item,html body .row,html body .role,html body .g>div,html body section{background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.03)) !important;border:1px solid rgba(255,255,255,.11) !important;border-radius:14px !important;box-shadow:0 8px 28px rgba(0,0,10,.32),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+html body table{border-collapse:separate;border-spacing:0}
+html body th{color:#8fb2d8 !important;font-weight:600;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.14) !important}
+html body td{border-bottom:1px solid rgba(255,255,255,.07) !important}
+html body tbody tr:hover td{background:rgba(59,130,246,.08)}
+html body button,html body input,html body select,html body textarea{background:rgba(255,255,255,.07) !important;border:1px solid rgba(255,255,255,.16) !important;border-radius:10px !important;color:#eef4ff !important}
+html body button:hover{border-color:#3b82f6 !important;box-shadow:0 0 0 2px rgba(59,130,246,.18)}
+html body a{color:#60a5fa}
+html body small,html body .m{color:#93a7c4 !important}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:6px}::-webkit-scrollbar-track{background:transparent}
+@media(max-width:700px){html body h1{font-size:19px}}

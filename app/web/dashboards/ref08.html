@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Agency Ops Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --bg:#070707;
+    --panel:#121212;
+    --text:#ededed;
+    --accent:#0ea5e9;
+    --radius:8px;
+    --sidebar-width:250px;
+    --top-height:60px;
+    --font:system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:var(--font);
+    background:var(--bg);
+    color:var(--text);
+    min-width:1200px;
+    display:flex;
+  }
+  a{color:var(--accent);text-decoration:none;}
+  .sidebar{
+    width:var(--sidebar-width);
+    background:var(--panel);
+    height:100vh;
+    padding:1rem;
+  }
+  .sidebar h2{font-size:1.2rem;margin-bottom:2rem;}
+  .topbar{
+    height:var(--top-height);
+    background:var(--panel);
+    line-height:var(--top-height);
+    padding:0 1rem;
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .content{
+    flex:1;
+    padding:1rem;
+  }
+  .card{
+    background:var(--panel);
+    border-radius:var(--radius);
+    padding:1rem;
+    margin-bottom:1rem;
+  }
+  .card h3{margin-bottom:.5rem;font-size:1.1rem;}
+  table{
+    width:100%;
+    border-collapse:collapse;
+  }
+  th,td{
+    padding:.5rem;
+    text-align:left;
+    border-bottom:1px solid #2a2a2a;
+  }
+  th{color:var(--accent);}
+  .empty{font-style:italic;color:#777;}
+</style>
+</head>
+<body>
+  <nav class="sidebar">
+    <h2>Dashboard</h2>
+    <ul>
+      <li><a href="#">Home</a></li>
+    </ul>
+  </nav>
+
+  <main style="flex:1; display:flex; flex-direction:column;">
+    <header class="topbar">
+      <div>Agency Ops</div>
+      <div id="date"></div>
+    </header>
+
+    <section class="content">
+      <!-- Counts -->
+      <div class="card" id="counts-card">
+        <h3>Live Counts</h3>
+        <div id="counts">Loading…</div>
+      </div>
+
+      <!-- Tasks -->
+      <div class="card" id="tasks-card">
+        <h3>Tasks</h3>
+        <div id="tasks-container">Loading…</div>
+      </div>
+
+      <!-- Roster -->
+      <div class="card" id="roster-card">
+        <h3>Team Roster</h3>
+        <div id="roster-container">Loading…</div>
+      </div>
+    </section>
+  </main>
+
+<script>
+  // Helper: truncate string to max length, keep whole words when possible
+  function truncate(str, max) {
+    if (str.length <= max) return str;
+    const cut = str.slice(0, max);
+    return cut.slice(0, cut.lastIndexOf(' ')) + '…';
+  }
+
+  // Populate date
+  document.getElementById('date').textContent = new Date().toLocaleDateString();
+
+  // Fetch data in parallel
+  Promise.allSettled([
+    fetch('/tasks.json').then(r=>r.ok? r.json(): Promise.reject('tasks fetch error')),
+    fetch('/roster.json').then(r=>r.ok? r.json(): Promise.reject('roster fetch error'))
+  ]).then(results=>{
+    const [tasksRes, rosterRes] = results;
+    // ----- Tasks -----
+    const tasksCard = document.getElementById('tasks-container');
+    if (tasksRes.status === 'fulfilled') {
+      const tasks = tasksRes.value.tasks || [];
+      // Build table
+      const table = document.createElement('table');
+      const thead = table.insertRow();
+      ['Title','Status','Role'].forEach(txt=>{ const th=document.createElement('th'); th.textContent=txt; thead.appendChild(th); });
+      tasks.forEach(t=>{
+        const row = table.insertRow();
+        const title = truncate(t.title||'',60);
+        row.insertCell().textContent = title;
+        row.insertCell().textContent = t.status||'';
+        row.insertCell().textContent = t.role||'';
+      });
+      tasksCard.textContent = ''; // clear loading
+      tasksCard.appendChild(table);
+    } else {
+      tasksCard.innerHTML = `<p class="empty">Unable to load tasks.</p>`;
+    }
+
+    // ----- Roster -----
+    const rosterCard = document.getElementById('roster-container');
+    if (rosterRes.status === 'fulfilled') {
+      const roster = rosterRes.value.roster || [];
+      // Group by department
+      const groups = {};
+      roster.forEach(p=>{
+        const dept = p.dept||'Other';
+        if (!groups[dept]) groups[dept]=[];
+        groups[dept].push(p.name||'');
+      });
+      // Render
+      rosterCard.textContent='';
+      for (const dept of Object.keys(groups).sort()){
+        const sec = document.createElement('section');
+        const h4 = document.createElement('h4');
+        h4.textContent = dept;
+        h4.style.color = 'var(--accent)';
+        sec.appendChild(h4);
+        const ul = document.createElement('ul');
+        groups[dept].forEach(name=>{
+          const li=document.createElement('li');
+          li.textContent=name;
+          ul.appendChild(li);
+        });
+        sec.appendChild(ul);
+        rosterCard.appendChild(sec);
+      }
+    } else {
+      rosterCard.innerHTML = `<p class="empty">Unable to load roster.</p>`;
+    }
+
+    // ----- Counts -----
+    const countsDiv = document.getElementById('counts');
+    const parts = [];
+    if (tasksRes.status==='fulfilled'){
+      const total = (tasksRes.value.tasks||[]).length;
+      parts.push(`${total} task${total===1?'':'s'}`);
+    }
+    if (rosterRes.status==='fulfilled'){
+      const total = (rosterRes.value.roster||[]).length;
+      parts.push(`${total} team member${total===1?'':'s'}`);
+    }
+    countsDiv.textContent = parts.length? parts.join(' • ') : 'No data available';
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SPX Gym OS</title>
+<style>
+  :root { --bg:#000000; --hi:#888; --hl:#000; --fg:#c7c9cc; --muted:#666; --err:#ff5555; --ok:#66ff66; }
+  html{font-size:62.5%;box-sizing:border-box;} *,*:before,*:after,::placeholder{box-sizing:border-box;}
+  body{margin:0;background:#000;color:#c7c9cc;font:1.3rem/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,sans-serif;overflow-x:hidden;}
+  a{text-decoration:none;color:#c7c9cc;}
+  h1,h2,h3{margin:.5rem 0 0;font-weight:400;letter-spacing:-0.02em;} .h1{font-size:1.8rem;font-family:monospace;}
+  .app-v{font-size:.7rem;color:#666;letter-spacing:1px;margin-bottom:1rem;opacity:.8;font-weight:700;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:4px;cursor:pointer;transition:background .15s ease;border:1px solid #333;padding:.5em 1em;min-width:3em;text-align:center;font-size:1rem;font-weight:600;text-transform:uppercase;}
+  .btn:active{transform:translateY(1px);}
+  .btn--primary, .btn--primary:focus{color:#000;background:#c7c9cc;}
+  .btn--outline{background:#000;color:#c7c9cc;transition:background .3s;}
+  .btn--outline:hover{background:#333;}
+  .tag{font-size:1.1em;color:#c7c9cc;width:3em;padding:0.2em 0;border-radius:20px;text-align:center;}
+  .tag-sm{background:#343638;padding:0.25em 0.4em;font-size:.8rem;border-radius:2px;vertical-align:middle;}
+  .tag-hl{background:#000;color:#888;border:1px solid #343638;}
+  .tag-fill{padding:0.2em 0.4em;font-size:.8rem;border-radius:2px;vertical-align:middle;margin-right:.25em;} .tag-fill--100{background:#66ff66;color:#000;} .tag-fill--0{background:#ffff66;color:#000;} .tag-fill--10{background:#ffff00;color:#000;}
+  .drop{position:absolute;top:0;right:0;width:0;height:0;border-style:solid;border-width:0 100px 100px;}
+  [click-to-edit] .content{min-height:1em;} {box-shadow:inset 0 -1px 0 #000;}
+  ::-webkit-input-placeholder{*color:#666;opacity:0.5;transition:font-weight .3s}::-webkit-input-placeholder:focus{font-weight:600} ::-moz-placeholder{-webkit-font-smoothing:antialiased}
+  [type=time][required]:invalid{background:#300;color:#800;}
+  .i__, i__::selection{background:#000;}
+  textarea, input, select{background:#000;border:none;outline:none;border-radius:none;width:15em;color:srgb(199.2,201.2,204);font:1.1rem/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,sans-serif;]:focus{box-shadow:inset 0 0 0 1px #c7c9cc;}::link{color:#888;}::visited{color:#c7c9cc;}
+  a input::placeholder{color:#666}
+  /* Layouts & Grid */
+  .grid{display:grid;grid-template-columns:1440px/250px;gap:0 1rem;animation:adjust 1s;animation-fill-mode:both;width:100%;height:100%;min-height:100vh;}
+  .grid @media(min-width : 1440px){width:calc(100% - 250px);height:calc(100% - 75px);}
+  .grid aside{width:1440px;padding-left:1rem;display:block;animation:adjust 1s;animation-fill-mode:both;gap:0.5rem;display:flex;flex-wrap:wrap;justify-content:flex-start;}
+  .grid main{padding-right:1rem;border-left:1px solid #343638;overflow-y:auto;flex-grow:1;}
+  .grid aside.net-trend-stat-top{width:25%;display:block;}
+  [data-val]{type:text;}
+  /* UI Components */
+  .tile{width:100%;background:#000;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.5);}
+  .tile .tile-head-color{background:#888;height:4px;position:absolute;top:0;left:0;width:100%;}
+  .tile-base{background:#000;border-left:1px solid #343638;border-right:1px solid #343638;border-bottom:1px solid #343638;border-radius:16px;}
+  .tile-header{border-radius:10px;position:relative;color:#fff;display:flex;} .tile-header{background:#343638;:hover{background:#fff;color:#000;}
+} .tile-header{padding:0 1em 0 1em;cursor:pointer;} .tile-header:target{background:#000}
+  [dir=rtl] .drop{right:1440px;left:auto;}
+  .tile-header svg{display:block;margin-left:auto;}
+  .tile-content{position:relative;display:inline-block;}
+  .tile-assets{background:oklch(0.95% 0.01% 0 /1);max-height:195px;min-width:250px;position:absolute;top:0;bottom:0;left:0;right:100%;font-size:0px;}
+  @container(sidebar .50px) .tile-assets{max-width:100%;max-height:none;}
+  @container(sidebar 438px) {
+    .tile-header{display:block!important;}
+    .tile-header-underline{border-bottom:1px solid #888!important;bottom：10px;}
+  }
+  .tile-body{font-size:12px;position:relative;width:100%;height:100%;top:0;right:0;overflow:auto;padding:16px 23px;transform:translateZ(0);}
+  .card{background:#000;border-radius:8px;}
+  .card hr{background:linear-gradient(to bottom,#343638 0,#c7c9cc 50%);height:2px;opacity:1;border-style:solid;margin:calc(0.5rem - 1px) rgba(52,54,56/.2);}
+  .card hr:last-child{margin-bottom:0.5rem}
+  .card h2{line-height:5rem;letter-spacing:-0.01em;margin:0;}
+  
+  /* Status Bar */
+ .bar{width:100%;height:4px;background:#000;overflow:hidden;} .bar__fill{background:#888;height:4px;transition:background timing} .bar__indicator{width:100%;height:100%;}
+  /* Table Styles */
+  .table-cell-text{max-width:250px;white-space:nowrap;word-break:normal;}
+  .table-body{border-right:1px solid rgba(52,54,56/.2);}
+  .feedback.ok{background:#000;color:#66ff66;}
+  .feedback.err{background:#000;color:#ff5555;}
+  .overlay{position:fixed;top:0;left:0;bottom:0;right:0;background:#000;z-index:9999;opacity:0;transition:opacity .25s;}
+  .overlay.show{opacity:1;}
+  .overlay-content{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:90%;max-width:1440px;}
+  .modal{background:#000;display:inline-block;width:1440px;position:relative;overflow:hidden;}
+  .modal__form{width:100%;margin:3rem auto;position:relative;}
+  .modal__close{border-radius:50%;box-shadow:0 3px 8px 0 rgba(0,0,0,.4);border:1px solid #888;cursor:pointer;height:20px;line-height:20px;position:absolute;right:1em;top:1em;width:20px;top:20px;}
+  .modal__form-controls{display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:1rem;}
+  .modal__form-controls>*{flex:1 0 1280px;}
+  .modal__notes, .modal__info{font-size:.8em;color:#666;max-width:95%;}
+
+*:focus-visible{outline:2px solid #5eead4!important;outline-offset:2px}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div data-val class="bar"><div class="bar__fill"><div class="bar__indicator"></div></div></div>
+<div class="drop"></div>
+<div class="grid">
+  <aside data-val>"Gym Ops"><button class="tile--nav">Attendance</button><button class="tile--nav">Classes</button><button class="tile--nav">Payments</button></aside>
+  <main>
+    <div class="overlay" id="overlay"><div class="overlay-content"><div class="modal"><div class="modal__form" id="modal-form"></div><button type="button" class="modal__close" style="position:absolute;top:1em;right:1em;border-radius:50%;background:#000;border:1px solid #888;cursor:pointer;	width:50px;height:50px;font-size:32px;line-height:50px;" onclick="SPX.hero.close()">&times;</button></div></div></div>
+    <div class="card" id="app-root"></div>
+    <p class="feedback" id="feedback" style="display:none;"></p>
+  </main>
+</div>
+<script>
+// src=spxdb.js
+window.SPX = (function(){
+  const _db = {
+    members: [],
+    classes: {}, // id -> { ... }
+    staff: [],
+    payments: [],
+    attendance: []
+  };
+  
+  const _id = (prefix='') => `${prefix}-${Math.round(Math.random()*1000000)}`.substr(-6);
+  const _get = (key, id) => { const v = _db[key]; return id ? v.filter(o=>o.id===id)[0] || null : v; };
+  const _list = (key) => _db[key] || [];
+  const _add = (key, obj) => { _db[key].push(obj); return obj.id; };
+  const _del = (key, id) => { const v = _db[key]; if(!v.length)return; const idx = v.findIndex(o=>o.id===id); if(idx > -1) _db[key].splice(idx,1); };
+  const _update = (key, obj) => { 
+     const list = _db[key] || [];
+     const idx = list.findIndex(o=>o.id===obj.id);
+     if(idx > -1) list[idx] = {...list[idx], ...obj}; // shallow merge
+  };
+  
+  return {
+    init: () => {
+      // Seed Data (Demo)
+      _db.members = [{id:'m-1',name:'Alex',phone:'555-01'}, {id:'m-2',name:'Sam',phone:'555-02'}, {id:'m-3',name:'Dana',phone:'555-03'}];
+      _add('staff', {id:'s-1', name:'Mike', role:'Trainer'});
+      _add('payments', {id:'p-1', memberId:'m-1', amount:50, method:'UPI', date:'2023-10-01', note: 'Insta-pay'});
+      _add('attendance', {id:'a-1', memberId:'m-1', ts:'2023-10-05 08:00'});
+      
+      // Render logic
+      const w = window;
+      const $ = (sel) => document.querySelector(sel);
+      
+      const render = () => {
+        document.documentElement.style.setProperty('--bg', '#000');
+        document.documentElement.style.setProperty('--fg', '#c7c9cc');
+        document.documentElement.style.setProperty('--hl', '#343638');
+        const root = $('#app-root');
+        root.innerHTML = ''; // Reset
+        
+        // Nav State
+        const tab = $('#overlay');
+        const att = $('#app-root');
+        
+        // Tabs Logic
+        const nt = (t) => $('.tile--nav[style]').first().innerText;
+        $('.tile--nav').forEach(b => b.style.display = 'none'); // reset
+        
+        // Render Sections
+        function att() {
+          const all = _list('attendance');
+          const today = new Date().toISOString().slice(0,10);
+          const todays = all.filter(a => a.ts.startsWith(today));
+          const others = all.filter(a => !a.ts.startsWith(today)).slice(0,2);
+          
+          let d = `<p class="card__notes" style="font-style:italic;margin-top:1rem;opacity:.7;padding:.5rem 0 0 0;">Use current time. Tap body.</p>`;
+          
+          if(todays.length){
+            d += `<div class="tile"><div class="tile-content"><div class="tile-body" style="padding:1.5em 1.5em"><p>Today's List:</p>${todays.map(a=>`<span class="tag tag--100">${_get('members',a.memberId).name} <span class="tag--normal">[${a.ts}]</span></span>`).join(',')}</div></div></div>`;
+          }
+          
+          if(others.length){
+            d += `<p style="font-size:.9rem;margin-top:2rem;opacity:.8">Previous Days:</p><div class="tile"><div class="tile-content"><div class="tile-body" style="padding:1.5em 1.5em">${others.map(a=>`<span class="tag tag--normal">${_get('members',a.memberId).name} <span class="tag--normal">[${a.ts}]</span></span>`).join(',')}</div></div></div>`;
+          }
+          
+          // Check In Form
+          d += `<div class="card" style="margin-top:2rem">
+                  <h2 style="line-height:2;"><a type="text">Check In</a><button type="button" class="btn btn--outline" style="margin-left:1em" onclick="SPX.hero.open({members:_list('members')})">Open Member</button></h2>`;
+                  
+                  d += `<div class="card__form" style="border-radius:16px;margin:1rem 0"><div style="display:flex;gap:1rem"><button type="button" class="fill--normal" style="flex-grow:1;padding:.5em;background:#343638;justify-content:flex-start" onclick="SPX.hero.open({members:_list('members'),action:'member'})">Select Member</button></div></div>`;
+                  // Button logic handling the open
+                
+                  att.innerHTML = d;
+                }
+                
+                function cls() {
+                  const c = _list('classes');
+                  let html = `<div class="card" style="margin-top:2rem"><h2>Class Schedule</h2><div class="card__notes"><ul style="list-style:none;padding:0">`;
+                  c.forEach((x,i)=>{
+                    const t = _get('staff', x.trainerId);
+                    html += `<li><span style="width:10px;height:10px;display:inline-block;background:#888;margin-top:.5rem"></span><span class="tag tag--normal" style="margin-left:.5em">${x.title}</span> <small style="margin-left:1rem;color:#888">${t.name}</small> <span class="tag tag--normal">Cap: ${x.capacity}</span></li>`;
+                  });
+                  html += `</div></div>`;
+                  
+                  html += `<div class="modal__form" style="" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="SPX.hero.open({action:'class'})">Add Class</div>`;
+                  $('#overlay').style.display = 'block';
+                }
+                
+                function pay() {
+                  const p = _list('payments');
+                  let html = `<div class="card" style="margin-top:2rem"><h2>Member Payments</h2><div class="card__notes" style="font-size:2rem;font-weight:700">${p.reduce((a,b)=>a+b.amount,0).toFixed(2)} total</div><table class="table--normal" style="width:100%"><thead><tr><th>Member</th><th>Amount</th><th>Method</th></tr></thead><tbody>`;
+                  p.forEach(x=>{
+                    const m = _get('members',x.memberId);
+                    html += `<tr><td>${m?m.name:'<span style="color:#888">Unassigned</span>'}</td><td>${x.amount}</td><td>${x.method}</td></tr>`;
+                  });
+                  html += `</tbody></div>`;
+                  html += `<div class="modal__form" style="" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="SPX.hero.open({action:'payment'})">Record Payment</div>`;
+                  
+                  att.innerHTML = html;
+                }
+                
+                function nav() {
+                  const t = $('.tile--nav[style]').first(); // Currently active
+                  // hack for simplicity in single file
+                  const status = 'current:checked'; 
+                  if(!t) { $('.mobile-current').style.display = ''; }
+                  
+                  if(t) {
+                    t.onclick = function() { this.checked = !this.checked; }
+                  }
+                }
+                
+                // Basic State
+                document.body.style.opacity = '0';
+                setTimeout(()=>document.body.style.opacity = '1', 100);
+                att.innerHTML = `<div id="att-view"></div>`;
+                att.innerHTML = att();
+                
+                return () => {}; // cleanup
+              }
+              
+        // UI Event Listeners
+        const $ = (sel) => document.querySelector(sel);
+        $('.js-mobile-check').addEventListener('click', () => document.body.classList.toggle('show'));
+        
+      // Logic
+        window.SPX.hero = {
+          open: async (data={}) => {
+            const container = $('#app-overlay');
+            container.innerHTML = '';
+            const form = document.createElement('div');
+            form.className = 'card';
+            form.style.background = '#000';
+            form.style.padding = '1rem';
+            form.style.minWidth = '300px';
+            
+            let html = '';
+            
+            if(data.action === 'member') {
+              html = `<div class="card__notes" style="font-size:1.1rem">Select a member to check in.</div><div style="display:flex;gap:1rem;flex-wrap:wrap">`;
+              _db.members.forEach(m => 
+                html += `<div class="card__button" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="SPX.hero.check('${m.id}')" style="padding:.5rem;width:100px;height:50px;margin-bottom:10px;cursor:pointer;border-radius:4px;opacity:.5;background:#000;:hover{opacity:1}">Check In: ${m.name}</div>`
+              );
+              html += `</div>`;
+            } 
+            else if (data.action === 'class') {
+               html = `<div class="card__notes" style="font-size:1.1rem">Create new class. Set capacity carefully.</div><button class="card__button" style="width:100px;height:50px;padding-top:1rem" type="button" id="cls-save" onclick="SPX.hero.saveClass()">Save Class</button><button class="card__button" style="width:50px;height:50px;line-height:50px" type="button" onclick="SPX.hero.close()">X</button><br style="clear:both">`;
+            }
+            else if (data.action === 'payment') {
+               html = `<div class="card__notes" style="font-size:1.1rem">Record payment. Payment Gateway NOT connected (Simulated). <br><span style="font-size:0.8rem;color:#888">Show note: 'Payment gateway not connected'</span></div>`;
+            } 
+            
+            // Form Body
+            html += `<div class="joined__duration" style="display:flex;justify-content:space-between;margin-top:1rem"><a href="#" class="tag--btn" style="padding:.5rem .5rem">Close</a><a href="#" class="tag--close" style="padding:.5rem .5rem">Close</a></div>`;
+            
+            // Render Modal
+            const dl = document.createElement('div');
+            dl.className = 'card__dl';
+            dl.innerHTML = html;
+            $('#app-overlay').appendChild(dl);
+          },
+          check: async (id) => {
+             // Validate logic
+             // 1. Check if member exists (done)
+             // 2. Check if class conflict (simplified)
+             const m = _get('members', id);
+             const today = new Date().toISOString().slice(0,10);
+             const cls = _list('classes');
+             
+             // Check class conflict for today
+             let conflict = false;
+             for(let c of cls) {
+               // Check today's date is between start and end
+               if(c.start && c.start.includes(today) && (c.end && c.end.includes(today))) {
+                 if(c.stats[b.members] && c.stats[b.members] >= c.capacity) {
+                    // full logic
+                 }
+               }
+             }
+             
+             // Add logic placeholder
+             alert('Checking in ' + m.name);
+             return SPX.hero.close();
+          },
+          saveClass: () => {
+            alert('Class saved to SPXDB local memory.');
+          },
+          close: () => {
+            $('#app-overlay').innerHTML = '';
+          }
+        };
+        
+      // Init
+      SPX.hero.init();
+    }
+  }
+})();
+// Init Logic
+window.addEventListener('DOMContentLoaded', SPX.hero.init);
+</script>
+</body>
+</html>

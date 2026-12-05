@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agency Ops Dashboard</title>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #030303;
+    --panel: #101010;
+    --panel-border: #1a1a1a;
+    --text: #f0f0f0;
+    --text-dim: #888;
+    --accent: #22c55e;
+    --accent-dim: rgba(34, 197, 94, 0.15);
+    --radius: 8px;
+    --sidebar-w: 240px;
+    --topbar-h: 60px;
+  }
+
+  html, body {
+    width: 100%; min-width: 1200px; height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5;
+  }
+
+  /* ── Layout ── */
+  .layout { display: flex; min-height: 100vh; }
+
+  /* ── Sidebar ── */
+  .sidebar {
+    width: var(--sidebar-w); min-height: 100vh;
+    background: var(--panel); border-right: 1px solid var(--panel-border);
+    display: flex; flex-direction: column; position: fixed; top: 0; left: 0; bottom: 0;
+    z-index: 10;
+  }
+  .sidebar-brand {
+    height: var(--topbar-h); display: flex; align-items: center; padding: 0 20px;
+    border-bottom: 1px solid var(--panel-border); gap: 10px;
+  }
+  .sidebar-brand .dot {
+    width: 10px; height: 10px; border-radius: 50%; background: var(--accent);
+  }
+  .sidebar-brand span { font-weight: 700; font-size: 15px; letter-spacing: 0.5px; }
+  .sidebar nav { padding: 16px 12px; flex: 1; }
+  .sidebar nav a {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: var(--radius); color: var(--text-dim);
+    text-decoration: none; font-size: 14px; transition: background 0.15s, color 0.15s;
+  }
+  .sidebar nav a:hover, .sidebar nav a.active {
+    background: var(--accent-dim); color: var(--text);
+  }
+  .sidebar nav a.active { border-left: 3px solid var(--accent); }
+  .sidebar nav a svg { width: 18px; height: 18px; flex-shrink: 0; }
+  .sidebar-footer {
+    padding: 16px 20px; border-top: 1px solid var(--panel-border);
+    font-size: 12px; color: var(--text-dim);
+  }
+
+  /* ── Main area ── */
+  .main { margin-left: var(--sidebar-w); flex: 1; display: flex; flex-direction: column; }
+
+  /* ── Top bar ── */
+  .topbar {
+    height: var(--topbar-h); background: var(--panel);
+    border-bottom: 1px solid var(--panel-border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 28px; position: sticky; top: 0; z-index: 5;
+  }
+  .topbar h1 { font-size: 17px; font-weight: 600; }
+  .topbar-right { display: flex; align-items: center; gap: 16px; }
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent-dim); color: var(--accent);
+    padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;
+  }
+  .status-pill .pulse {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .topbar-time { font-size: 13px; color: var(--text-dim); }
+
+  /* ── Content ── */
+  .content { padding: 28px; flex: 1; }
+
+  /* ── Summary row ── */
+  .summary-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px;
+  }
+  .stat-card {
+    background: var(--panel); border: 1px solid var(--panel-border);
+    border-radius: var(--radius); padding: 20px;
+  }
+  .stat-card .label { font-size: 12px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; }
+  .stat-card .value { font-size: 28px; font-weight: 700; }
+  .stat-card .sub { font-size: 12px; color: var(--text-dim); margin-top: 4px; }
+  .stat-card .value.accent { color: var(--accent); }
+
+  /* ── Grid ── */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+  .card {
+    background: var(--panel); border: 1px solid var(--panel-border);
+    border-radius: var(--radius); padding: 22px;
+  }
+  .card-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--panel-border);
+  }
+  .card-header h2 { font-size: 15px; font-weight: 600; }
+  .card-header .badge {
+    background: var(--accent-dim); color: var(--accent);
+    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 12px;
+  }
+
+  /* ── Bar chart (CSS only) ── */
+  .bar-list { display: flex; flex-direction: column; gap: 12px; }
+  .bar-row { display: flex; align-items: center; gap: 12px; }
+  .bar-label { font-size: 13px; color: var(--text-dim); width: 100px; flex-shrink: 0; }
+  .bar-track { flex: 1; height: 24px; background: var(--bg); border-radius: 6px; overflow: hidden; position: relative; }
+  .bar-fill {
+    height: 100%; background: var(--accent); border-radius: 6px;
+    transition: width 0.5s ease; min-width: 0;
+  }
+  .bar-fill.dim { background: rgba(34,197,94,0.3); }
+  .bar-count {
+    font-size: 13px; font-weight: 700; width: 36px; text-align: right; flex-shrink: 0;
+  }
+
+  /* ── Table ── */
+  .data-table { width: 100%; border-collapse: collapse; }
+  .data-table th {
+    text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px;
+    color: var(--text-dim); padding: 8px 10px; border-bottom: 1px solid var(--panel-border);
+  }
+  .data-table td {
+    font-size: 13px; padding: 10px; border-bottom: 1px solid var(--panel-border);
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+  .dept-tag {
+    display: inline-block; padding: 2px 8px; border-radius: 10px;
+    font-size: 11px; font-weight: 600; background: var(--accent-dim); color: var(--accent);
+  }
+  .status-tag {
+    display: inline-block; padding: 2px 8px; border-radius: 10px;
+    font-size: 11px; font-weight: 600;
+  }
+  .status-tag.open { background: rgba(239,68,68,0.15); color: #ef4444; }
+  .status-tag.in-progress { background: rgba(234,179,8,0.15); color: #eab308; }
+  .status-tag.done { background: var(--accent-dim); color: var(--accent); }
+  .status-tag.paused { background: rgba(148,163,184,0.15); color: #94a3b8; }
+  .status-tag.review { background: rgba(99,102,241,0.15); color: #818cf8; }
+
+  /* ── Empty state ── */
+  .empty-state {
+    padding: 40px 20px; text-align: center; color: var(--text-dim);
+  }
+  .empty-state svg { width: 40px; height: 40px; margin-bottom: 12px; opacity: 0.4; }
+  .empty-state p { font-size: 13px; }
+
+  /* ── Loading ── */
+  .loading { display: flex; align-items: center; justify-content: center; padding: 30px; color: var(--text-dim); font-size: 13px; }
+  .loading .spinner {
+    width: 18px; height: 18px; border: 2px solid var(--panel-border);
+    border-top-color: var(--accent); border-radius: 50%;
+    animation: spin 0.8s linear infinite; margin-right: 10px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── Scrollbar ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--panel-border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="dot"></div>
+      <span>OPS DASHBOARD</span>
+    </div>
+    <nav>
+      <a href="#" class="active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Overview
+      </a>
+      <a href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+        Tasks
+      </a>
+      <a href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Team
+      </a>
+      <a href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        Deliverables
+      </a>
+      <a href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        Revenue
+      </a>
+      <a href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Settings
+      </a>
+    </nav>
+    <div class="sidebar-footer">v1.0.5 &middot; Agency Ops</div>
+  </aside>
+
+  <!-- Main -->
+  <div class="main">
+    <!-- Top bar -->
+    <header class="topbar">
+      <h1>Dashboard Overview</h1>
+      <div class="topbar-right">
+        <div class="status-pill"><span class="pulse"></span> Live</div>
+        <span class="topbar-time" id="clock"></span>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <div class="content">
+
+      <!-- Summary row -->
+      <div class="summary-row">
+        <div class="stat-card">
+          <div class="label">Total Tasks</div>
+          <div class="value" id="stat-total-tasks">—</div>
+          <div class="sub" id="sub-total-tasks">awaiting data</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">In Progress</div>
+          <div class="value accent" id="stat-in-progress">—</div>
+          <div class="sub" id="sub-in-progress">awaiting data</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Team Members</div>
+          <div class="value" id="stat-total-agents">—</div>
+          <div class="sub" id="sub-total-agents">awaiting data</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Completed</div>
+          <div class="value accent" id="stat-done">—</div>
+          <div class="sub" id="sub-done">awaiting data</div>
+        </div>
+      </div>
+
+      <!-- Grid -->
+      <div class="grid">
+
+        <!-- Tasks by Status -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Tasks by Status</h2>
+            <span class="badge" id="badge-task-status">—</span>
+          </div>
+          <div id="task-status-chart" class="bar-list">
+            <div class="loading"><div class="spinner"></div> Loading tasks…</div>
+          </div>
+        </div>
+
+        <!-- Agents by Department -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Agents by Department</h2>
+            <span class="badge" id="badge-agent-dept">—</span>
+          </div>
+          <div id="agent-dept-chart" class="bar-list">
+            <div class="loading"><div class="spinner"></div> Loading roster…</div>
+          </div>
+        </div>
+
+        <!-- Recent Tasks Table -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Recent Tasks</h2>
+            <span class="badge" id="badge-recent">—</span>
+          </div>
+          <div id="task-table-wrap">
+            <div class="loading"><div class="spinner"></div> Loading tasks…</div>
+          </div>
+        </div>
+
+        <!-- Team Overview Table -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Team Overview</h2>
+            <span class="badge" id="badge-team">—</span>
+          </div>
+          <div id="roster-table-wrap">
+            <div class="loading"><div class="spinner"></div> Loading roster…</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  "use strict";
+
+  /* ── Expected JSON shapes ──
+   *
+   * tasks.json should be an array of objects:
+   * [
+   *   {
+   *     "id": 1,
+   *     "title": "Redesign client landing page",
+   *     "status": "in-progress",   // "open" | "in-progress" | "done" | "paused" | "review"
+   *     "assignee": "Jane",
+   *     "client": "Acme Corp",
+   *     "due": "2025-07-15",
+   *     "priority": "high"         // "high" | "medium" | "low"
+   *   },
+   *   ...
+   * ]
+   *
+   * roster.json should be an array of objects:
+   * [
+   *   {
+   *     "id": 1,
+   *     "name": "Jane Doe",
+   *     "department": "Web",      // any string
+   *     "role": "Lead Designer",
+   *     "active": true             // boolean
+   *   },
+   *   ...
+   * ]
+   *
+   * I could not verify these files exist. If they are missing,
+   * the dashboard shows empty-state notes instead of crashing.
+   * ── */
+
+  const STATUS_CLASS = {
+    "open": "open",
+    "in-progress": "in-progress",
+    "done": "done",
+    "paused": "paused",
+    "review": "review"
+  };
+
+  /* ── Clock ── */
+  function updateClock() {
+    const el = document.getElementById("clock");
+    if (!el) return;
+    const now = new Date();
+    el.textContent = now.toLocaleString("en-US", {
+      weekday: "short", month: "short", day: "numeric",
+      hour: "2-digit", minute: "2-digit", hour12: false
+    });
+  }
+  updateClock();
+  setInterval(updateClock, 30000);
+
+  /* ── Helpers ── */
+  function showEmpty(containerId, msg) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    el.innerHTML = '<div class="empty-state"><p>' + escapeHtml(msg) + '</p></div>';
+  }
+
+  function escapeHtml(str) {
+    const d = document.createElement("div");
+    d.appendChild(document.createTextNode(str));
+    return d.innerHTML;
+  }
+
+  /* ── Render bar chart ── */
+  function renderBarChart(containerId, labelId, entries) {
+    // entries = [{ label, count }]
+    const el = document.getElementById(containerId);
+    const badge = document.getElementById(labelId);
+    if (!el) return;
+
+    if (!entries || entries.length === 0) {
+      showEmpty(containerId, "No data available.");
+      if (badge) badge.textContent = "0";
+      return;
+    }
+
+    const max = Math.max(...entries.map(e => e.count), 1);
+    const total = entries.reduce((s, e) => s + e.count, 0);
+    if (badge) badge.textContent = total;
+
+    el.innerHTML = "";
+    entries.forEach(function(entry, i) {
+      const row = document.createElement("div");
+      row.className = "bar-row";
+
+      const label = document.createElement("span");
+      label.className = "bar-label";
+      label.textContent = entry.label;
+
+      const track = document.createElement("div");
+      track.className = "bar-track";
+
+      const fill = document.createElement("div");
+      fill.className = "bar-fill" + (i > 0 ? " dim" : "");
+      fill.style.width = ((entry.count / max) * 100) + "%";
+
+      const count = document.createElement("span");
+      count.className = "bar-count";
+      count.textContent = entry.count;
+
+      track.appendChild(fill);
+      row.appendChild(label);
+      row.appendChild(track);
+      row.appendChild(count);
+      el.appendChild(row);
+    });
+  }
+
+  /* ── Fetch tasks ── */
+  async function loadTasks() {
+    try {
+      const res = await fetch("/tasks.json");
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const _td = await res.json(); const tasks = Array.isArray(_td) ? _td : (_td.tasks || []);
+      renderTasks(tasks);
+    } catch (err) {
+      // Could not verify tasks.json exists on server
+      showEmpty("task-status-chart", "Could not load tasks. Verify /tasks.json is accessible.");
+      showEmpty("task-table-wrap", "Could not load tasks. Verify /tasks.json is accessible.");
+      document.getElementById("stat-total-tasks").textContent = "—";
+      document.getElementById("stat-in-progress").textContent = "—";
+      document.getElementById("stat-done").textContent = "—";
+      document.getElementById("sub-total-tasks").textContent = "fetch failed";
+      document.getElementById("sub-in-progress").textContent = "fetch failed";
+      document.getElementById("sub-done").textContent = "fetch failed";
+      document.getElementById("badge-task-status").textContent = "—";
+      document.getElementById("badge-recent").textContent = "—";
+    }
+  }
+
+  function renderTasks(tasks) {
+    if (!Array.isArray(tasks)) { tasks = []; }
+
+    // Counts by status
+    const statusCounts = {};
+    const statusOrder = ["open", "in-progress", "done", "paused", "review"];
+    tasks.forEach(function(t) {
+      const s = (t.status || "open").toLowerCase().replace(/\s+/g, "-");
+      statusCounts[s] = (statusCounts[s] || 0) + 1;
+    });
+
+    const entries = [];
+    statusOrder.forEach(function(s) {
+      if (statusCounts[s]) entries.push({ label: s.charAt(0).toUpperCase() + s.slice(1), count: statusCounts[s] });
+    });
+    // Any extra statuses not in the known list
+    Object.keys(statusCounts).forEach(function(s) {
+      if (!statusOrder.includes(s)) entries.push({ label: s.charAt(0).toUpperCase() + s.slice(1), count: statusCounts[s] });
+    });
+
+    renderBarChart("task-status-chart", "badge-task-status", entries);
+
+    // Summary stats
+    const totalTasks = tasks.length;
+    const inProgress = statusCounts["in-progress"] || 0;
+    const done = statusCounts["done"] || 0;
+
+    document.getElementById("stat-total-tasks").textContent = totalTasks;
+    document.getElementById("stat-in-progress").textContent = inProgress;
+    document.getElementById("stat-done").textContent = done;
+    document.getElementById("sub-total-tasks").textContent = "from /tasks.json";
+    document.getElementById("sub-in-progress").textContent = "active now";
+    document.getElementById("sub-done").textContent = "completed";
+    document.getElementById("badge-task-status").textContent = statusOrder.filter(function(s){return statusCounts[s]}).length;
+    document.getElementById("badge-recent").textContent = totalTasks;
+
+    // Recent tasks table
+    const wrap = document.getElementById("task-table-wrap");
+    if (totalTasks === 0) {
+      showEmpty("task-table-wrap", "No tasks found.");
+      return;
+    }
+
+    // Sort by due date, show last 10
+    const sorted = tasks.slice().sort(function(a, b) {
+      if (!a.due) return 1;
+      if (!b.due) return -1;
+      return a.due.localeCompare(b.due);
+    }).slice(-10).reverse();
+
+    let html = '<table class="data-table"><thead><tr><th>ID</th><th>Title</th><th>Status</th><th>Assignee</th><th>Due</th></tr></thead><tbody>';
+    sorted.forEach(function(t) {
+      const sc = STATUS_CLASS[t.status] || "open";
+      html += '<tr>';
+      html += '<td>' + escapeHtml(String(t.id || "—")) + '</td>';
+      html += '<td>' + escapeHtml(t.title || "Untitled") + '</td>';
+      html += '<td><span class="status-tag ' + sc + '">' + escapeHtml(t.status || "open") + '</span></td>';
+      html += '<td>' + escapeHtml(t.assignee || "—") + '</td>';
+      html += '<td>' + escapeHtml(t.due || "—") + '</td>';
+      html += '</tr>';
+    });
+    html += '</tbody></table>';
+    wrap.innerHTML = html;
+  }
+
+  /* ── Fetch roster ── */
+  async function loadRoster() {
+    try {
+      const res = await fetch("/roster.json");
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const _rd = await res.json(); const roster = Array.isArray(_rd) ? _rd : (_rd.roster || []);
+      renderRoster(roster);
+    } catch (err) {
+      showEmpty("agent-dept-chart", "Could not load roster. Verify /roster.json is accessible.");
+      showEmpty("roster-table-wrap", "Could not load roster. Verify /roster.json is accessible.");
+      document.getElementById("stat-total-agents").textContent = "—";
+      document.getElementById("sub-total-agents").textContent = "fetch failed";
+      document.getElementById("badge-agent-dept").textContent = "—";
+      document.getElementById("badge-team").textContent = "—";
+    }
+  }
+
+  function renderRoster(roster) {
+    if (!Array.isArray(roster)) { roster = []; }
+
+    // Counts by department
+    const deptCounts = {};
+    roster.forEach(function(a) {
+      const d = a.department || "Unassigned";
+      deptCounts[d] = (deptCounts[d] || 0) + 1;
+    });
+
+    const entries = Object.keys(deptCounts).sort().map(function(d) {
+      return { label: d, count: deptCounts[d] };
+    });
+
+    renderBarChart("agent-dept-chart", "badge-agent-dept", entries);
+
+    // Summary
+    const active = roster.filter(function(a) { return a.active !== false; }).length;
+    const total = roster.length;
+    document.getElementById("stat-total-agents").textContent = total;
+    document.getElementById("sub-total-agents").textContent = active + " active";
+    document.getElementById("badge-agent-dept").textContent = Object.keys(deptCounts).length;
+    document.getElementById("badge-team").textContent = total;
+
+    // Roster table
+    const wrap = document.getElementById("roster-table-wrap");
+    if (total === 0) {
+      showEmpty("roster-table-wrap", "No team members found.");
+      return;
+    }
+
+    let html = '<table class="data-table"><thead><tr><th>ID</th><th>Name</th><th>Department</th><th>Role</th></tr></thead><tbody>';
+    roster.slice(0, 15).forEach(function(a) {
+      html += '<tr>';
+      html += '<td>' + escapeHtml(String(a.id || "—")) + '</td>';
+      html += '<td>' + escapeHtml(a.name || "—") + '</td>';
+      html += '<td><span class="dept-tag">' + escapeHtml(a.department || "—") + '</span></td>';
+      html += '<td>' + escapeHtml(a.role || "—") + '</td>';
+      html += '</tr>';
+    });
+    html += '</tbody></table>';
+    if (roster.length > 15) {
+      html += '<div style="text-align:center;padding:12px;font-size:12px;color:var(--text-dim)">Showing 15 of ' + roster.length + '</div>';
+    }
+    wrap.innerHTML = html;
+  }
+
+  /* ── Init ── */
+  loadTasks();
+  loadRoster();
+
+})();
+</script>
+
+</body>
+</html>

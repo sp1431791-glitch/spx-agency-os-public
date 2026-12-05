@@ -1,0 +1,2772 @@
+{
+ "source": "n8n-nodes-base + @n8n/n8n-nodes-langchain, both v3.4.1 (unpkg package.json node lists)",
+ "count": 461,
+ "nodes": [
+  {
+   "name": "TelegramSend",
+   "display": "Telegram Send",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "AwsSnsTrigger",
+   "display": "AWS Sns Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "ActiveCampaignTrigger",
+   "display": "Active Campaign Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "AcuitySchedulingTrigger",
+   "display": "Acuity Scheduling Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "AffinityTrigger",
+   "display": "Affinity Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "AgentDecisionTrigger",
+   "display": "Agent Decision Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "AirtableTrigger",
+   "display": "Airtable Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "AmqpTrigger",
+   "display": "Amqp Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "AsanaTrigger",
+   "display": "Asana Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "AutopilotTrigger",
+   "display": "Autopilot Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "BitbucketTrigger",
+   "display": "Bitbucket Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "BoxTrigger",
+   "display": "Box Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "BrevoTrigger",
+   "display": "Brevo Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "CalTrigger",
+   "display": "Cal Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "CalendlyTrigger",
+   "display": "Calendly Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "ChargebeeTrigger",
+   "display": "Chargebee Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "ClickUpTrigger",
+   "display": "Click Up Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "ClockifyTrigger",
+   "display": "Clockify Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "ConvertKitTrigger",
+   "display": "Convert Kit Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "CopperTrigger",
+   "display": "Copper Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "CurrentsTrigger",
+   "display": "Currents Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "CustomerIoTrigger",
+   "display": "Customer Io Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "DatabricksTrigger",
+   "display": "Databricks Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "E2eTestPollingTrigger",
+   "display": "E2e Test Polling Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "EmailReadImap",
+   "display": "Email Read IMAP",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "EmeliaTrigger",
+   "display": "Emelia Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "EventbriteTrigger",
+   "display": "Eventbrite Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "FacebookLeadAdsTrigger",
+   "display": "Facebook Lead Ads Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "FacebookTrigger",
+   "display": "Facebook Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "FigmaTrigger",
+   "display": "Figma Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "FlowTrigger",
+   "display": "Flow Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "FormIoTrigger",
+   "display": "Form Io Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "FormTrigger",
+   "display": "Form Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "FormstackTrigger",
+   "display": "Formstack Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "GetResponseTrigger",
+   "display": "Get Response Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "GithubTrigger",
+   "display": "Github Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "GitlabTrigger",
+   "display": "Gitlab Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "GumroadTrigger",
+   "display": "Gumroad Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "HelpScoutTrigger",
+   "display": "Help Scout Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "HubspotTrigger",
+   "display": "Hubspot Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "InvoiceNinjaTrigger",
+   "display": "Invoice Ninja Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "JiraTrigger",
+   "display": "Jira Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "JotFormTrigger",
+   "display": "Jot Form Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "KafkaTrigger",
+   "display": "Kafka Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "KeapTrigger",
+   "display": "Keap Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "KoBoToolboxTrigger",
+   "display": "Ko Bo Toolbox Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "LemlistTrigger",
+   "display": "Lemlist Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "LinearTrigger",
+   "display": "Linear Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "LocalFileTrigger",
+   "display": "Local File Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "LoneScaleTrigger",
+   "display": "Lone Scale Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "MailchimpTrigger",
+   "display": "Mailchimp Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "MailerLiteTrigger",
+   "display": "Mailer Lite Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "MailjetTrigger",
+   "display": "Mailjet Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "ManualTrigger",
+   "display": "Manual Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "MauticTrigger",
+   "display": "Mautic Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "MqttTrigger",
+   "display": "Mqtt Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "N8nTrigger",
+   "display": "N8n Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "NetlifyTrigger",
+   "display": "Netlify Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "NotionTrigger",
+   "display": "Notion Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "OnfleetTrigger",
+   "display": "Onfleet Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "PayPalTrigger",
+   "display": "Pay Pal Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "PipedriveTrigger",
+   "display": "Pipedrive Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "PostgresTrigger",
+   "display": "Postgres Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "PostmarkTrigger",
+   "display": "Postmark Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "PushcutTrigger",
+   "display": "Pushcut Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "RssFeedReadTrigger",
+   "display": "RSS Feed Read Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "RabbitMQTrigger",
+   "display": "Rabbit MQTrigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "RedisTrigger",
+   "display": "Redis Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "SalesforceTrigger",
+   "display": "Salesforce Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "ScheduleTrigger",
+   "display": "Schedule Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "SeaTableTrigger",
+   "display": "Sea Table Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "ShopifyTrigger",
+   "display": "Shopify Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "SimulateTrigger",
+   "display": "Simulate Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "SlackTrigger",
+   "display": "Slack Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "SseTrigger",
+   "display": "Sse Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "StravaTrigger",
+   "display": "Strava Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "StripeTrigger",
+   "display": "Stripe Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "SurveyMonkeyTrigger",
+   "display": "Survey Monkey Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "TaigaTrigger",
+   "display": "Taiga Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "TelegramTrigger",
+   "display": "Telegram Trigger",
+   "group": "Triggers",
+   "planned": true
+  },
+  {
+   "name": "TheHiveProjectTrigger",
+   "display": "The Hive Project Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "TheHiveTrigger",
+   "display": "The Hive Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "TogglTrigger",
+   "display": "Toggl Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "TrelloTrigger",
+   "display": "Trello Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "TwilioTrigger",
+   "display": "Twilio Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "TypeformTrigger",
+   "display": "Typeform Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "WebflowTrigger",
+   "display": "Webflow Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "Webhook",
+   "display": "Webhook",
+   "group": "Triggers",
+   "planned": true
+  },
+  {
+   "name": "WhatsAppTrigger",
+   "display": "Whats App Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "WiseTrigger",
+   "display": "Wise Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "WooCommerceTrigger",
+   "display": "Woo Commerce Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "WorkableTrigger",
+   "display": "Workable Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "WufooTrigger",
+   "display": "Wufoo Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "ZendeskTrigger",
+   "display": "Zendesk Trigger",
+   "group": "Triggers",
+   "planned": false
+  },
+  {
+   "name": "CompareDatasets",
+   "display": "Compare Datasets",
+   "group": "Flow logic",
+   "planned": false
+  },
+  {
+   "name": "DebugHelper",
+   "display": "Debug Helper",
+   "group": "Flow logic",
+   "planned": false
+  },
+  {
+   "name": "ErrorTrigger",
+   "display": "Error Trigger",
+   "group": "Flow logic",
+   "planned": false
+  },
+  {
+   "name": "Filter",
+   "display": "Filter",
+   "group": "Flow logic",
+   "planned": false
+  },
+  {
+   "name": "If",
+   "display": "If",
+   "group": "Flow logic",
+   "planned": false
+  },
+  {
+   "name": "Merge",
+   "display": "Merge",
+   "group": "Flow logic",
+   "planned": false
+  },
+  {
+   "name": "NoOp",
+   "display": "No Op",
+   "group": "Flow logic",
+   "planned": false
+  },
+  {
+   "name": "RespondToWebhook",
+   "display": "Respond To Webhook",
+   "group": "Flow logic",
+   "planned": false
+  },
+  {
+   "name": "Set",
+   "display": "Set",
+   "group": "Flow logic",
+   "planned": false
+  },
+  {
+   "name": "SplitInBatches",
+   "display": "Split In Batches",
+   "group": "Flow logic",
+   "planned": false
+  },
+  {
+   "name": "StopAndError",
+   "display": "Stop And Error",
+   "group": "Flow logic",
+   "planned": false
+  },
+  {
+   "name": "Switch",
+   "display": "Switch",
+   "group": "Flow logic",
+   "planned": false
+  },
+  {
+   "name": "Wait",
+   "display": "Wait",
+   "group": "Flow logic",
+   "planned": false
+  },
+  {
+   "name": "Code",
+   "display": "Code",
+   "group": "Data transform",
+   "planned": true
+  },
+  {
+   "name": "Compression",
+   "display": "Compression",
+   "group": "Data transform",
+   "planned": false
+  },
+  {
+   "name": "Crypto",
+   "display": "Crypto",
+   "group": "Data transform",
+   "planned": false
+  },
+  {
+   "name": "DateTime",
+   "display": "Date Time",
+   "group": "Data transform",
+   "planned": false
+  },
+  {
+   "name": "EditImage",
+   "display": "Edit Image",
+   "group": "Data transform",
+   "planned": false
+  },
+  {
+   "name": "Html",
+   "display": "HTML",
+   "group": "Data transform",
+   "planned": false
+  },
+  {
+   "name": "Markdown",
+   "display": "Markdown",
+   "group": "Data transform",
+   "planned": false
+  },
+  {
+   "name": "RenameKeys",
+   "display": "Rename Keys",
+   "group": "Data transform",
+   "planned": false
+  },
+  {
+   "name": "SpreadsheetFile",
+   "display": "Spreadsheet File",
+   "group": "Data transform",
+   "planned": false
+  },
+  {
+   "name": "Xml",
+   "display": "XML",
+   "group": "Data transform",
+   "planned": false
+  },
+  {
+   "name": "Agent",
+   "display": "Agent",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "AgentChannelApproval",
+   "display": "Agent Channel Approval",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "AgentDecisionResponse",
+   "display": "Agent Decision Response",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "AgentTool",
+   "display": "Agent Tool",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "Airtable",
+   "display": "Airtable",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "Airtop",
+   "display": "Airtop",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "AlibabaCloud",
+   "display": "Alibaba Cloud",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "Anthropic",
+   "display": "Anthropic",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "ChainLlm",
+   "display": "Chain LLM",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "ChainRetrievalQa",
+   "display": "Chain Retrieval QA",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "ChainSummarization",
+   "display": "Chain Summarization",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "Chat",
+   "display": "Chat",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "ChatHubVectorStorePGVector",
+   "display": "Chat Hub Vector Store PGVector",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "ChatHubVectorStorePinecone",
+   "display": "Chat Hub Vector Store Pinecone",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "ChatHubVectorStoreQdrant",
+   "display": "Chat Hub Vector Store Qdrant",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "ChatTrigger",
+   "display": "Chat Trigger",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "DatabricksAiAgent",
+   "display": "Databricks AI Agent",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "DocumentDefaultDataLoader",
+   "display": "Document Default Data Loader",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "EmbeddingsAwsBedrock",
+   "display": "Embeddings AWS Bedrock",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "EmbeddingsAzureOpenAi",
+   "display": "Embeddings Azure Open AI",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "EmbeddingsCohere",
+   "display": "Embeddings Cohere",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "EmbeddingsDatabricks",
+   "display": "Embeddings Databricks",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "EmbeddingsGoogleGemini",
+   "display": "Embeddings Google Gemini",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "EmbeddingsGoogleVertex",
+   "display": "Embeddings Google Vertex",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "EmbeddingsHuggingFaceInference",
+   "display": "Embeddings Hugging Face Inference",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "EmbeddingsLemonade",
+   "display": "Embeddings Lemonade",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "EmbeddingsMistralCloud",
+   "display": "Embeddings Mistral Cloud",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "EmbeddingsNvidia",
+   "display": "Embeddings Nvidia",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "EmbeddingsOllama",
+   "display": "Embeddings Ollama",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "EmbeddingsOpenAi",
+   "display": "Embeddings Open AI",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "EmbeddingsOracleDb",
+   "display": "Embeddings Oracle Db",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "GoogleGemini",
+   "display": "Google Gemini",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "Guardrails",
+   "display": "Guardrails",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "HumanticAi",
+   "display": "Humantic AI",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "InformationExtractor",
+   "display": "Information Extractor",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "JinaAi",
+   "display": "Jina AI",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "KoBoToolbox",
+   "display": "Ko Bo Toolbox",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "LmChatAwsBedrock",
+   "display": "Lm Chat AWS Bedrock",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "LmChatAlibabaCloud",
+   "display": "Lm Chat Alibaba Cloud",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "LmChatAnthropic",
+   "display": "Lm Chat Anthropic",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "LmChatAzureOpenAi",
+   "display": "Lm Chat Azure Open AI",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "LmChatCohere",
+   "display": "Lm Chat Cohere",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "LmChatCustomEndpoint",
+   "display": "Lm Chat Custom Endpoint",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "LmChatDatabricks",
+   "display": "Lm Chat Databricks",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "LmChatDeepSeek",
+   "display": "Lm Chat Deep Seek",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "LmChatGoogleGemini",
+   "display": "Lm Chat Google Gemini",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "LmChatGoogleVertex",
+   "display": "Lm Chat Google Vertex",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "LmChatGroq",
+   "display": "Lm Chat Groq",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "LmChatLemonade",
+   "display": "Lm Chat Lemonade",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "LmChatMinimax",
+   "display": "Lm Chat Minimax",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "LmChatMistralCloud",
+   "display": "Lm Chat Mistral Cloud",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "LmChatMoonshot",
+   "display": "Lm Chat Moonshot",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "LmChatNvidia",
+   "display": "Lm Chat Nvidia",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "LmChatOllama",
+   "display": "Lm Chat Ollama",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "LmChatOpenAi",
+   "display": "Lm Chat Open AI",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "LmChatOpenRouter",
+   "display": "Lm Chat Open Router",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "LmChatVercelAiGateway",
+   "display": "Lm Chat Vercel AI Gateway",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "LmChatXAiGrok",
+   "display": "Lm Chat XAi Grok",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "LmCohere",
+   "display": "Lm Cohere",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "LmLemonade",
+   "display": "Lm Lemonade",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "LmOllama",
+   "display": "Lm Ollama",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "LmOpenHuggingFaceInference",
+   "display": "Lm Open Hugging Face Inference",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "McpClient",
+   "display": "Mcp Client",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "McpClientTool",
+   "display": "Mcp Client Tool",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "McpRegistryClientTool",
+   "display": "Mcp Registry Client Tool",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "McpTrigger",
+   "display": "Mcp Trigger",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "MemoryBufferWindow",
+   "display": "Memory Buffer Window",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "MemoryLakebaseChat",
+   "display": "Memory Lakebase Chat",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "MemoryManager",
+   "display": "Memory Manager",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "MemoryMongoDbChat",
+   "display": "Memory Mongo Db Chat",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "MemoryPostgresChat",
+   "display": "Memory Postgres Chat",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "MemoryRedisChat",
+   "display": "Memory Redis Chat",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "MemoryXata",
+   "display": "Memory Xata",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "MessageAnAgent",
+   "display": "Message An Agent",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "MicrosoftAgent365Trigger",
+   "display": "Microsoft Agent365 Trigger",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "MiniMax",
+   "display": "Mini Max",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "MistralAi",
+   "display": "Mistral AI",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "ModelSelector",
+   "display": "Model Selector",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "Moonshot",
+   "display": "Moonshot",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "Ollama",
+   "display": "Ollama",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "OpenAi",
+   "display": "Open AI",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "OutputParserAutofixing",
+   "display": "Output Parser Autofixing",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "OutputParserItemList",
+   "display": "Output Parser Item List",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "OutputParserStructured",
+   "display": "Output Parser Structured",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "RerankerCohere",
+   "display": "Reranker Cohere",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "RetrieverContextualCompression",
+   "display": "Retriever Contextual Compression",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "RetrieverMultiQuery",
+   "display": "Retriever Multi Query",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "RetrieverVectorStore",
+   "display": "Retriever Vector Store",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "RetrieverWorkflow",
+   "display": "Retriever Workflow",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "SentimentAnalysis",
+   "display": "Sentiment Analysis",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "TextClassifier",
+   "display": "Text Classifier",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "TextSplitterCharacterTextSplitter",
+   "display": "Text Splitter Character Text Splitter",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "TextSplitterRecursiveCharacterTextSplitter",
+   "display": "Text Splitter Recursive Character Text Splitter",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "TextSplitterTokenSplitter",
+   "display": "Text Splitter Token Splitter",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "ToolCalculator",
+   "display": "Tool Calculator",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "ToolCode",
+   "display": "Tool Code",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "ToolExecutor",
+   "display": "Tool Executor",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "ToolSearXng",
+   "display": "Tool Sear Xng",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "ToolThink",
+   "display": "Tool Think",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "ToolVectorStore",
+   "display": "Tool Vector Store",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "ToolWikipedia",
+   "display": "Tool Wikipedia",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "ToolWolframAlpha",
+   "display": "Tool Wolfram Alpha",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "ToolWorkflow",
+   "display": "Tool Workflow",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "VectorStoreAzureAISearch",
+   "display": "Vector Store Azure AISearch",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "VectorStoreChromaDB",
+   "display": "Vector Store Chroma DB",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "VectorStoreDatabricks",
+   "display": "Vector Store Databricks",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "VectorStoreInMemory",
+   "display": "Vector Store In Memory",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "VectorStoreMilvus",
+   "display": "Vector Store Milvus",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "VectorStoreMongoDBAtlas",
+   "display": "Vector Store Mongo DBAtlas",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "VectorStoreOracleDB",
+   "display": "Vector Store Oracle DB",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "VectorStorePGVector",
+   "display": "Vector Store PGVector",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "VectorStorePinecone",
+   "display": "Vector Store Pinecone",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "VectorStoreQdrant",
+   "display": "Vector Store Qdrant",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "VectorStoreRedis",
+   "display": "Vector Store Redis",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "VectorStoreSupabase",
+   "display": "Vector Store Supabase",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "VectorStoreWeaviate",
+   "display": "Vector Store Weaviate",
+   "group": "AI & agents",
+   "planned": false
+  },
+  {
+   "name": "ApiTemplateIo",
+   "display": "API Template Io",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "AwsLambda",
+   "display": "AWS Lambda",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "AwsSns",
+   "display": "AWS Sns",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "ActionNetwork",
+   "display": "Action Network",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "ActiveCampaign",
+   "display": "Active Campaign",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Adalo",
+   "display": "Adalo",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Affinity",
+   "display": "Affinity",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "AgileCrm",
+   "display": "Agile CRM",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Amqp",
+   "display": "Amqp",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Asana",
+   "display": "Asana",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Autopilot",
+   "display": "Autopilot",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "BambooHr",
+   "display": "Bamboo Hr",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Bannerbear",
+   "display": "Bannerbear",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Baserow",
+   "display": "Baserow",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Beeminder",
+   "display": "Beeminder",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Bitly",
+   "display": "Bitly",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Bitwarden",
+   "display": "Bitwarden",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Box",
+   "display": "Box",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Brandfetch",
+   "display": "Brandfetch",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Brevo",
+   "display": "Brevo",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Bubble",
+   "display": "Bubble",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Chargebee",
+   "display": "Chargebee",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "CircleCi",
+   "display": "Circle Ci",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Clearbit",
+   "display": "Clearbit",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "ClickUp",
+   "display": "Click Up",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Clockify",
+   "display": "Clockify",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Cloudflare",
+   "display": "Cloudflare",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Cockpit",
+   "display": "Cockpit",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Coda",
+   "display": "Coda",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "CoinGecko",
+   "display": "Coin Gecko",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Confluence",
+   "display": "Confluence",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Contentful",
+   "display": "Contentful",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "ConvertKit",
+   "display": "Convert Kit",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Copper",
+   "display": "Copper",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Cortex",
+   "display": "Cortex",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "CrateDb",
+   "display": "Crate DB",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Currents",
+   "display": "Currents",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "CustomerIo",
+   "display": "Customer Io",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "DataTable",
+   "display": "Data Table",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Databricks",
+   "display": "Databricks",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "DeepL",
+   "display": "Deep L",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Demio",
+   "display": "Demio",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Dhl",
+   "display": "Dhl",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Discord",
+   "display": "Discord",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Discourse",
+   "display": "Discourse",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Disqus",
+   "display": "Disqus",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Drift",
+   "display": "Drift",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Dropbox",
+   "display": "Dropbox",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Dropcontact",
+   "display": "Dropcontact",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "DynamicCredentialCheck",
+   "display": "Dynamic Credential Check",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "E2eTest",
+   "display": "E2e Test",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "ERPNext",
+   "display": "ERPNext",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Egoi",
+   "display": "Egoi",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "EmailSend",
+   "display": "Email Send",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Emelia",
+   "display": "Emelia",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "ExecuteCommand",
+   "display": "Execute Command",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "ExecutionData",
+   "display": "Execution Data",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Ftp",
+   "display": "FTP",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "FacebookGraphApi",
+   "display": "Facebook Graph API",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "FileMaker",
+   "display": "File Maker",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Flow",
+   "display": "Flow",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Form",
+   "display": "Form",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Freshdesk",
+   "display": "Freshdesk",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Freshservice",
+   "display": "Freshservice",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "FreshworksCrm",
+   "display": "Freshworks CRM",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "GetResponse",
+   "display": "Get Response",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Ghost",
+   "display": "Ghost",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Git",
+   "display": "Git",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Github",
+   "display": "Github",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Gitlab",
+   "display": "Gitlab",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "GoToWebinar",
+   "display": "Go To Webinar",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Gong",
+   "display": "Gong",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Gotify",
+   "display": "Gotify",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Grafana",
+   "display": "Grafana",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "GraphQL",
+   "display": "Graph QL",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Grist",
+   "display": "Grist",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "HttpRequest",
+   "display": "HTTP Request",
+   "group": "Apps & services",
+   "planned": true
+  },
+  {
+   "name": "HackerNews",
+   "display": "Hacker News",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "HaloPSA",
+   "display": "Halo PSA",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Harvest",
+   "display": "Harvest",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "HelpScout",
+   "display": "Help Scout",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "HighLevel",
+   "display": "High Level",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "HomeAssistant",
+   "display": "Home Assistant",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Hubspot",
+   "display": "Hubspot",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Hunter",
+   "display": "Hunter",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Intercom",
+   "display": "Intercom",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "InvoiceNinja",
+   "display": "Invoice Ninja",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Iterable",
+   "display": "Iterable",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Jenkins",
+   "display": "Jenkins",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Jira",
+   "display": "Jira",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Jwt",
+   "display": "Jwt",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Kafka",
+   "display": "Kafka",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Keap",
+   "display": "Keap",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Ldap",
+   "display": "LDAP",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Lemlist",
+   "display": "Lemlist",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Line",
+   "display": "Line",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Linear",
+   "display": "Linear",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "LingvaNex",
+   "display": "Lingva Nex",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "LinkedIn",
+   "display": "Linked In",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "LoneScale",
+   "display": "Lone Scale",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Magento2",
+   "display": "Magento2",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Mailcheck",
+   "display": "Mailcheck",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Mailchimp",
+   "display": "Mailchimp",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "MailerLite",
+   "display": "Mailer Lite",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Mailgun",
+   "display": "Mailgun",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Mailjet",
+   "display": "Mailjet",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Mandrill",
+   "display": "Mandrill",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Marketstack",
+   "display": "Marketstack",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Matrix",
+   "display": "Matrix",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Mattermost",
+   "display": "Mattermost",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Mautic",
+   "display": "Mautic",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Medium",
+   "display": "Medium",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "MessageBird",
+   "display": "Message Bird",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Metabase",
+   "display": "Metabase",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Mindee",
+   "display": "Mindee",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Misp",
+   "display": "Misp",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Mocean",
+   "display": "Mocean",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "MondayCom",
+   "display": "Monday Com",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "MongoDb",
+   "display": "Mongo DB",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "MonicaCrm",
+   "display": "Monica CRM",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Mqtt",
+   "display": "Mqtt",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Msg91",
+   "display": "Msg91",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "MySql",
+   "display": "My SQL",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "N8n",
+   "display": "N8n",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "N8nTrainingCustomerDatastore",
+   "display": "N8n Training Customer Datastore",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "N8nTrainingCustomerMessenger",
+   "display": "N8n Training Customer Messenger",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Nasa",
+   "display": "Nasa",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Netlify",
+   "display": "Netlify",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "NextCloud",
+   "display": "Next Cloud",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "NocoDB",
+   "display": "Noco DB",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Notion",
+   "display": "Notion",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Npm",
+   "display": "Npm",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Odoo",
+   "display": "Odoo",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Okta",
+   "display": "Okta",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "OneSimpleApi",
+   "display": "One Simple API",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Onfleet",
+   "display": "Onfleet",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "OpenThesaurus",
+   "display": "Open Thesaurus",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "OpenWeatherMap",
+   "display": "Open Weather Map",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Oura",
+   "display": "Oura",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Paddle",
+   "display": "Paddle",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "PagerDuty",
+   "display": "Pager Duty",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "PayPal",
+   "display": "Pay Pal",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Peekalink",
+   "display": "Peekalink",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Perplexity",
+   "display": "Perplexity",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Phantombuster",
+   "display": "Phantombuster",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "PhilipsHue",
+   "display": "Philips Hue",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Pipedrive",
+   "display": "Pipedrive",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Plivo",
+   "display": "Plivo",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "PostBin",
+   "display": "Post Bin",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "PostHog",
+   "display": "Post Hog",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Postgres",
+   "display": "Postgres",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "ProfitWell",
+   "display": "Profit Well",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Pushbullet",
+   "display": "Pushbullet",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Pushcut",
+   "display": "Pushcut",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Pushover",
+   "display": "Pushover",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "QuestDb",
+   "display": "Quest DB",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "QuickBase",
+   "display": "Quick Base",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "QuickBooks",
+   "display": "Quick Books",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "QuickChart",
+   "display": "Quick Chart",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "RssFeedRead",
+   "display": "RSS Feed Read",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "RabbitMQ",
+   "display": "Rabbit MQ",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Raindrop",
+   "display": "Raindrop",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Reddit",
+   "display": "Reddit",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Redis",
+   "display": "Redis",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Rocketchat",
+   "display": "Rocketchat",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Rundeck",
+   "display": "Rundeck",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "S3",
+   "display": "S3",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Ssh",
+   "display": "SSH",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Salesforce",
+   "display": "Salesforce",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Salesmate",
+   "display": "Salesmate",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "SeaTable",
+   "display": "Sea Table",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "SecurityScorecard",
+   "display": "Security Scorecard",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Segment",
+   "display": "Segment",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "SendGrid",
+   "display": "Send Grid",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Sendy",
+   "display": "Sendy",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "SentryIo",
+   "display": "Sentry Io",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "ServiceNow",
+   "display": "Service Now",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Shopify",
+   "display": "Shopify",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Signl4",
+   "display": "Signl4",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Simulate",
+   "display": "Simulate",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Slack",
+   "display": "Slack",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Sms77",
+   "display": "Sms77",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Snowflake",
+   "display": "Snowflake",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Splunk",
+   "display": "Splunk",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Spotify",
+   "display": "Spotify",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Stackby",
+   "display": "Stackby",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "StickyNote",
+   "display": "Sticky Note",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Storyblok",
+   "display": "Storyblok",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Strapi",
+   "display": "Strapi",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Strava",
+   "display": "Strava",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Stripe",
+   "display": "Stripe",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Supabase",
+   "display": "Supabase",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "SyncroMsp",
+   "display": "Syncro Msp",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Taiga",
+   "display": "Taiga",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Tapfiliate",
+   "display": "Tapfiliate",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Telegram",
+   "display": "Telegram",
+   "group": "Apps & services",
+   "planned": true
+  },
+  {
+   "name": "TheHive",
+   "display": "The Hive",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "TheHiveProject",
+   "display": "The Hive Project",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "TimeSaved",
+   "display": "Time Saved",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "TimescaleDb",
+   "display": "Timescale DB",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Todoist",
+   "display": "Todoist",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Totp",
+   "display": "Totp",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "TravisCi",
+   "display": "Travis Ci",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Trello",
+   "display": "Trello",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Twake",
+   "display": "Twake",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Twilio",
+   "display": "Twilio",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Twist",
+   "display": "Twist",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Twitter",
+   "display": "Twitter",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "UProc",
+   "display": "UProc",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "UrlScanIo",
+   "display": "URL Scan Io",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "UnleashedSoftware",
+   "display": "Unleashed Software",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Uplead",
+   "display": "Uplead",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "UptimeRobot",
+   "display": "Uptime Robot",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Vero",
+   "display": "Vero",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Vonage",
+   "display": "Vonage",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Webflow",
+   "display": "Webflow",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Wekan",
+   "display": "Wekan",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "WhatsApp",
+   "display": "Whats App",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Wise",
+   "display": "Wise",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "WooCommerce",
+   "display": "Woo Commerce",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Wordpress",
+   "display": "Wordpress",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Xero",
+   "display": "Xero",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Yourls",
+   "display": "Yourls",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Zammad",
+   "display": "Zammad",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Zendesk",
+   "display": "Zendesk",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "ZohoCrm",
+   "display": "Zoho CRM",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Zoom",
+   "display": "Zoom",
+   "group": "Apps & services",
+   "planned": false
+  },
+  {
+   "name": "Zulip",
+   "display": "Zulip",
+   "group": "Apps & services",
+   "planned": false
+  }
+ ]
+}

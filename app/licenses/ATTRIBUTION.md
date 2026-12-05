@@ -1,0 +1,3 @@
+- Kenney Starter Kit City Builder (github.com/KenneyNL/Starter-Kit-City-Builder): README states 3D models are CC0; code MIT. No attribution required.
+- CesiumMan.glb: (c) 2017 Cesium, CC BY 4.0, from KhronosGroup/glTF-Sample-Assets. ATTRIBUTION REQUIRED (shown on page).
+- three.js (MIT) via npm.

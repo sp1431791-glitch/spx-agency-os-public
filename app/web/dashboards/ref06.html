@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agency Ops Dashboard</title>
+<style>
+  :root { --bg: #090909; --panel: #141414; --text: #efefef; --accent: #e5484d; --border: #222222; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); min-width: 1200px; display: grid; grid-template-columns: 220px 1fr; grid-template-rows: 60px 1fr; height: 100vh; }
+  .sidebar { grid-column: 1 / 2; grid-row: 1 / 3; background: var(--panel); border-right: 1px solid var(--border); padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+  .brand { font-weight: 700; font-size: 16px; letter-spacing: 0.5px; color: var(--accent); margin-bottom: 16px; }
+  .topbar { grid-column: 2 / 3; grid-row: 1 / 2; background: var(--panel); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; }
+  .main { grid-column: 2 / 3; grid-row: 2 / 3; padding: 24px; overflow-y: auto; }
+  .counts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+  .card h2 { font-size: 12px; text-transform: uppercase; color: #888; margin-bottom: 8px; }
+  .card .val { font-size: 26px; font-weight: 600; color: var(--accent); }
+  .section { margin-bottom: 32px; }
+  .section h3 { font-size: 15px; font-weight: 600; margin-bottom: 12px; color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; background: var(--panel); border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+  th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { font-size: 12px; text-transform: uppercase; color: #888; }
+  td { font-size: 14px; }
+  tr:last-child td { border-bottom: none; }
+  .badge { padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 500; background: #222; }
+  .roster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .dept-card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+  .dept-card h4 { font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(--accent); }
+  .dept-card ul { list-style: none; }
+  .dept-card li { font-size: 13px; padding: 4px 0; color: #ccc; }
+  .empty-state { display: flex; align-items: center; justify-content: center; height: 100%; color: #888; font-size: 15px; text-align: center; padding: 24px; }
+  .hidden { display: none !important; }
+  code { background: #222; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+</style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">OPS CONSOLE</div>
+    <div style="font-size: 13px; color: #888; margin-top: 8px;">Internal Operations</div>
+  </aside>
+  <header class="topbar">
+    <span style="font-weight: 600;">Agency Dashboard</span>
+    <span style="font-size: 13px; color: #888;" id="timestamp"></span>
+  </header>
+  <main class="main" id="main-content">
+    <div class="counts" id="counts-container">
+      <div class="card"><h2>Total Tasks</h2><div class="val" id="count-tasks">0</div></div>
+      <div class="card"><h2>Total Staff</h2><div class="val" id="count-roster">0</div></div>
+      <div class="card"><h2>Active Tasks</h2><div class="val" id="count-active">0</div></div>
+      <div class="card"><h2>Departments</h2><div class="val" id="count-depts">0</div></div>
+    </div>
+    <div class="section">
+      <h3>Task Log</h3>
+      <table id="task-table">
+        <thead><tr><th>Title</th><th>Status</th><th>Role</th></tr></thead>
+        <tbody id="task-body"></tbody>
+      </table>
+    </div>
+    <div class="section">
+      <h3>Roster by Department</h3>
+      <div class="roster-grid" id="roster-container"></div>
+    </div>
+  </main>
+  <div class="empty-state hidden" id="empty-state">
+    <p>Could not load data. Ensure <code>/tasks.json</code> and <code>/roster.json</code> exist and are accessible at the root.</p>
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const main = document.getElementById('main-content');
+      const emptyState = document.getElementById('empty-state');
+      document.getElementById('timestamp').textContent = new Date().toLocaleDateString('en-US', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
+      
+      try {
+        const [tRes, rRes] = await Promise.all([
+          fetch('/tasks.json'),
+          fetch('/roster.json')
+        ]);
+        if (!tRes.ok || !rRes.ok) throw new Error(`HTTP ${tRes.status || rRes.status}`);
+        const tData = await tRes.json();
+        const rData = await rRes.json();
+        
+        const tasks = Array.isArray(tData.tasks) ? tData.tasks : [];
+        const roster = Array.isArray(rData.roster) ? rData.roster : [];
+        
+        render(tasks, roster);
+      } catch (err) {
+        main.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        emptyState.querySelector('p').innerHTML = `Data fetch failed: ${err.message}<br>Verify <code>/tasks.json</code> and <code>/roster.json</code> are served correctly at the root.`;
+      }
+    });
+
+    function render(tasks, roster) {
+      document.getElementById('count-tasks').textContent = tasks.length;
+      document.getElementById('count-roster').textContent = roster.length;
+      const active = tasks.filter(t => t.status && !['done','completed','closed','archived','review','canceled','paused','rejected'].includes((t.status || '').toLowerCase())).length;
+      document.getElementById('count-active').textContent = active;
+      const depts = [...new Set(roster.map(r => r.dept).filter(Boolean))];
+      document.getElementById('count-depts').textContent = depts.length;
+
+      const tbody = document.getElementById('task-body');
+      tbody.innerHTML = '';
+      if (tasks.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="3" style="color:#888;">No tasks recorded.</td></tr>';
+      } else {
+        tasks.forEach(t => {
+          const tr = document.createElement('tr');
+          const rawTitle = String(t.title || '').trim();
+          const title = rawTitle.length > 60 ? rawTitle.slice(0, 60) + '...' : rawTitle;
+          const status = String(t.status || 'pending').trim();
+          const role = String(t.role || 'N/A').trim();
+          tr.innerHTML = `<td>${esc(title)}</td><td><span class="badge">${esc(status)}</span></td><td>${esc(role)}</td>`;
+          tbody.appendChild(tr);
+        });
+      }
+
+      const rosterContainer = document.getElementById('roster-container');
+      rosterContainer.innerHTML = '';
+      const grouped = {};
+      roster.forEach(p => {
+        const d = String(p.dept || 'N/A').trim();
+        if (!grouped[d]) grouped[d] = [];
+        grouped[d].push(p);
+      });
+      
+      Object.entries(grouped).forEach(([dept, people]) => {
+        const div = document.createElement('div');
+        div.className = 'dept-card';
+        const listHtml = people.map(p => `<li>${esc(String(p.name || 'N/A'))}</li>`).join('');
+        div.innerHTML = `<h4>${esc(dept)}</h4><ul>${listHtml}</ul>`;
+        rosterContainer.appendChild(div);
+      });
+    }
+
+    function esc(str) {
+      const n = document.createElement('span');
+      n.textContent = str;
+      return n.innerHTML;
+    }
+  </script>
+</body>
+</html>

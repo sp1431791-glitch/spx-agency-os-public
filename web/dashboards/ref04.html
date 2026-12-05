@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ops Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;background:#070a12;color:#e8ecf4;min-height:100vh}
+.container{min-width:1200px;margin:auto}
+header{background:#0d1420;padding:12px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:600;color:#f0b429}
+#sidebar{width:250px;background:#0d1420;padding:20px;box-sizing:border-box}
+#sidebar ul{list-style:none;padding:0;margin:0}
+#sidebar li{margin-bottom:8px}
+#sidebar a{color:#e8ecf4;text-decoration:none}
+#sidebar a:hover{text-decoration:underline}
+#main{floor:1;flex:1;padding:20px;box-sizing:border-box}
+.card{background:#0d1420;border-radius:8px;padding:16px;margin-bottom:24px}
+.card h2{margin-top:0;font-size:1.2rem;color:#f0b429}
+.content{display:flex;flex-wrap:wrap;gap:20px}
+.task-table{width:100%;border-collapse:collapse}
+.task-table th,.task-table td{padding:8px;text-align:left;vertical-align:middle}
+.task-table th{color:#f0b429;font-weight:600}
+.status-active{color:#f0b429}
+.status-inactive{color:#666}
+.roster-section{margin-top:20px}
+.roster-section h3{margin:0 0 8px;color:#f0b429}
+.roster-group h4{margin:4px 0 2px;color:#e8ecf4}
+.roster-list{list-style:none;padding:0;margin:0}
+.roster-list li{margin-bottom:4px}
+.empty{color:#666;font-style:italic}
+.loading{color:#666}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div class="logo">Ops Dashboard</div>
+</header>
+<nav>
+<div id="sidebar">
+<h3 style="margin:0;color:#f0b429">Menu</h3>
+<ul>
+<li><a href="#">Overview</a></li>
+<li><a href="#">Tasks</a></li>
+<li><a href="#">Team</a></li>
+<li><a href="#">Reports</a></li>
+</ul>
+</div>
+</nav>
+<main id="main">
+<div class="card" id="summary-strip">
+<h2>Live Ops</h2>
+<div class="content">
+<div id="task-count" class="empty">Loading…</div>
+<div id="roster-count" class="empty">Loading…</div>
+</div>
+</div>
+<div class="card" id="task-table-card">
+<h2>Tasks</h2>
+<div class="content">
+<table class="task-table" id="task-table">
+<thead><tr><th>Title</th><th>Status</th><th>Role</th></tr></thead>
+<tbody id="task-body"><tr class="loading"><td colspan="3">Loading…</td></tr></tbody>
+</table>
+</div>
+</div>
+<div class="card" id="roster-card">
+<h2>Team Roster</h2>
+<div class="content" id="roster-container"></div>
+</div>
+</main>
+</div>
+<script>
+async function loadTasks(){
+  const r=await fetch('/tasks.json');
+  if(!r.ok){document.getElementById('task-count').textContent='Data unavailable';return}
+  const d=await r.json();
+  const tasks=d.tasks||[];
+  document.getElementById('task-count').textContent='Tasks: '+tasks.length;
+  const tbody=document.getElementById('task-body');
+  tbody.innerHTML='';
+  tasks.forEach(t=>{
+    const tr=document.createElement('tr');
+    const disp=t.title||'';const short=disp.length>60?disp.slice(0,57)+'…':disp;
+    const status=t.status||'';const role=t.role||'';
+    tr.innerHTML=`<td>${short}</td><td class="${status||'unknown'}">${status}</td><td>${role}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+async function loadRoster(){
+  const r=await fetch('/roster.json');
+  if(!r.ok){document.getElementById('roster-count').textContent='Data unavailable';return}
+  const d=await r.json();
+  const roster=d.roster||[];
+  document.getElementById('roster-count').textContent='Team members: '+roster.length;
+  const container=document.getElementById('roster-container');
+  container.innerHTML='';
+  const byDept=new Map();
+  roster.forEach(p=>{const d=p.dept||'Unassigned';(byDept.get(d)||byDept.set(d,[])).push(p);});
+  byDept.forEach((members,dept)=>{
+    const sec=document.createElement('div');sec.className='roster-section';
+    const h3=document.createElement('h3');h3.textContent=dept;sec.appendChild(h3);
+    const ul=document.createElement('ul');ul.className='roster-list';
+    members.forEach(p=>{
+      const li=document.createElement('li');li.textContent=`${p.name} – ${p.role||''}`;
+      ul.appendChild(li);
+    });
+    sec.appendChild(ul);
+    container.appendChild(sec);
+  });
+}
+document.addEventListener('DOMContentLoaded', async ()=>{
+  await loadTasks();
+  await loadRoster();
+}).catch(e=>console.error('Error',e));
+</script>
+</body>
+</html>

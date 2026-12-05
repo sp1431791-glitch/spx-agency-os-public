@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Council</title><link rel="stylesheet" href="skin.css"><script src="theme.js"></script>
+<style>
+body{margin:0;padding:0 0 30px}.wrap{padding:14px;max-width:980px;margin:0 auto}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 14px;background:rgba(6,12,24,.85);border-bottom:1px solid rgba(255,255,255,.1);font-size:12.5px}.top a{margin-left:auto}
+h1{margin:6px 0}.lab{font-size:12px;color:#e9c46a;border:1px solid rgba(233,196,106,.4);border-radius:8px;padding:6px 9px;margin:6px 0 12px}
+label{display:block;font-size:12px;color:#93a7c4;margin:10px 0 4px}textarea,input{width:100%;box-sizing:border-box;padding:9px;font-size:14px}textarea{min-height:64px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row button{padding:10px 14px}
+.seats{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:10px}
+.seat{border:1px solid rgba(255,255,255,.13);border-radius:12px;padding:9px;font-size:12px;color:#c4d3e6}.seat.on{border-color:#5eead4}.seat b{color:#f2f7ff;font-size:13px}
+.seat select{width:auto;padding:3px;font-size:12px}
+.table{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:9px;margin-top:10px}
+.card{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px;font-size:12px;color:#c4d3e6}.card b{color:#f2f7ff}.card pre{white-space:pre-wrap;font:inherit;max-height:200px;overflow:auto;margin:6px 0 0}
+.ini{display:inline-flex;width:30px;height:30px;border-radius:50%;background:#1b2a3d;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#cfe0f3;margin-right:6px}
+.v{border:2px solid #5eead4;border-radius:14px;padding:12px;margin-top:12px}.v h2{margin:0 0 6px}.v pre{white-space:pre-wrap;font:inherit;font-size:13px}
+.tabs{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}.tabs button{padding:7px 12px}.tabs button.on{border-color:#5eead4 !important}
+.msg{font-size:12.5px;color:#93a7c4;margin-top:8px}.sess{font-size:12px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.07);cursor:pointer;color:#c4d3e6}
+@media print{.top,form,.row,.tabs,.nopr,#spxth{display:none !important}body{background:#fff !important;color:#000 !important}.v{border:1px solid #000;color:#000}.v pre{color:#000}}
+</style></head><body>
+<div class="top"><b>Council</b><span class="msg" id="st">-</span><a href="index.html">Dashboard</a></div>
+<div class="wrap">
+<h1>Council</h1>
+<div class="lab">AI personas built from public work, not the real people. Output is UNVERIFIED model output and advice only. Runs on free models, so a full council is slow and can fail when providers are busy.</div>
+<div id="new">
+<label>Decision</label><textarea id="dec" aria-label="One decision, one or two sentences" placeholder="One decision, one or two sentences"></textarea>
+<label>Options, one per line (include "don't do it")</label><textarea id="opt"></textarea>
+<label>Business context (real numbers if you have them)</label><textarea id="biz"></textarea>
+<div class="row"><button onclick="rec()">Recommend a board</button><button onclick="go('quick')">Start quick (2 rounds)</button><button onclick="go('full')">Start full (3 rounds)</button></div>
+<div class="msg" id="m1"></div><div class="seats" id="seats"></div>
+</div>
+<div id="view"></div>
+<h3 class="nopr">Past councils</h3><div id="past" class="nopr"></div>
+<details class="nopr" style="margin-top:14px"><summary>Add an advisor</summary>
+<label>Name</label><input id="an"><label>Pillar</label><input id="ap" aria-label="e.g. Sales psychology" placeholder="e.g. Sales psychology"><label>Question this seat owns</label><input id="aq">
+<label>Paste public notes (articles, transcripts you may use, 400+ characters). The brain is built only from this.</label><textarea id="ano" style="min-height:120px"></textarea>
+<div class="row"><button onclick="addseat()">Build advisor</button></div><div class="msg" id="m2"></div></details>
+</div>
+<script>
+const $=id=>document.getElementById(id),CTL='http://localhost:8895';let SEATS=[],BOARD={},CUR=null,POLL=null;
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function pw(){let p=sessionStorage.getItem('cp');if(!p){p=prompt('Control password');if(p)sessionStorage.setItem('cp',p)}return p}
+async function api(path,body){const p=pw();if(!p)return{err:'No password'};try{const r=await fetch(CTL+path,{method:body?'POST':'GET',headers:{'X-Ctl-Pass':p,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});if(r.status===401){sessionStorage.removeItem('cp');return{err:'Wrong password'}}if(r.status===429)return{err:'Locked for 15 min'};return await r.json()}catch(e){return{err:'Council server not reachable'}}}
+function opts(){return $('opt').value.split('\n').map(s=>s.trim()).filter(Boolean)}
+function drawSeats(){ $('seats').innerHTML=SEATS.map(s=>{const b=BOARD[s.key];return`<div class="seat ${b?'on':''}"><b>${esc(s.name)}</b><br>${esc(s.pillar)}<br><label style="display:inline;margin:0"><input type="checkbox" style="width:auto" ${b?'checked':''} onchange="tog('${s.key}',this.checked)"> seat</label> weight <select onchange="wt('${s.key}',this.value)">${[1,2,3].map(n=>`<option ${b&&b.weight==n?'selected':''}>${n}</option>`).join('')}</select>${b&&b.why?'<br><span class="k">'+esc(b.why)+'</span>':''}</div>`}).join('')}
+function tog(k,on){if(on)BOARD[k]=BOARD[k]||{weight:2,why:''};else delete BOARD[k];drawSeats()}
+function wt(k,v){if(BOARD[k])BOARD[k].weight=+v}
+async function init(){const j=await api('/council/seats');if(!j.seats){$('m1').textContent=j.err||'No data';return}SEATS=j.seats;drawSeats();list()}
+async function rec(){if($('dec').value.trim().length<10||opts().length<2){$('m1').textContent='Need a decision and at least 2 options';return}$('m1').textContent='Asking the Chair for a board (free model, may take a minute)...';const j=await api('/council/recommend',{decision:$('dec').value,options:opts()});if(j.board){BOARD=j.board;$('m1').textContent='Recommended board below. Change seats or weights, then start.';drawSeats()}else $('m1').textContent=j.err||j.error||'Failed'}
+async function go(mode){if(!Object.keys(BOARD).length){$('m1').textContent='Pick seats first (or press Recommend)';return}const j=await api('/council/start',{decision:$('dec').value,options:opts(),business:$('biz').value,board:BOARD,mode});if(j.id){CUR=j.id;$('m1').textContent='Started: '+j.id;watch()}else $('m1').textContent=j.err||j.error||'Failed'}
+function watch(){clearInterval(POLL);show();POLL=setInterval(show,6000)}
+let TAB=0;
+async function show(){if(!CUR)return;const j=await api('/council/session?id='+CUR);if(!j.ok){$('view').innerHTML='<div class="msg">'+esc(j.err||'No data')+'</div>';return}
+ const st=j.status,c=j.council,V=j.verdict;$('st').textContent=st.state+(st.round?' round '+st.round:'');
+ let h=`<h3>${esc(c.decision||'')}</h3><div class="msg">${esc(st.state)}${st.error?': '+esc(st.error):''}, updated ${esc(st.updated||'')}</div><div class="tabs">`+[1,2,3].filter(i=>j.rounds[i]).map(i=>`<button class="${TAB==i?'on':''}" onclick="TAB=${i};show()">Round ${i}</button>`).join('')+(j.cruxes?`<button class="${TAB==9?'on':''}" onclick="TAB=9;show()">Cruxes</button>`:'')+(j.draft?`<button class="${TAB==8?'on':''}" onclick="TAB=8;show()">Draft</button>`:'')+'</div>';
+ const rr=TAB&&TAB<4?j.rounds[TAB]:null;
+ if(rr){const parts=rr.split(/\n## /).filter(Boolean).map(x=>x.replace(/^## /,''));h+='<div class="table">'+parts.map(p=>{const n=p.split('\n')[0];const s=SEATS.find(x=>x.short===n)||{};return`<div class="card"><span class="ini">${esc(s.initials||n[0])}</span><b>${esc(s.name||n)}</b><div class="k">AI persona</div><pre>${esc(p.split('\n').slice(1).join('\n'))}</pre></div>`}).join('')+'</div>'}
+ if(TAB==9)h+='<div class="card"><pre style="max-height:none">'+esc(j.cruxes)+'</pre></div>';if(TAB==8)h+='<div class="card"><pre style="max-height:none">'+esc(j.draft)+'</pre></div>';
+ if(V){h+=`<div class="v"><h2>Verdict: ${esc(V.label)}</h2><div class="msg">Option ${esc(V.recommended)}: ${esc(V.option)}. Scores ${esc(JSON.stringify(V.scores))}, spread ${esc(V.spread)}, confidence ${esc(V.confidence)}/10${V.overrides.length?'. '+esc(V.overrides.join(' ')):''}</div><pre>${esc(V.report)}</pre><div class="row nopr"><button onclick="window.print()">Print or save PDF</button><button onclick="dl()">Download .md</button></div></div>`;clearInterval(POLL)}
+ else if(st.state==='failed'){clearInterval(POLL)}
+ window.VMD=j.verdict_md;$('view').innerHTML=h}
+function dl(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([window.VMD||''],{type:'text/markdown'}));a.download='council-verdict.md';a.click()}
+async function list(){const j=await api('/council/list');if(!j.sessions)return;$('past').innerHTML=j.sessions.map(s=>`<div class="sess" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="CUR='${s.id}';TAB=0;watch()"><b>${esc(s.state)}</b> ${esc((s.decision||'').slice(0,80))}<br><span class="k">${esc(s.updated||'')}</span></div>`).join('')||'<div class="msg">None yet</div>'}
+async function addseat(){$('m2').textContent='Building (free model)...';const j=await api('/council/addseat',{name:$('an').value,pillar:$('ap').value,question:$('aq').value,notes:$('ano').value});$('m2').textContent=j.ok?'Added: '+j.seat.name:(j.err||j.error||'Failed');if(j.ok)init()}
+if(location.search.length>1){sessionStorage.setItem('cp',location.search.slice(1))}
+if(location.hash.startsWith('#s=')){CUR=location.hash.slice(3)}
+init().then(()=>{if(CUR)watch()});
+</script><script src="nav.js" defer></script></body></html>

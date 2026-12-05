@@ -1,0 +1,525 @@
+{
+ "generated": "2026-12-05 01:22:59",
+ "rule": "2 bad runs in a row = WATCH, 3 = REVIEW. Flag only; nobody is changed automatically.",
+ "roles": [
+  {
+   "id": "whatsapp-agent",
+   "name": "WhatsApp Agent",
+   "dept": "Sales",
+   "runs": 13,
+   "bad": 3,
+   "streak": 1,
+   "soft": 0,
+   "flag": "ok",
+   "last_bad": [
+    660,
+    1480,
+    1719
+   ],
+   "p_checked": 2,
+   "p_flagged": 1
+  },
+  {
+   "id": "app-coder",
+   "name": "App Coder",
+   "dept": "Build",
+   "runs": 129,
+   "bad": 1,
+   "streak": 1,
+   "soft": 5,
+   "flag": "ok",
+   "last_bad": [
+    2098
+   ],
+   "p_checked": 32,
+   "p_flagged": 1
+  },
+  {
+   "id": "designer",
+   "name": "Designer",
+   "dept": "Build",
+   "runs": 131,
+   "bad": 1,
+   "streak": 1,
+   "soft": 2,
+   "flag": "ok",
+   "last_bad": [
+    2032
+   ],
+   "p_checked": 27,
+   "p_flagged": 1
+  },
+  {
+   "id": "web-coder",
+   "name": "Web Coder",
+   "dept": "Build",
+   "runs": 157,
+   "bad": 12,
+   "streak": 0,
+   "soft": 3,
+   "flag": "ok",
+   "last_bad": [
+    2089,
+    2099,
+    2093
+   ],
+   "p_checked": 61,
+   "p_flagged": 2
+  },
+  {
+   "id": "researcher-lead",
+   "name": "Researcher Lead",
+   "dept": "Research",
+   "runs": 98,
+   "bad": 3,
+   "streak": 0,
+   "soft": 2,
+   "flag": "ok",
+   "last_bad": [
+    1,
+    661,
+    1230
+   ],
+   "p_checked": 21,
+   "p_flagged": 1
+  },
+  {
+   "id": "human-behaviour-researcher",
+   "name": "Human-Behaviour Researcher",
+   "dept": "Research",
+   "runs": 99,
+   "bad": 2,
+   "streak": 0,
+   "soft": 0,
+   "flag": "ok",
+   "last_bad": [
+    51,
+    50
+   ],
+   "p_checked": 15,
+   "p_flagged": 1
+  },
+  {
+   "id": "market-analyst",
+   "name": "Market Analyst",
+   "dept": "Research",
+   "runs": 115,
+   "bad": 2,
+   "streak": 0,
+   "soft": 2,
+   "flag": "ok",
+   "last_bad": [
+    664,
+    1231
+   ],
+   "p_checked": 17,
+   "p_flagged": 1
+  },
+  {
+   "id": "content-helper",
+   "name": "Content Helper",
+   "dept": "Growth",
+   "runs": 95,
+   "bad": 1,
+   "streak": 0,
+   "soft": 4,
+   "flag": "ok",
+   "last_bad": [
+    667
+   ],
+   "p_checked": 11,
+   "p_flagged": 0
+  },
+  {
+   "id": "customer-finder",
+   "name": "Customer Finder",
+   "dept": "Research",
+   "runs": 94,
+   "bad": 1,
+   "streak": 0,
+   "soft": 0,
+   "flag": "ok",
+   "last_bad": [
+    120
+   ],
+   "p_checked": 10,
+   "p_flagged": 1
+  },
+  {
+   "id": "ops-lead",
+   "name": "Ops Lead",
+   "dept": "Ops",
+   "runs": 107,
+   "bad": 1,
+   "streak": 0,
+   "soft": 0,
+   "flag": "ok",
+   "last_bad": [
+    1992
+   ],
+   "p_checked": 21,
+   "p_flagged": 0
+  },
+  {
+   "id": "outreach-drafter",
+   "name": "Outreach Drafter",
+   "dept": "Growth",
+   "runs": 38,
+   "bad": 1,
+   "streak": 0,
+   "soft": 3,
+   "flag": "ok",
+   "last_bad": [
+    1459
+   ],
+   "p_checked": 4,
+   "p_flagged": 0
+  },
+  {
+   "id": "render-tester",
+   "name": "Render Tester",
+   "dept": "QA",
+   "runs": 122,
+   "bad": 1,
+   "streak": 0,
+   "soft": 0,
+   "flag": "ok",
+   "last_bad": [
+    657
+   ],
+   "p_checked": 22,
+   "p_flagged": 0
+  },
+  {
+   "id": "reporter",
+   "name": "Reporter",
+   "dept": "Ops",
+   "runs": 63,
+   "bad": 1,
+   "streak": 0,
+   "soft": 4,
+   "flag": "ok",
+   "last_bad": [
+    579
+   ],
+   "p_checked": 3,
+   "p_flagged": 0
+  },
+  {
+   "id": "sales-lead",
+   "name": "Sales Lead",
+   "dept": "Sales",
+   "runs": 46,
+   "bad": 1,
+   "streak": 0,
+   "soft": 2,
+   "flag": "ok",
+   "last_bad": [
+    1707
+   ],
+   "p_checked": 9,
+   "p_flagged": 1
+  },
+  {
+   "id": "site-builder",
+   "name": "Site Builder",
+   "dept": "Build",
+   "runs": 2,
+   "bad": 1,
+   "streak": 0,
+   "soft": 0,
+   "flag": "ok",
+   "last_bad": [
+    672
+   ],
+   "p_checked": 1,
+   "p_flagged": 0
+  },
+  {
+   "id": "ads-planner",
+   "name": "Ads Planner",
+   "dept": "Growth",
+   "runs": 2,
+   "bad": 0,
+   "streak": 0,
+   "soft": 0,
+   "flag": "ok",
+   "last_bad": [],
+   "p_checked": 0,
+   "p_flagged": 0
+  },
+  {
+   "id": "billing-agent",
+   "name": "Billing Agent",
+   "dept": "Finance",
+   "runs": 0,
+   "bad": 0,
+   "streak": 0,
+   "soft": 0,
+   "flag": "ok",
+   "last_bad": [],
+   "p_checked": 0,
+   "p_flagged": 0
+  },
+  {
+   "id": "bug-hunter",
+   "name": "Bug Hunter",
+   "dept": "QA",
+   "runs": 125,
+   "bad": 0,
+   "streak": 0,
+   "soft": 0,
+   "flag": "ok",
+   "last_bad": [],
+   "p_checked": 16,
+   "p_flagged": 0
+  },
+  {
+   "id": "build-lead",
+   "name": "Build Lead",
+   "dept": "Build",
+   "runs": 31,
+   "bad": 0,
+   "streak": 0,
+   "soft": 2,
+   "flag": "ok",
+   "last_bad": [],
+   "p_checked": 22,
+   "p_flagged": 0
+  },
+  {
+   "id": "call-agent",
+   "name": "Call Agent",
+   "dept": "Sales",
+   "runs": 56,
+   "bad": 0,
+   "streak": 0,
+   "soft": 2,
+   "flag": "ok",
+   "last_bad": [],
+   "p_checked": 2,
+   "p_flagged": 0
+  },
+  {
+   "id": "ceo",
+   "name": "Jarvis (CEO)",
+   "dept": "Ops",
+   "runs": 0,
+   "bad": 0,
+   "streak": 0,
+   "soft": 0,
+   "flag": "ok",
+   "last_bad": [],
+   "p_checked": 0,
+   "p_flagged": 0
+  },
+  {
+   "id": "deploy-helper",
+   "name": "Deploy Helper",
+   "dept": "Ops",
+   "runs": 91,
+   "bad": 0,
+   "streak": 0,
+   "soft": 2,
+   "flag": "ok",
+   "last_bad": [],
+   "p_checked": 20,
+   "p_flagged": 0
+  },
+  {
+   "id": "finance-watch",
+   "name": "Finance Watch",
+   "dept": "Ops",
+   "runs": 21,
+   "bad": 0,
+   "streak": 0,
+   "soft": 0,
+   "flag": "ok",
+   "last_bad": [],
+   "p_checked": 1,
+   "p_flagged": 0
+  },
+  {
+   "id": "follow-up-helper",
+   "name": "Follow-up Helper",
+   "dept": "Sales",
+   "runs": 29,
+   "bad": 0,
+   "streak": 0,
+   "soft": 1,
+   "flag": "ok",
+   "last_bad": [],
+   "p_checked": 2,
+   "p_flagged": 0
+  },
+  {
+   "id": "growth-helper",
+   "name": "Growth Helper",
+   "dept": "Growth",
+   "runs": 119,
+   "bad": 0,
+   "streak": 0,
+   "soft": 0,
+   "flag": "ok",
+   "last_bad": [],
+   "p_checked": 18,
+   "p_flagged": 0
+  },
+  {
+   "id": "invoice-agent",
+   "name": "Invoice Agent",
+   "dept": "Finance",
+   "runs": 0,
+   "bad": 0,
+   "streak": 0,
+   "soft": 0,
+   "flag": "ok",
+   "last_bad": [],
+   "p_checked": 0,
+   "p_flagged": 0
+  },
+  {
+   "id": "knowledge-keeper",
+   "name": "Knowledge Keeper",
+   "dept": "Support",
+   "runs": 2,
+   "bad": 0,
+   "streak": 0,
+   "soft": 0,
+   "flag": "ok",
+   "last_bad": [],
+   "p_checked": 0,
+   "p_flagged": 0
+  },
+  {
+   "id": "lead-capture",
+   "name": "Lead Capture Designer",
+   "dept": "Growth",
+   "runs": 0,
+   "bad": 0,
+   "streak": 0,
+   "soft": 0,
+   "flag": "ok",
+   "last_bad": [],
+   "p_checked": 0,
+   "p_flagged": 0
+  },
+  {
+   "id": "onboarding-agent",
+   "name": "Onboarding Agent",
+   "dept": "Support",
+   "runs": 3,
+   "bad": 0,
+   "streak": 0,
+   "soft": 1,
+   "flag": "ok",
+   "last_bad": [],
+   "p_checked": 0,
+   "p_flagged": 0
+  },
+  {
+   "id": "payment-matcher",
+   "name": "Payment Matcher",
+   "dept": "Finance",
+   "runs": 0,
+   "bad": 0,
+   "streak": 0,
+   "soft": 0,
+   "flag": "ok",
+   "last_bad": [],
+   "p_checked": 0,
+   "p_flagged": 0
+  },
+  {
+   "id": "proposal-writer",
+   "name": "Proposal Writer",
+   "dept": "Sales",
+   "runs": 8,
+   "bad": 0,
+   "streak": 0,
+   "soft": 6,
+   "flag": "ok",
+   "last_bad": [],
+   "p_checked": 4,
+   "p_flagged": 3
+  },
+  {
+   "id": "qa-lead",
+   "name": "QA Lead",
+   "dept": "QA",
+   "runs": 206,
+   "bad": 0,
+   "streak": 0,
+   "soft": 0,
+   "flag": "ok",
+   "last_bad": [],
+   "p_checked": 27,
+   "p_flagged": 4
+  },
+  {
+   "id": "reminder-agent",
+   "name": "Reminder Agent",
+   "dept": "Finance",
+   "runs": 1,
+   "bad": 0,
+   "streak": 0,
+   "soft": 0,
+   "flag": "ok",
+   "last_bad": [],
+   "p_checked": 0,
+   "p_flagged": 0
+  },
+  {
+   "id": "seo-scout",
+   "name": "SEO Scout",
+   "dept": "Growth",
+   "runs": 0,
+   "bad": 0,
+   "streak": 0,
+   "soft": 0,
+   "flag": "ok",
+   "last_bad": [],
+   "p_checked": 0,
+   "p_flagged": 0
+  },
+  {
+   "id": "support-agent",
+   "name": "Support Agent",
+   "dept": "Support",
+   "runs": 3,
+   "bad": 0,
+   "streak": 0,
+   "soft": 2,
+   "flag": "ok",
+   "last_bad": [],
+   "p_checked": 0,
+   "p_flagged": 0
+  },
+  {
+   "id": "ticket-router",
+   "name": "Ticket Router",
+   "dept": "Support",
+   "runs": 0,
+   "bad": 0,
+   "streak": 0,
+   "soft": 0,
+   "flag": "ok",
+   "last_bad": [],
+   "p_checked": 0,
+   "p_flagged": 0
+  },
+  {
+   "id": "video-director",
+   "name": "Video Director",
+   "dept": "Build",
+   "runs": 64,
+   "bad": 0,
+   "streak": 0,
+   "soft": 0,
+   "flag": "ok",
+   "last_bad": [],
+   "p_checked": 5,
+   "p_flagged": 1
+  }
+ ]
+}

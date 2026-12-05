@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Mission Control</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #030303;
+      --surface: #535353;
+      --text: #f6f6f6;
+      --muted: #a1a1a1;
+      --accent: #1c4f55;
+      --line: #353535;
+      --surface-deep: #101010;
+      --surface-raised: #202020;
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 24px;
+      --space-6: 32px;
+      --radius-small: 8px;
+      --radius-large: 12px;
+      --column-width: 224px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-width: 1200px;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--background);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    button,
+    a {
+      color: inherit;
+      font: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--text);
+      outline-offset: 3px;
+    }
+
+    .desktop-notice {
+      display: none;
+    }
+
+    .app {
+      display: grid;
+      width: 100%;
+      height: 100vh;
+      min-height: 650px;
+      grid-template-rows: 68px minmax(0, 1fr);
+      background: var(--background);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-5);
+      padding: 0 var(--space-5);
+      border-bottom: 1px solid var(--line);
+      background: var(--background);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      min-width: 220px;
+      gap: var(--space-3);
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-small);
+      color: var(--text);
+    }
+
+    .brand-mark svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .brand-name {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .15em;
+    }
+
+    .topbar-center {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .system-label,
+    .live-status,
+    .eyebrow {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .live-status {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .clock-wrap {
+      display: flex;
+      min-width: 110px;
+      flex-direction: column;
+      align-items: flex-end;
+      line-height: 1.25;
+    }
+
+    .clock {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 18px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: .04em;
+    }
+
+    .clock-date {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .layout {
+      display: grid;
+      min-height: 0;
+      grid-template-columns: 250px minmax(0, 1fr) 270px;
+    }
+
+    .panel {
+      min-height: 0;
+      background: var(--background);
+    }
+
+    .roster-panel {
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--line);
+    }
+
+    .panel-heading {
+      display: flex;
+      min-height: 68px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--space-4);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel-heading h2,
+    .board-heading h2,
+    .feed-heading h2 {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .count-tag {
+      display: inline-flex;
+      min-width: 28px;
+      height: 24px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 7px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .roster-list {
+      min-height: 0;
+      flex: 1;
+      overflow: auto;
+      padding: var(--space-3) var(--space-2);
+      scrollbar-color: var(--surface) var(--background);
+      scrollbar-width: thin;
+    }
+
+    .roster-section-label {
+      margin: var(--space-3) var(--space-2) var(--space-2);
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .person {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background .15s, border-color .15s;
+    }
+
+    .person:hover {
+      background: var(--surface);
+    }
+
+    .person.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .avatar {
+      position: relative;
+      display: grid;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .avatar::after {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 9px;
+      height: 9px;
+      border: 2px solid var(--background);
+      border-radius: 50%;
+      background: var(--online);
+      content: "";
+    }
+
+    .avatar.away::after {
+      background: var(--away);
+    }
+
+    .person-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .person-name {
+      overflow: hidden;
+      font-size: 12px;
+      font-weight: 650;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .person-role {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .person-status {
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 10px;
+    }
+
+    .board {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      border-right: 1px solid var(--line);
+      background:
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-color: var(--board);
+      background-size: 32px 32px;
+    }
+
+    .board-heading {
+      display: flex;
+      min-height: 68px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--space-4);
+      border-bottom: 1px solid var(--line);
+      background: var(--background);
+    }
+
+    .board-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .live-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--online);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 10px;
+      letter-spacing: .06em;
+    }
+
+    .live-indicator::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 10px currentColor;
+      content: "";
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      50% { opacity: .35; }
+    }
+
+    .board-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tool-button {
+      display: inline-flex;
+      min-height: 32px;
+      align-items: center;
+      gap: 7px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--background);
+      color: var(--muted);
+      cursor: pointer;
+      font: inherit;
+      font-size: 11px;
+      transition: color .15s, border-color .15s, background .15s;
+    }
+
+    .tool-button:hover,
+    .tool-button.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+
+    .tool-button svg {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.7;
+    }
+
+    .map-wrap {
+      position: relative;
+      min-height: 0;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .map {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .map-label {
+      position: absolute;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 9px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+
+    .zone {
+      position: absolute;
+      border: 1px dashed color-mix(in srgb, var(--muted) 45%, transparent);
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--surface) 46%, transparent);
+      pointer-events: none;
+    }
+
+    .zone-name {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .desk {
+      position: absolute;
+      display: grid;
+      width: 68px;
+      height: 45px;
+      place-items: center;
+      border: 1px solid color-mix(in srgb, var(--muted) 35%, transparent);
+      border-radius: 5px;
+      background: var(--surface);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 9px;
+      letter-spacing: .04em;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, .1);
+    }
+
+    .desk::before {
+      position: absolute;
+      right: 8px;
+      bottom: -5px;
+      left: 8px;
+      height: 4px;
+      border-radius: 0 0 3px 3px;
+      background: color-mix(in srgb, var(--muted) 30%, transparent);
+      content: "";
+;
+    }
+
+    .desk.occupied {
+      border-color: color-mix(in srgb, var(--accent) 65%, var(--muted));
+      color: var(--text);
+    }
+
+    .desk.selected {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .desk.available {
+      border-color: color-mix(in srgb, var(--success) 65%, var(--muted));
+    }
+
+    .desk.reserved {
+      border-color: color-mix(in srgb, var(--warning) 65%, var(--muted));
+    }
+
+    .person {
+      position: absolute;
+      display: grid;
+      width: 24px;
+      height: 24px;
+      place-items: center;
+      border: 2px solid var(--surface);
+      border-radius: 50%;
+      background: var(--accent);
+      color: white;
+      font-size: 8px;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, .2);
+      pointer-events: none;
+    }
+
+    .map-controls {
+      position: absolute;
+      right: 16px;
+      bottom: 16px;
+      display: grid;
+      gap: 7px;
+    }
+
+    .map-control {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 9px rgba(0, 0, 0, .12);
+      cursor: pointer;
+    }
+
+    .map-control:hover {
+      background: var(--surface-2);
+    }
+
+    .map-control svg {
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .map-legend {
+      position: absolute;
+      right: 16px;
+      bottom: 16px;
+      left: 16px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      color: var(--muted);
+      font-size: 10px;
+      width: fit-content;
+      backdrop-filter: blur(8px);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .legend-dot.available { background: var(--success); }
+    .legend-dot.occupied { background: var(--accent); }
+    .legend-dot.reserved { background: var(--warning); }
+
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 17px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow);
+      font-size: 12px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity .2s, transform .2s;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    @media (max-width: 980px) {
+      .app { grid-template-columns: 70px minmax(0, 1fr); }
+      .sidebar { align-items: center; padding: 22px 10px; }
+      .brand-name, .nav-label, .nav-item span, .sidebar-bottom span, .team-card { display: none; }
+      .nav-item { justify-content: center; width: 44px; padding: 11px; }
+      .nav-item svg { width: 18px; height: 18px; }
+      .workspace { padding: 25px 24px; }
+      .booking-grid { grid-template-columns: 1fr; }
+      .booking-card { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+      .booking-card .card-title { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 640px) {
+      .app { display: block; }
+      .sidebar { display: none; }
+      .workspace { padding: 22px 16px; }
+      .topbar { align-items: flex-start; gap: 12px; }
+      .date-control { padding: 8px 10px; }
+      .date-control span { display: none; }
+      .page-title { font-size: 23px; }
+      .page-subtitle { max-width: 230px; line-height: 1.5; }
+      .filters { flex-wrap: wrap; }
+      .floor-select { margin-left: 0; }
+      .map-panel { height: 420px; }
+      .map-legend { gap: 10px; padding: 9px; font-size: 9px; }
+      .booking-card { display: block; }
+      .toast { right: 16px; bottom: 16px; left: 16px; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h6v6H4zM14 5.5h6v6h-6zM4 15.5h6v4H4zM14 15.5h6v4h-6z"/></svg>
+        </div>
+        <span class="brand-name">orbit<span class="brand-dot">.</span></span>
+      </div>
+      <div class="nav-label">Workspace</div>
+      <nav class="nav">
+        <a class="nav-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5h7v7h-7zM13.5 3.5h7v7h-7zM3.5 13.5h7v7h-7zM13.5 13.5h7v7h-7z"/></svg><span>Overview</span></a>
+        <a class="nav-item active" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 10h17M7.5 14h3M13.5 14h3"/></svg><span>Desk booking</span></a>
+        <a class="nav-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8l8-5 8 5v12"/><path d="M9 20v-6h6v6M8 9h.01M16 9h.01"/></svg><span>Rooms</span></a>
+        <a class="nav-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>People</span></a>
+        <a class="nav-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg><span>Analytics</span></a>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="team-card">
+        <div class="team-avatar">N</div>
+        <div><strong>Northstar Studio</strong><small>Business plan</small></div>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg>
+      </div>
+      <a class="nav-item sidebar-bottom" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 1.7-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1 1.55V20h-2.4v-.21a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.88.34l-.06.06-1.7-1.7.06-.06A1.7 1.7 0 0 0 8.4 15a1.7 1.7 0 0 0-1.55-1H6v-2.4h.21a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.88l-.06-.06 1.7-1.7.06.06A1.7 1.7 0 0 0 11 6.68a1.7 1.7 0 0 0 1-1.55V5h2.4v.13a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.88-.34l.06-.06 1.7 1.7-.06.06A1.7 1.7 0 0 0 18.64 10a1.7 1.7 0 0 0 1.55 1H20v2.4h-.21a1.7 1.7 0 0 0-1.55 1.6Z"/></svg><span>Settings</span></a>
+      <a class="nav-item sidebar-bottom" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg><span>Help & support</span></a>
+      <div class="profile">
+        <div class="profile-avatar">AM</div>
+        <div class="profile-copy"><strong>Alex Morgan</strong><small>Workplace lead</small></div>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Workspace</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><strong>Desk booking</strong></div>
+        <button class="date-control" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 10h17"/></svg><span>Tuesday, October 21, 2025</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg></button>
+      </header>
+
+      <section class="page-heading">
+        <div>
+                   <p class="eyebrow">YOUR OFFICE, YOUR WAY</p>
+          <h1>Find your place</h1>
+          <p class="page-description">Book a desk and make the most of your time in the office.</p>
+        </div>
+        <button class="primary-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New booking</button>
+      </section>
+
+      <section class="booking-panel">
+        <div class="booking-top">
+          <div>
+            <h2>Book a desk</h2>
+            <p>Choose a floor and find a spot that works for you.</p>
+          </div>
+          <div class="availability"><span></span> 24 desks available</div>
+        </div>
+        <div class="booking-controls">
+          <label class="select-label">Office
+            <div class="select-wrap"><select><option>San Francisco HQ</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg></div>
+          </label>
+          <label class="select-label">Floor
+            <div class="select-wrap"><select><option>Floor 3</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg></div>
+          </label>
+          <label class="select-label">Date
+            <div class="select-wrap"><input type="text" value="Tue, Oct 21, 2025" readonly><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 10h17"/></svg></div>
+          </label>
+          <button class="filter-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10m-7 5h4"/><circle cx="8" cy="7" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="12" cy="17" r="1.5"/></svg>Filters</button>
+        </div>
+
+        <div class="floorplan-header">
+          <div><h3>Floor 3</h3><span>24 of 42 desks available</span></div>
+          <div class="map-actions">
+            <button type="button" aria-label="Zoom out">−</button><button type="button" aria-label="Zoom in">+</button>
+            <button class="map-view-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="10" cy="18" r="1.5"/></svg>Map view</button>
+          </div>
+        </div>
+
+        <div class="floorplan">
+          <div class="map-label label-window">WINDOWS</div>
+          <div class="map-label label-quiet">QUIET ZONE</div>
+          <div class="map-label label-collab">COLLABORATION</div>
+          <div class="map-label label-coffee">COFFEE &amp; KITCHEN</div>
+          <div class="map-rooms">
+            <div class="room room-left">
+              <div class="desk-row">
+                <button class="desk available" type="button"><span>301</span><small>Desk</small></button>
+                <button class="desk booked" type="button"><span>302</span><small>Booked</small></button>
+                <button class="desk available" type="button"><span>303</span><small>Desk</small></button>
+              </div>
+              <div class="room-divider"></div>
+              <div class="desk-row">
+                <button class="desk available" type="button"><span>304</span><small>Desk</small></button>
+                <button class="desk available" type="button"><span>305</span><small>Desk</small></button>
+                <button class="desk selected" type="button"><span>306</span><small>Your desk</small></button>
+              </div>
+            </div>
+            <div class="room room-center">
+              <div class="meeting-room"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4zM8 8V5h8v3M8 12h8m-8 3h5"/></svg><span>Meeting room</span><small>Huddle 3A</small></div>
+              <div class="desk-row">
+                <button class="desk available" type="button"><span>307</span><small>Desk</small></button>
+                <button class="desk available" type="button"><span>308</span><small>Desk</small></button>
+              </div>
+              <div class="desk-row">
+                <button class="desk booked" type="button"><span>309</span><small>Booked</small></button>
+                <button class="desk available" type="button"><span>310</span><small>Desk</small></button>
+              </div>
+            </div>
+            <div class="room room-right">
+              <div class="lounge"><div class="lounge-sofa"></div><span>Lounge</span></div>
+              <div class="desk-row">
+                <button class="desk available" type="button"><span>311</span><small>Desk</small></button>
+                <button class="desk available" type="button"><span>312</span><small>Desk</small></button>
+              </div>
+              <div class="coffee-station"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h12v10H5zM17 10h2a2 2 0 0 1 0 4h-2M8 5v-2m4 2V3m4 2V3"/></svg><span>Kitchen</span></div>
+            </div>
+          </div>
+          <div class="map-legend">
+            <span><i class="legend-dot available-dot"></i

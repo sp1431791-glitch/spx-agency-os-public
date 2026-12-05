@@ -1,0 +1,52 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Review drafts</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#000;color:#e8e8e8;font:15px/1.45 system-ui,sans-serif;padding-bottom:90px}
+h1{font-size:18px;margin:0;padding:14px 14px 4px;color:#fff}.sub{padding:0 14px 10px;color:#8a8a8a;font-size:12px}
+.tabs,.filters{display:flex;gap:6px;padding:6px 14px;flex-wrap:wrap}
+.tab,.btn,select,input[type=text]{background:#0a0a0a;color:#ddd;border:1px solid #2a2a2a;border-radius:10px;padding:12px 14px;font:inherit;min-height:46px}
+.tab.on{border-color:#c0c0c0;color:#fff}.filters input[type=text]{flex:1;min-width:140px}
+.card{margin:10px 14px;border:1px solid #242424;border-radius:12px;background:#080808;padding:12px}
+.card.sel{border-color:#c0c0c0}.top{display:flex;gap:10px;align-items:flex-start}.top input{width:26px;height:26px;margin-top:2px;accent-color:#c0c0c0}
+.role{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9a9a9a}.t{font-weight:600;color:#fff;word-break:break-word}
+.pv{margin:8px 0;color:#b8b8b8;font-size:13px;white-space:pre-wrap;word-break:break-word;max-height:7.5em;overflow:hidden}
+.fl{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.fl span{border:1px solid #6a4a1a;color:#e0a458;border-radius:999px;padding:3px 10px;font-size:12px}.fl span.q{border-color:#555;color:#bbb}
+.acts{display:flex;gap:8px}.acts .btn{flex:1}.ok{border-color:#c0c0c0;color:#fff}.no{color:#c9c9c9}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#000;border-top:1px solid #2a2a2a;padding:10px 14px;display:flex;gap:8px;align-items:center;z-index:50}
+.bar .btn{flex:1}.pg{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;color:#999}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:100000;padding:20px}
+#modal div{background:#0a0a0a;border:1px solid #c0c0c0;border-radius:14px;padding:18px;max-width:420px;width:100%}
+.msg{padding:8px 14px;color:#c0c0c0;font-size:13px;min-height:20px}
+</style></head><body>
+<h1>Drafts review</h1>
+<div class="sub" id="cnt">loading...</div>
+<div class="tabs"><button class="tab on" data-s="review">Waiting</button><button class="tab" data-s="accepted">Accepted</button><button class="tab" data-s="owner_rejected">Rejected</button></div>
+<div class="filters"><select id="role"><option value="">All roles</option></select><input type="text" id="q" aria-label="Search" placeholder="Search"><label style="display:flex;align-items:center;gap:8px;color:#aaa"><input type="checkbox" id="fl" style="width:22px;height:22px"> Flagged only</label></div>
+<div class="msg" id="msg"></div><div id="list"></div>
+<div class="pg"><button class="btn" id="prev">Prev</button><span id="pgi"></span><button class="btn" id="next">Next</button></div>
+<div class="bar"><button class="btn" id="all">Select page</button><button class="btn ok" id="acc">Accept</button><button class="btn no" id="rej">Reject</button></div>
+<div id="modal"><div><p id="mt"></p><p style="color:#999;font-size:13px">Nothing is sent to anyone. This only marks the drafts.</p><div class="acts"><button class="btn" id="mc">Cancel</button><button class="btn ok" id="my">Confirm</button></div></div></div>
+<script>
+var S={status:'review',off:0,lim:20,sel:{}},$=function(i){return document.getElementById(i)};
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function load(){var u='/api/review?offset='+S.off+'&limit='+S.lim+'&status='+S.status+'&role='+encodeURIComponent($('role').value)+'&q='+encodeURIComponent($('q').value)+($('fl').checked?'&flagged=1':'');
+ fetch(u,{credentials:'same-origin'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+  var c=d.counts||{};$('cnt').textContent='Waiting '+(c.review||0)+' | Accepted '+(c.accepted||0)+' | Rejected '+(c.owner_rejected||0)+' | showing '+d.total+' in this view';
+  if($('role').options.length<2)d.roles.forEach(function(r){var o=document.createElement('option');o.value=r;o.textContent=r;$('role').appendChild(o)});
+  $('pgi').textContent=(S.off+1)+'-'+Math.min(S.off+S.lim,d.total)+' / '+d.total;S.total=d.total;
+  $('list').innerHTML=d.rows.length?d.rows.map(function(r){var f=(r.principles||[]).map(function(x){return'<span>principle: '+esc(x)+'</span>'}).join('')+(r.quality||[]).map(function(x){return'<span class="q">'+esc(x)+'</span>'}).join('');
+   return'<div class="card'+(S.sel[r.id]?' sel':'')+'" data-id="'+r.id+'"><div class="top"><input type="checkbox" '+(S.sel[r.id]?'checked':'')+' data-c="'+r.id+'"><div><div class="role">'+esc(r.role)+' #'+r.id+'</div><div class="t">'+esc(r.title)+'</div></div></div><div class="pv">'+esc(r.preview)+'</div><div class="fl">'+f+'</div><div class="acts"><button class="btn ok" data-a="'+r.id+'">Accept</button><button class="btn no" data-r="'+r.id+'">Reject</button></div></div>'}).join(''):'<div class="msg">Nothing here.</div>';
+ }).catch(function(){$('list').innerHTML='<div class="msg">Please log in as owner at /owner first.</div>'})}
+function ids(){return Object.keys(S.sel).filter(function(k){return S.sel[k]}).map(Number)}
+function ask(txt,fn){$('mt').textContent=txt;$('modal').style.display='flex';$('my').onclick=function(){$('modal').style.display='none';fn()}}
+$('mc').onclick=function(){$('modal').style.display='none'};
+function setS(list,st){fetch('/api/review_set',{method:'POST',credentials:'same-origin',headers:{'X-SPX':'1','Content-Type':'application/json'},body:JSON.stringify({ids:list,status:st})}).then(function(r){return r.json()}).then(function(d){$('msg').textContent=d.ok?('Done: '+d.changed+' changed, '+d.skipped+' skipped'):('Error: '+(d.error||'?'));S.sel={};load()})}
+$('list').addEventListener('click',function(e){var t=e.target,a=t.getAttribute('data-a'),r=t.getAttribute('data-r'),c=t.getAttribute('data-c');
+ if(a)setS([Number(a)],'accepted');if(r)setS([Number(r)],'owner_rejected');if(c){S.sel[c]=t.checked;t.closest('.card').classList.toggle('sel',t.checked)}});
+$('all').onclick=function(){document.querySelectorAll('[data-c]').forEach(function(x){x.checked=true;S.sel[x.getAttribute('data-c')]=true;x.closest('.card').classList.add('sel')})};
+$('acc').onclick=function(){var l=ids();if(!l.length){$('msg').textContent='Select first';return}ask('Accept '+l.length+' drafts?',function(){setS(l,'accepted')})};
+$('rej').onclick=function(){var l=ids();if(!l.length){$('msg').textContent='Select first';return}ask('Reject '+l.length+' drafts?',function(){setS(l,'owner_rejected')})};
+$('prev').onclick=function(){S.off=Math.max(0,S.off-S.lim);load()};$('next').onclick=function(){if(S.off+S.lim<S.total){S.off+=S.lim;load()}};
+document.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});b.classList.add('on');S.status=b.getAttribute('data-s');S.off=0;S.sel={};load()}});
+$('role').onchange=$('fl').onchange=function(){S.off=0;load()};var tm;$('q').oninput=function(){clearTimeout(tm);tm=setTimeout(function(){S.off=0;load()},350)};
+load();
+</script></body></html>

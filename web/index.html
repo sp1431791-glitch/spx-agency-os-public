@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPX Command</title>
+<style>
+:root{--bg:#070b14;--bg2:#0d1322;--card:#111a2e;--card2:#16213a;--edge:#26314d;--txt:#e8edf7;--dim:#8b9ab5;--acc:#3b82f6;--acc2:#60a5fa;--green:#4ade80;--amber:#fbbf24;--red:#fb7185;--r:14px;--s:8px}
+.col,.tile,.rw,.badge,.grid .card{box-shadow:0 6px 18px rgba(2,8,20,.35)}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(1200px 500px at 15% -10%,#16264a55,transparent),var(--bg);color:var(--txt);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 calc(var(--s)*2) calc(var(--s)*6);max-width:1180px;margin:0 auto;font-variant-numeric:tabular-nums;animation:fi .5s ease both}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes pu{0%,100%{box-shadow:0 0 0 0 #4ade8066}50%{box-shadow:0 0 0 6px #4ade8000}}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--s)*1.5);padding:calc(var(--s)*2.5) 0 var(--s)}
+h1{font-size:22px;font-weight:700;letter-spacing:.14em}h1 span{color:var(--acc)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+nav a{color:var(--dim);font-size:13px;text-decoration:none;padding:6px 12px;border:1px solid var(--edge);border-radius:999px;background:var(--bg2);transition:.2s}
+nav a:hover{color:var(--txt);border-color:var(--acc2);transform:translateY(-1px)}
+.sub{color:var(--dim);font-size:12.5px;margin-bottom:calc(var(--s)*2)}
+h2{font-size:12px;font-weight:600;color:var(--dim);margin:calc(var(--s)*3) 0 var(--s);text-transform:uppercase;letter-spacing:.12em}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:var(--r);padding:calc(var(--s)*1.75)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:calc(var(--s)*1.5)}
+.grid .card h3{font-size:14px;font-weight:600;margin-bottom:2px}
+.role{color:var(--dim);font-size:12px}
+.state{display:inline-block;margin-top:var(--s);padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600}
+.online,.active,.shipped{background:#14532d66;color:var(--green)}.degraded{background:#78350f66;color:var(--amber)}.offline{background:#7f1d1d66;color:var(--red)}
+.detail{color:var(--dim);font-size:12px;margin-top:6px}
+.feed div{border-left:2px solid var(--acc2);padding:6px 12px;font-size:13px;margin-bottom:6px;word-break:break-word;background:var(--card2);border-radius:0 8px 8px 0}
+.feed .ts,.feed small{color:var(--dim);font-size:11px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--s)*1.5)}
+.col{background:var(--card);border:1px solid var(--edge);border-radius:var(--r);padding:calc(var(--s)*1.5);min-height:60px}
+.col h4{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.1em;margin-bottom:var(--s)}
+.col .t{font-size:13px;padding:6px 0;border-bottom:1px solid #ffffff0d}
+.empty{color:var(--dim);font-size:12px;font-style:italic}
+.badge{background:var(--card);border:1px solid var(--edge);border-radius:10px;padding:8px 12px;font-size:12.5px;display:inline-block;margin:3px 6px 3px 0}.badge b{color:var(--acc)}
+.src{font-size:11px;color:var(--dim);margin-top:calc(var(--s)*3)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--s)*1.5);margin-bottom:calc(var(--s)*1.5)}
+.tile{background:var(--card2);border:1px solid var(--edge);border-radius:12px;padding:12px 14px}.tile b{display:block;font-size:28px;font-weight:700;line-height:1.1}.tile span{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.1em}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:8px}
+.rw{display:flex;gap:10px;align-items:flex-start;background:var(--card2);border:1px solid var(--edge);border-radius:12px;padding:10px 12px;transition:.2s}.rw:hover{border-color:var(--acc2)}
+.dot{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:none;background:var(--dim)}.dot.doing{background:var(--green);animation:pu 1.8s infinite}.dot.review{background:var(--amber)}.dot.blocked{background:var(--red)}
+.rw b{font-size:14px;display:block}.rw small{color:var(--dim);font-size:12px;display:block;word-break:break-word}.rw em{font-style:normal;font-size:11px;color:var(--dim)}
+@media(min-width:641px){body{max-width:1400px;padding-left:220px}header{position:fixed;left:0;top:0;bottom:0;width:200px;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:0;padding:22px 14px;background:var(--bg2);border-right:1px solid var(--edge);z-index:40}header h1{font-size:18px;margin-bottom:20px}header nav{margin:0;flex-direction:column;flex-wrap:nowrap;width:100%;gap:8px}header nav a{display:block;border-radius:10px;padding:9px 12px;text-align:left}}
+@media(max-width:640px){.tiles{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.rows{grid-template-columns:1fr}body{font-size:14px;padding-bottom:64px}header{flex-wrap:wrap}header nav{position:fixed;left:0;right:0;bottom:0;margin:0;padding:10px 12px;background:var(--bg2);border-top:1px solid var(--edge);justify-content:space-around;z-index:50}header nav a{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script src="theme.js"></script><script>if(self!==top){document.write("<style>header{display:none!important}#spxth{display:none!important}body{max-width:none!important;margin:0!important}</style>")}</script><link rel="stylesheet" href="skin.css"><link rel="stylesheet" href="skeleton.css"></head>
+<body>
+<header><h1>SPX <span>COMMAND</span></h1><nav><a href="jarvis_ceo.html">JARVIS</a><a href="/office.html">Office</a><a href="building.html">2D floor</a><a href="upgrades.html">Upgrades</a><a href="history.html">History</a><a href="scorecard.html">Scorecard</a><a href="voice.html">Assistant</a></nav></header>
+<div id="hubmount"></div><script src="orb.js" type="module"></script><script src="hub.js" type="module"></script>
+<div class="sub">Real-time agent status &middot; real data only &middot; refreshes every 30s &middot; <span id="gen">loading…</span></div>
+<h2>Who is doing what now</h2>
+<div class="card" id="now" style="padding:10px"><div class="sk t"></div><div class="sk l f"></div><div class="sk l m"></div><div class="sk l s"></div></div>
+<h2>CEO dispatch log</h2>
+<div class="feed card" id="disp"><small>no dispatches yet</small></div>
+<h2>Agents</h2>
+<div class="grid" id="agents"></div>
+<h2>Activity</h2>
+<div class="feed card" id="feed"></div>
+<h2>Kanban</h2>
+<div class="cols">
+  <div class="col"><h4>To do</h4><div id="k-todo"></div></div>
+  <div class="col"><h4>Doing</h4><div id="k-doing"></div></div>
+  <div class="col"><h4>Done</h4><div id="k-done"></div></div>
+</div>
+<h2>Client funnel</h2>
+<div class="card" id="funnel" style="padding:10px"><div class="empty">loading…</div></div>
+<h2>Approvals queue</h2>
+<div class="feed card" id="appr"><small>loading…</small></div>
+<h2>Connectors</h2>
+<div class="grid" id="conn" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"></div>
+<h2>Build — Eunvera</h2>
+<div id="build"></div>
+<div class="src" id="src"></div>
+<script>
+async function tick() {
+  try {
+    const d = await (await fetch('status.json?t=' + Date.now())).json();
+    document.getElementById('gen').textContent = 'updated ' + d.generated_at;
+    document.getElementById('agents').innerHTML = (d.agents||[]).map(a =>
+      `<div class="card"><h3>${a.name}</h3><div class="role">${a.role}</div><span class="state ${a.state}">${a.state}</span><div class="detail">${a.detail}</div></div>`).join('');
+    document.getElementById('feed').innerHTML = d.activity.map(e =>
+      `<div>${e.ts ? `<span class="ts">${e.ts}</span><br>` : ''}${e.what}</div>`).join('');
+    for (const c of ['todo', 'doing', 'done']) {
+      const items = d.kanban[c] || [];
+      document.getElementById('k-' + c).innerHTML = items.length ? items.map(t => `<div class="t">${t}</div>`).join('') : '<div class="empty">no tasks yet</div>';
+    }
+    const b = d.build || {};
+    document.getElementById('build').innerHTML =
+      `<span class="badge">HEAD <b>${b.head || '?'}</b></span><span class="badge">APK <b>${b.apk || 'no data'}</b></span>` +
+      (b.recent_commits || []).map(c => `<span class="badge">${c}</span>`).join('');
+    document.getElementById('src').textContent = 'sources: ' + Object.entries(d.sources).map(([k, v]) => k + '=' + v).join(' · ');
+  } catch (e) {
+    document.getElementById('gen').textContent = 'refresh failed: ' + e.message;
+  }
+}
+async function who(){
+  const j=async n=>{try{return await (await fetch(n+'?t='+Date.now())).json()}catch(e){return null}};
+  const T=((await j('tasks.json'))||{tasks:[]}).tasks, R=((await j('roster.json'))||{roster:[]}).roster;
+  const by={};T.forEach(k=>{if(k.role&&['doing','review','blocked'].includes(k.status))(by[k.role]=by[k.role]||[]).push(k)});
+  const c={doing:0,review:0,blocked:0,idle:0};const lf=T.filter(k=>k.finished).sort((a,b)=>a.finished<b.finished?1:-1)[0];if(lf)gen.textContent='last task finished '+lf.finished+' (#'+lf.id+')';
+  const rows=R.map(r=>{const ks=by[r.id]||[];const st=ks.some(k=>k.status==='doing')?'doing':ks.some(k=>k.status==='review')?'review':ks.some(k=>k.status==='blocked')?'blocked':'idle';c[st]++;
+    const k=ks.slice().sort((a,b)=>(b.status==='doing')-(a.status==='doing')||b.id-a.id)[0];return `<div class="rw"><span class="dot ${st}"></span><div><b>${r.name}</b><em>${st}</em><small>${k?('#'+k.id+' '+k.title.slice(0,90)):'no open task'}</small></div></div>`});
+  now.innerHTML=`<div class="tiles"><div class="tile"><b style="color:var(--green)">${c.doing}</b><span>roles doing</span></div><div class="tile"><b style="color:var(--amber)">${c.review}</b><span>roles in review</span></div><div class="tile"><b style="color:var(--red)">${T.filter(k=>k.status==='blocked').length}</b><span>blocked tasks (all time)</span></div><div class="tile"><b>${c.idle}</b><span>idle of ${R.length} roles</span></div></div><div class="rows">${rows.join('')}</div><small style="color:var(--dim);display:block;margin-top:8px">counts from tasks.json</small>`;
+  try{const L=(await (await fetch('dispatch.jsonl?t='+Date.now())).text()).split('\n').filter(Boolean).map(JSON.parse).slice(-12).reverse();
+    if(L.length)disp.innerHTML=L.map(o=>`<div><small>${o.ts}</small> CEO → <b>${o.to||'nobody'}</b> #${o.task} ${o.action}${o.why?' ('+o.why+')':''}: ${o.title}</div>`).join('')}catch(e){}
+}
+async function extra(){
+  const J=async n=>{try{const r=await fetch(n+'?t='+Date.now());return r.ok?await r.json():null}catch(e){return null}};
+  const F=await J('funnel.json');
+  if(F){
+    const st=[['Leads found',F.leads_found],['Contacts approved',F.contacts_approved],['Replies',F.replies],['Meetings',F.meetings],['Paid clients',F.paid_clients]];
+    funnel.innerHTML='<div class="tiles" style="grid-template-columns:repeat(5,1fr);margin-bottom:4px">'+st.map(x=>`<div class="tile"><b style="font-size:22px">${x[1]==null?'0':x[1]}</b><span>${x[0]}</span></div>`).join('')+'</div><small style="color:var(--dim)">'+(F.note||'')+' · updated '+(F.generated_at||'?')+'</small>';
+  } else funnel.innerHTML='<div class="empty">no funnel data</div>';
+  const A=await J('approvals.json');
+  const AL=(A&&A.approvals)||[];
+  appr.innerHTML=AL.length?AL.slice(-8).reverse().map(a=>`<div><span class="ts">${a.id} · ${a.status||'pending'}</span><br><b>${a.title||''}</b><br><small>${a.risk||a.reason||''}</small></div>`).join(''):'<small>no approvals pending</small>';
+  const C=await J('connectors.json');
+  const CL=(C&&C.connectors)||[];
+  conn.innerHTML=CL.length?CL.map(c=>`<div class="card"><h3>${c.name||c.id}</h3><span class="state ${/live|connected/i.test(c.status||'')?'online':/stub|not/i.test(c.status||'')?'offline':'degraded'}">${c.status||'unknown'}</span><div class="detail">${c.detail||''}</div></div>`).join(''):'<div class="empty">no connector data</div>';
+}
+extra();setInterval(extra,30000);
+who();setInterval(who,30000);
+tick(); setInterval(tick, 30000);
+</script>
+<script src="nav.js" defer></script></body>
+</html>

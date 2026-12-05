@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gym WhatsApp Assistant</title>
+<style>
+  body{margin:0;font-family:system-ui,sans-serif;background:#000;color:#c7c9cc;line-height:1.4}
+  h1,h2{margin:0.5rem 0}
+  header{padding:1rem;background:#343638}
+  section{padding:1rem 0;border-top:1px solid #343638}
+  .section-header{display:flex;align-items:center;margin-bottom:0.5rem}
+  .section-header input{margin-left:0.5rem;width:4rem;padding:0.25rem;background:#293036;color:#c7c9cc;border:1px solid #343638;border-radius:3px}
+  ul{list-style:none;padding:0;margin:0}
+  li{padding:0.75rem 0;border-bottom:1px solid #343638}
+  button{background:#c7c9cc;color:#000;border:none;padding:0.25rem 0.5rem;margin-left:0.5rem;border-radius:3px;cursor:pointer}
+  button:disabled{background:#555;color:#999;cursor:not-allowed}
+  textarea{width:100%;height:4rem;background:#293036;color:#c7c9cc;border:1px solid #343638;border-radius:3px;padding:0.5rem;font-family:inherit;font-size:1rem}
+  table{width:100%;border-collapse:collapse}
+  td{padding:0.5rem;border-bottom:1px solid #343638}
+  input[type=text]{width:100%;background:#293036;color:#c7c9cc;border:1px solid #343638;border-radius:3px;padding:0.25rem;font-family:inherit;font-size:1rem}
+  @media (min-width:1440px){body{font-size:1.05rem}}
+</style>
+</head>
+<body>
+<header><h1>Gym WhatsApp Assistant</h1></header>
+
+<div id="app">
+  <section id="expiring-members">
+    <div class="section-header">
+      Members expiring within <input type="number" id="daysInput" min="1" value="7">
+      days
+    </div>
+    <ul id="membersList"></ul>
+  </section>
+
+  <section id="drafts">
+    <h2>Drafts Inbox</h2>
+    <ul id="draftInboxList"></ul>
+  </section>
+
+  <section id="approved-drafts">
+    <h2>Approved Drafts</h2>
+    <ul id="approvedList"></ul>
+  </section>
+
+  <section id="settings">
+    <h2>Connections</h2>
+    <table>
+      <tbody>
+        <tr>
+          <td>WhatsApp Business API</td>
+          <td>OFF</td>
+          <td><input type="text" aria-label="add key later" placeholder="add key later" disabled></td>
+        </tr>
+        <tr>
+          <td>Payment gateway</td>
+          <td>OFF</td>
+          <td><input type="text" aria-label="add key later" placeholder="add key later" disabled></td>
+        </tr>
+        <tr>
+          <td>AI model</td>
+          <td>OFF</td>
+          <td><input type="text" aria-label="add key later" placeholder="add key later" disabled></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<script src="spxdb.js"></script>
+<script>
+(() => {
+  const daysInput = document.getElementById('daysInput');
+  const membersList = document.getElementById('membersList');
+  const draftInboxList = document.getElementById('draftInboxList');
+  const approvedList = document.getElementById('approvedList');
+
+  // Helper: format ISO date to readable string
+  const formatDate = iso => new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+
+  // Draft message template
+  const buildMessage = (name, expiry) => `Hi ${name}, your membership expires on ${formatDate(expiry)}. Feel free to renew at your convenience – we’re happy to help, but there's no pressure and no guaranteed discounts.`;
+
+  // Load expiring members
+  const loadMembers = async () => {
+    const days = parseInt(daysInput.value) || 7;
+    try {
+      const members = await window.SPX.expiringWithin(days);
+      renderMembers(members);
+    } catch (e) { console.error('expiringWithin error', e); }
+  };
+
+  // Render members list
+  const renderMembers = members => {
+    membersList.innerHTML = '';
+    if (!members?.length) return;
+    members.forEach(m => {
+      const li = document.createElement('li');
+      li.innerHTML = `<strong>${m.name}</strong> – <em>${formatDate(m.expiry)}</em>`;
+      const btn = document.createElement('button');
+      btn.textContent = 'Draft reminder';
+      btn.onclick = async () => {
+        const draft = {
+          id: window.SPX.uid(),
+          memberId: m.id,
+          text: buildMessage(m.name, m.expiry),
+          status: 'draft',
+          created: new Date().toISOString()
+        };
+        try {
+          await window.SPX.add('drafts', draft);
+          loadDrafts();
+        } catch (e) { console.error('add draft error', e); }
+      };
+      li.appendChild(btn);
+      membersList.appendChild(li);
+    });
+  };
+
+  // Load drafts
+  const loadDrafts = async () => {
+    try {
+      const drafts = await window.SPX.list('drafts');
+      renderDraftInbox(drafts.filter(d => d.status === 'draft'));
+      renderApproved(drafts.filter(d => d.status === 'approved'));
+    } catch (e) { console.error('list drafts error', e); }
+  };
+
+  // Render drafts inbox
+  const renderDraftInbox = drafts => {
+    draftInboxList.innerHTML = '';
+    if (!drafts?.length) { draftInboxList.textContent = 'No drafts pending'; return; }
+    drafts.forEach(d => {
+      const li = document.createElement('li');
+      const textarea = document.createElement('textarea');
+      textarea.value = d.text;
+      const approveBtn = document.createElement('button');
+      approveBtn.textContent = 'Approve';
+      approveBtn.onclick = async () => {
+        try { await window.SPX.update('drafts', d.id, { status: 'approved' }); loadDrafts(); } catch(e){console.error(e);}
+      };
+      const rejectBtn = document.createElement('button');
+      rejectBtn.textContent = 'Reject';
+      rejectBtn.onclick = async () => {
+        try { await window.SPX.update('drafts', d.id, { status: 'rejected' }); loadDrafts(); } catch(e){console.error(e);}
+      };
+      li.appendChild(textarea);
+      li.appendChild(approveBtn);
+      li.appendChild(rejectBtn);
+      draftInboxList.appendChild(li);
+    });
+  };
+
+  // Render approved drafts with wa.me link
+  const renderApproved = drafts => {
+    approvedList.innerHTML = '';
+    if (!drafts?.length) { approvedList.textContent = 'No approved drafts'; return; }
+    drafts.forEach(d => {
+      const li = document.createElement('li');
+      li.textContent = d.text + ' ';
+      const linkBtn = document.createElement('button');
+      linkBtn.textContent = 'Open WhatsApp';
+      linkBtn.onclick = () => {
+        const url = `https://wa.me/?text=${encodeURIComponent(d.text)}`;
+        window.open(url, '_blank');
+      };
+      li.appendChild(linkBtn);
+      approvedList.appendChild(li);
+    });
+  };
+
+  daysInput.addEventListener('change', loadMembers);
+
+  document.addEventListener('DOMContentLoaded', () => {
+    loadMembers();
+    loadDrafts();
+  });
+})();
+</script>
+</body>
+</html>

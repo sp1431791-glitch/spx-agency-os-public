@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPX Office - live floor</title>
+<style>
+  html,body{margin:0;padding:0;background:#070b14;color:#dfe7f0;font:13px/1.45 system-ui,sans-serif;height:100%;overflow:hidden}
+  #cv{display:block;width:100vw;height:100vh}
+  .panel{position:fixed;background:rgba(10,16,28,.92);border:1px solid #1e2c44;border-radius:8px;padding:10px 12px}
+  #hud{top:10px;left:10px;min-width:210px}
+  #hud h1{font-size:14px;margin:0 0 2px;color:#7fd4ff}
+  #hud .sub{color:#8aa0bd;font-size:11px;margin-bottom:6px}
+  .counts{display:flex;gap:10px;font-size:12px}
+  .counts b{display:block;font-size:17px}
+  .c-work{color:#3ddc84}.c-rev{color:#f5b942}.c-idle{color:#8aa0bd}
+  #orders{top:10px;right:10px;width:250px;max-height:42vh;overflow:auto}
+  #orders h2, #log h2, #ceo h2{font-size:11px;letter-spacing:.08em;color:#7fd4ff;margin:0 0 6px;text-transform:uppercase}
+  #orders .ord{padding:5px 0;border-top:1px solid #18263c;font-size:11.5px}
+  #orders .ord .st{color:#f5b942}
+  #log{left:10px;bottom:10px;width:340px;max-height:30vh;overflow:auto}
+  #log .ev{font-size:11px;color:#9db1c9;padding:3px 0;border-top:1px solid #141f31}
+  #log .ev b{color:#dfe7f0}
+  #ceo{bottom:10px;right:10px;width:250px}
+  #ceo .row{font-size:11.5px;padding:3px 0;color:#9db1c9}
+  #ceo .row b{color:#dfe7f0}
+  .tag{display:inline-block;background:#12203a;border:1px solid #23406a;border-radius:5px;padding:1px 7px;font-size:10.5px;color:#7fd4ff;margin-left:6px}
+  #tip{position:fixed;pointer-events:none;background:#0b1424;border:1px solid #2b4a77;border-radius:6px;padding:6px 9px;font-size:11.5px;display:none;z-index:5;max-width:260px}
+  @media (max-width:700px){
+    #ceo{display:none}
+    #orders{top:auto;bottom:8px;right:8px;width:46vw;max-height:34vh}
+    #log{left:8px;bottom:8px;width:46vw;max-height:34vh}
+    #hud{min-width:0;padding:8px 10px}
+    details summary{cursor:pointer;color:#7fd4ff;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  }
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div class="panel" id="hud"><h1>SPX Agency HQ</h1><div class="sub">live floor - real board state only</div>
+  <div class="counts">
+    <span class="c-work"><b id="nWork">-</b>working</span>
+    <span class="c-rev"><b id="nRev">-</b>review</span>
+    <span class="c-idle"><b id="nIdle">-</b>idle</span>
+  </div>
+  <div class="sub" id="upd"></div>
+</div>
+<div class="panel" id="orders"><details id="ordDet" open><summary>Order box (live tasks)</summary><div id="ordList">loading...</div></details></div>
+<div class="panel" id="log"><details id="logDet" open><summary>Event console</summary><div id="evList">loading...</div></details></div>
+<div class="panel" id="ceo"><h2>CEO panel</h2>
+  <div class="row">CEO: <b>Jarvis</b><span class="tag" id="ceoState">idle</span></div>
+  <div class="row" id="ceoDetail">no task assigned</div>
+  <div class="row">Agents on floor: <b id="ceoCount">-</b></div>
+  <div class="row">Board: <b id="ceoBoard">-</b> tasks total</div>
+</div>
+<div id="tip"></div>
+<script>
+var cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+var W, H, DPR = Math.min(2, window.devicePixelRatio || 1);
+function resize(){ W = innerWidth; H = innerHeight; cv.width = W*DPR; cv.height = H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0); }
+resize(); addEventListener('resize', resize);
+
+var roster = [], rstate = {}, tasks = [], agents = [], zones = [];
+var TILE_W = innerWidth < 700 ? 32 : 46, TILE_H = innerWidth < 700 ? 16 : 23, ORIGIN = {x:0, y:0};
+var pan = {x:0, y:0}, dragging = false, dragStart = null, hover = null;
+
+function iso(gx, gy){ return { x: ORIGIN.x + (gx-gy)*TILE_W/2 + pan.x, y: ORIGIN.y + (gx+gy)*TILE_H/2 + pan.y }; }
+
+function statusOf(id){
+  var s = rstate[id];
+  if (!s) return 'idle';
+  if (s.state === 'active') return 'working';
+  if (s.state === 'review') return 'review';
+  return 'idle';
+}
+
+function layout(){
+  // group agents by dept, CEO apart
+  var depts = {};
+  roster.forEach(function(r){
+    if (r.id === 'jarvis' || r.id === 'ceo') return;
+    (depts[r.dept||'Ops'] = depts[r.dept||'Ops'] || []).push(r);
+  });
+  zones = []; agents = [];
+  var names = Object.keys(depts).sort();
+  var cols = Math.ceil(Math.sqrt(names.length));
+  var ZX = 8, ZY = 6, GAP = 2;
+  names.forEach(function(d, i){
+    var zx = (i % cols) * (ZX+GAP), zy = Math.floor(i / cols) * (ZY+GAP);
+    zones.push({name:d, x:zx, y:zy, w:ZX, h:ZY, n:depts[d].length});
+    depts[d].forEach(function(r, j){
+      var perRow = Math.max(2, Math.floor(ZX/2));
+      var ax = zx + 1 + (j % perRow) * 2, ay = zy + 1 + Math.floor(j / perRow) * 2;
+      agents.push({id:r.id, name:r.name, dept:d, gx:ax, gy:ay, phase:Math.random()*6.28});
+    });
+  });
+  // CEO office: its own zone at the left edge
+  zones.push({name:'CEO OFFICE', x:-5, y:2, w:4, h:4, n:1});
+  agents.push({id:'ceo', name:'Jarvis (CEO)', dept:'CEO', gx:-3.5, gy:4, ceo:true, phase:0});
+  var minX = 99, maxX = -99, maxY = 0;
+  zones.forEach(function(z){ minX = Math.min(minX, z.x); maxX = Math.max(maxX, z.x+z.w); maxY = Math.max(maxY, z.y+z.h); });
+  ORIGIN.x = W/2; ORIGIN.y = innerWidth < 700 ? 150 : 100;
+  pan.x = -((minX+maxX)/2)*TILE_W/2 + TILE_W; pan.y = 0;
+}
+
+function drawDesk(x, y){
+  ctx.fillStyle = '#3a2c1c';
+  ctx.beginPath();
+  ctx.moveTo(x, y-8); ctx.lineTo(x+16, y); ctx.lineTo(x, y+8); ctx.lineTo(x-16, y); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#2a1f13';
+  ctx.beginPath(); ctx.moveTo(x-16, y); ctx.lineTo(x, y+8); ctx.lineTo(x, y+14); ctx.lineTo(x-16, y+6); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#241a10';
+  ctx.beginPath(); ctx.moveTo(x+16, y); ctx.lineTo(x, y+8); ctx.lineTo(x, y+14); ctx.lineTo(x+16, y+6); ctx.closePath(); ctx.fill();
+  // screen
+  ctx.fillStyle = '#0e1626'; ctx.fillRect(x-6, y-15, 12, 8);
+  ctx.fillStyle = '#3d9dff'; ctx.fillRect(x-5, y-14, 10, 6);
+}
+
+function drawAgent(a, t){
+  var p = iso(a.gx, a.gy);
+  var st = statusOf(a.id);
+  var bob = (st === 'working') ? Math.sin(t/280 + a.phase)*1.6 : 0;
+  drawDesk(p.x, p.y);
+  // figure
+  var fy = p.y - 16 + bob;
+  ctx.fillStyle = a.ceo ? '#7fd4ff' : '#5b7ea6';
+  ctx.beginPath(); ctx.arc(p.x, fy, 4.4, 0, 7); ctx.fill();           // head
+  ctx.fillStyle = a.ceo ? '#3a9bd8' : '#39536f';
+  ctx.beginPath(); ctx.ellipse(p.x, fy+8, 5, 6.5, 0, 0, 7); ctx.fill(); // body
+  // status dot
+  ctx.fillStyle = st==='working' ? '#3ddc84' : (st==='review' ? '#f5b942' : '#5c6b80');
+  ctx.beginPath(); ctx.arc(p.x+7, fy-3, 2.6, 0, 7); ctx.fill();
+  // label
+  ctx.font = '600 9.5px system-ui';
+  ctx.textAlign = 'center';
+  var label = a.name + (a.ceo ? '' : '');
+  var tw = ctx.measureText(label).width;
+  ctx.fillStyle = 'rgba(8,13,24,.85)';
+  ctx.fillRect(p.x - tw/2 - 4, fy - 18, tw + 8, 12);
+  ctx.fillStyle = st==='working' ? '#bff5d6' : '#c8d6e8';
+  ctx.fillText(label, p.x, fy - 11.5);
+}
+
+function drawZone(z){
+  var c1 = iso(z.x, z.y), c2 = iso(z.x+z.w, z.y), c3 = iso(z.x+z.w, z.y+z.h), c4 = iso(z.x, z.y+z.h);
+  ctx.fillStyle = 'rgba(24,38,64,.55)';
+  ctx.strokeStyle = 'rgba(63,101,150,.5)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(c1.x,c1.y); ctx.lineTo(c2.x,c2.y); ctx.lineTo(c3.x,c3.y); ctx.lineTo(c4.x,c4.y); ctx.closePath(); ctx.fill(); ctx.stroke();
+  var lab = iso(z.x + z.w/2, z.y - 1.3);
+  ctx.font = '700 11px system-ui'; ctx.textAlign = 'center';
+  ctx.fillStyle = 'rgba(8,13,24,.9)';
+  var lt = z.name + ' (' + z.n + ')';
+  ctx.fillRect(lab.x - ctx.measureText(lt).width/2 - 4, lab.y - 8, ctx.measureText(lt).width + 8, 13);
+  ctx.fillStyle = '#7fd4ff';
+  ctx.fillText(lt, lab.x, lab.y);
+}
+
+function drawFloor(){
+  // wood-plank isometric floor
+  var ext = 30;
+  ctx.fillStyle = '#191009';
+  ctx.fillRect(0,0,W,H);
+  for (var i=-ext; i<ext; i++){
+    var a = iso(i, -ext), b = iso(i, ext);
+    ctx.strokeStyle = i%2 ? '#33241679' : '#2a1d1279';
+    ctx.lineWidth = TILE_W/2 - 2;
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+  }
+  // back walls along the top edges of the used floor
+  var minz = 99, maxz = -99, topy = 99;
+  zones.forEach(function(z){ minz = Math.min(minz, z.x); maxz = Math.max(maxz, z.x+z.w); topy = Math.min(topy, z.y); });
+  var w1 = iso(minz-1, topy-1.6), w2 = iso(maxz+1, topy-1.6);
+  ctx.fillStyle = '#101c33';
+  ctx.beginPath(); ctx.moveTo(w1.x, w1.y); ctx.lineTo(w2.x, w2.y); ctx.lineTo(w2.x, w2.y-56); ctx.lineTo(w1.x, w1.y-56); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = '#274b7a'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(w1.x,w1.y-56); ctx.lineTo(w2.x,w2.y-56); ctx.stroke();
+  ctx.fillStyle = '#0b1626';
+  ctx.beginPath(); ctx.moveTo(w1.x, w1.y); ctx.lineTo(w1.x, w1.y-56); ctx.lineTo(w1.x-10, w1.y-46); ctx.lineTo(w1.x-10, w1.y+10); ctx.closePath(); ctx.fill();
+}
+
+function render(t){
+  ctx.clearRect(0,0,W,H);
+  drawFloor();
+  zones.forEach(drawZone);
+  agents.slice().sort(function(a,b){ return (a.gx+a.gy)-(b.gx+b.gy); }).forEach(function(a){ drawAgent(a, t||0); });
+  requestAnimationFrame(render);
+}
+
+function panel(){
+  var w=0, r=0, i=0;
+  roster.forEach(function(x){ var s = statusOf(x.id); if (s==='working') w++; else if (s==='review') r++; else i++; });
+  document.getElementById('nWork').textContent = w;
+  document.getElementById('nRev').textContent = r;
+  document.getElementById('nIdle').textContent = i;
+  document.getElementById('upd').textContent = 'updated ' + new Date().toLocaleTimeString();
+  document.getElementById('ceoCount').textContent = roster.length;
+  document.getElementById('ceoBoard').textContent = tasks.length;
+  var cs = rstate['jarvis'] || rstate['ceo'];
+  document.getElementById('ceoState').textContent = cs ? cs.state : 'idle';
+  document.getElementById('ceoDetail').textContent = cs ? (cs.detail||'').slice(0,90) : 'no task assigned';
+  var doing = tasks.filter(function(k){ return k.status === 'doing'; });
+  document.getElementById('ordList').innerHTML = doing.length
+    ? doing.slice(0, 12).map(function(k){ return '<div class="ord"><span class="st">'+k.status+'</span> <b>'+(k.role||'')+'</b><br>'+(k.title||'').slice(0,80)+'</div>'; }).join('')
+    : '<div class="ord">no live tasks right now</div>';
+  var fin = tasks.filter(function(k){ return k.finished; }).sort(function(a,b){ return a.finished < b.finished ? 1 : -1; }).slice(0, 8);
+  document.getElementById('evList').innerHTML = fin.map(function(k){
+    return '<div class="ev"><b>#'+k.id+'</b> '+(k.role||'')+' - '+(k.title||'').slice(0,52)+' <span style="color:#5c6b80">'+(k.finished||'')+'</span></div>';
+  }).join('') || '<div class="ev">no events yet</div>';
+}
+
+function load(){
+  Promise.all([
+    fetch('/roster.json').then(function(r){ return r.json(); }),
+    fetch('/tasks.json').then(function(r){ return r.json(); }),
+    fetch('/roster_state.json').then(function(r){ return r.json(); }).catch(function(){ return {roles:{}}; })
+  ]).then(function(d){
+    roster = d[0].roster || [];
+    tasks = d[1].tasks || [];
+    rstate = (d[2] && d[2].roles) || {};
+    layout(); panel();
+  }).catch(function(e){
+    document.getElementById('ordList').textContent = 'data unavailable - ' + e.message;
+  });
+}
+if (innerWidth < 700){ document.getElementById('ordDet').removeAttribute('open'); document.getElementById('logDet').removeAttribute('open'); }
+load(); setInterval(load, 15000);
+requestAnimationFrame(render);
+
+// pan + hover tooltip
+cv.addEventListener('mousedown', function(e){ dragging = true; dragStart = {x:e.clientX - pan.x, y:e.clientY - pan.y}; });
+cv.addEventListener('touchstart', function(e){ if(e.touches.length===1){ dragging = true; dragStart = {x:e.touches[0].clientX - pan.x, y:e.touches[0].clientY - pan.y}; } }, {passive:true});
+cv.addEventListener('touchmove', function(e){ if(dragging && e.touches.length===1){ pan.x = e.touches[0].clientX - dragStart.x; pan.y = e.touches[0].clientY - dragStart.y; } }, {passive:true});
+cv.addEventListener('touchend', function(){ dragging = false; });
+addEventListener('mouseup', function(){ dragging = false; });
+addEventListener('mousemove', function(e){
+  if (dragging){ pan.x = e.clientX - dragStart.x; pan.y = e.clientY - dragStart.y; return; }
+  var tip = document.getElementById('tip'); hover = null;
+  for (var i=0;i<agents.length;i++){
+    var p = iso(agents[i].gx, agents[i].gy);
+    if (Math.abs(e.clientX-p.x) < 16 && Math.abs(e.clientY-(p.y-16)) < 22){ hover = agents[i]; break; }
+  }
+  if (hover){
+    var st = statusOf(hover.id);
+    var det = (rstate[hover.id] && rstate[hover.id].detail) || 'no task assigned';
+    tip.style.display = 'block'; tip.style.left = (e.clientX+14)+'px'; tip.style.top = (e.clientY+10)+'px';
+    tip.innerHTML = '<b>'+hover.name+'</b> ('+hover.dept+')<br>state: '+st+'<br>'+det.slice(0,120);
+  } else tip.style.display = 'none';
+});
+</script>
+</body>
+</html>

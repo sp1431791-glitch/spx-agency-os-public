@@ -1,0 +1,657 @@
+{
+ "generated": "2026-12-01 01:04:28",
+ "label": "Real logs only. score = verifier pass rate (needs >=3 verdicts), an internal check, not an owner or external verdict.",
+ "totals": {
+  "tasks": 424,
+  "status": {
+   "review": 404,
+   "rejected": 1,
+   "blocked": 18,
+   "doing": 1
+  },
+  "roles": 37,
+  "skill_md": 3746
+ },
+ "tools_real": [
+  "local GGUF models (llama.cpp)",
+  "ovh-anon + pollinations online providers (currently 429/402)",
+  "Chrome headless screenshots",
+  "Obscura 0.2.8 CDP (not wired to roles)",
+  "verifier",
+  "self-upgrade loop",
+  "approvals state machine (no send code)"
+ ],
+ "missing_roles_spec_only": [
+  "Risk/Quality lead (QA Lead partly covers)",
+  "Product/Innovation lead",
+  "Data/BI analyst (Finance Watch partly covers)",
+  "Creative director (Designer and Video Director partly cover)"
+ ],
+ "agents": [
+  {
+   "agent": "ads-planner",
+   "dept": "Growth",
+   "kind": "helper",
+   "has_role_file": true,
+   "role_words": 135,
+   "tasks": {},
+   "verdict_pass": 0,
+   "verdict_fail": 0,
+   "top_provider": "none",
+   "skills_used": 0,
+   "recent_fail_reasons": [],
+   "score_pass_rate": null,
+   "training_need": "no verdicts yet: run 3 practice tasks"
+  },
+  {
+   "agent": "app-coder",
+   "dept": "Build",
+   "kind": "helper",
+   "has_role_file": true,
+   "role_words": 95,
+   "tasks": {
+    "review": 20
+   },
+   "verdict_pass": 3,
+   "verdict_fail": 1,
+   "top_provider": "pollinations",
+   "skills_used": 31,
+   "recent_fail_reasons": [
+    "ran it: evaluate('2+3*4') and every valid expression raised ValueError 'Disallowed syntax:"
+   ],
+   "score_pass_rate": 75,
+   "training_need": "fix: ran it: evaluate('2+3*4') and every valid expression raised ValueError 'Disallowed syntax:"
+  },
+  {
+   "agent": "billing-agent",
+   "dept": "Finance",
+   "kind": "helper",
+   "has_role_file": true,
+   "role_words": 130,
+   "tasks": {},
+   "verdict_pass": 0,
+   "verdict_fail": 0,
+   "top_provider": "none",
+   "skills_used": 0,
+   "recent_fail_reasons": [],
+   "score_pass_rate": null,
+   "training_need": "no verdicts yet: run 3 practice tasks"
+  },
+  {
+   "agent": "bug-hunter",
+   "dept": "QA",
+   "kind": "helper",
+   "has_role_file": true,
+   "role_words": 84,
+   "tasks": {
+    "review": 29,
+    "blocked": 2
+   },
+   "verdict_pass": 0,
+   "verdict_fail": 0,
+   "top_provider": "pollinations",
+   "skills_used": 54,
+   "recent_fail_reasons": [],
+   "score_pass_rate": null,
+   "training_need": "no verdicts yet: run 3 practice tasks"
+  },
+  {
+   "agent": "build-lead",
+   "dept": "Build",
+   "kind": "lead",
+   "has_role_file": true,
+   "role_words": 111,
+   "tasks": {
+    "review": 6,
+    "doing": 1
+   },
+   "verdict_pass": 1,
+   "verdict_fail": 0,
+   "top_provider": "pollinations",
+   "skills_used": 8,
+   "recent_fail_reasons": [],
+   "score_pass_rate": null,
+   "training_need": "no verdicts yet: run 3 practice tasks"
+  },
+  {
+   "agent": "call-agent",
+   "dept": "Sales",
+   "kind": "helper",
+   "has_role_file": true,
+   "role_words": 102,
+   "tasks": {
+    "review": 27,
+    "blocked": 1
+   },
+   "verdict_pass": 1,
+   "verdict_fail": 0,
+   "top_provider": "pollinations",
+   "skills_used": 52,
+   "recent_fail_reasons": [],
+   "score_pass_rate": null,
+   "training_need": "no verdicts yet: run 3 practice tasks"
+  },
+  {
+   "agent": "ceo",
+   "dept": "(not on roster)",
+   "kind": "",
+   "has_role_file": true,
+   "role_words": 51,
+   "tasks": {},
+   "verdict_pass": 0,
+   "verdict_fail": 0,
+   "top_provider": "none",
+   "skills_used": 0,
+   "recent_fail_reasons": [],
+   "score_pass_rate": null,
+   "training_need": "no verdicts yet: run 3 practice tasks"
+  },
+  {
+   "agent": "content-helper",
+   "dept": "Growth",
+   "kind": "helper",
+   "has_role_file": true,
+   "role_words": 88,
+   "tasks": {
+    "review": 19
+   },
+   "verdict_pass": 1,
+   "verdict_fail": 0,
+   "top_provider": "pollinations",
+   "skills_used": 35,
+   "recent_fail_reasons": [],
+   "score_pass_rate": null,
+   "training_need": "no verdicts yet: run 3 practice tasks"
+  },
+  {
+   "agent": "customer-finder",
+   "dept": "Research",
+   "kind": "helper",
+   "has_role_file": true,
+   "role_words": 107,
+   "tasks": {
+    "review": 11,
+    "blocked": 1
+   },
+   "verdict_pass": 1,
+   "verdict_fail": 0,
+   "top_provider": "ovh-anon:gpt-oss-20b",
+   "skills_used": 21,
+   "recent_fail_reasons": [],
+   "score_pass_rate": null,
+   "training_need": "no verdicts yet: run 3 practice tasks"
+  },
+  {
+   "agent": "deploy-helper",
+   "dept": "Ops",
+   "kind": "helper",
+   "has_role_file": true,
+   "role_words": 95,
+   "tasks": {
+    "review": 12
+   },
+   "verdict_pass": 0,
+   "verdict_fail": 0,
+   "top_provider": "pollinations",
+   "skills_used": 22,
+   "recent_fail_reasons": [],
+   "score_pass_rate": null,
+   "training_need": "no verdicts yet: run 3 practice tasks"
+  },
+  {
+   "agent": "designer",
+   "dept": "Build",
+   "kind": "helper",
+   "has_role_file": true,
+   "role_words": 91,
+   "tasks": {
+    "review": 30
+   },
+   "verdict_pass": 0,
+   "verdict_fail": 0,
+   "top_provider": "pollinations",
+   "skills_used": 54,
+   "recent_fail_reasons": [],
+   "score_pass_rate": null,
+   "training_need": "no verdicts yet: run 3 practice tasks"
+  },
+  {
+   "agent": "finance-watch",
+   "dept": "Ops",
+   "kind": "helper",
+   "has_role_file": true,
+   "role_words": 89,
+   "tasks": {
+    "review": 14,
+    "blocked": 2
+   },
+   "verdict_pass": 0,
+   "verdict_fail": 0,
+   "top_provider": "pollinations",
+   "skills_used": 26,
+   "recent_fail_reasons": [],
+   "score_pass_rate": null,
+   "training_need": "no verdicts yet: run 3 practice tasks"
+  },
+  {
+   "agent": "follow-up-helper",
+   "dept": "Sales",
+   "kind": "helper",
+   "has_role_file": true,
+   "role_words": 89,
+   "tasks": {
+    "review": 21
+   },
+   "verdict_pass": 0,
+   "verdict_fail": 0,
+   "top_provider": "pollinations",
+   "skills_used": 40,
+   "recent_fail_reasons": [],
+   "score_pass_rate": null,
+   "training_need": "no verdicts yet: run 3 practice tasks"
+  },
+  {
+   "agent": "growth-helper",
+   "dept": "Growth",
+   "kind": "helper",
+   "has_role_file": true,
+   "role_words": 96,
+   "tasks": {
+    "review": 16,
+    "blocked": 1
+   },
+   "verdict_pass": 1,
+   "verdict_fail": 0,
+   "top_provider": "pollinations",
+   "skills_used": 32,
+   "recent_fail_reasons": [],
+   "score_pass_rate": null,
+   "training_need": "no verdicts yet: run 3 practice tasks"
+  },
+  {
+   "agent": "human-behaviour-researcher",
+   "dept": "Research",
+   "kind": "helper",
+   "has_role_file": true,
+   "role_words": 178,
+   "tasks": {
+    "rejected": 1,
+    "blocked": 2,
+    "review": 14
+   },
+   "verdict_pass": 2,
+   "verdict_fail": 1,
+   "top_provider": "pollinations",
+   "skills_used": 24,
+   "recent_fail_reasons": [
+    "summary of HN front page invented items and ids not on the fetched page (hallucination); a"
+   ],
+   "score_pass_rate": 67,
+   "training_need": "fix: summary of HN front page invented items and ids not on the fetched page (hallucination); a"
+  },
+  {
+   "agent": "invoice-agent",
+   "dept": "Finance",
+   "kind": "lead",
+   "has_role_file": true,
+   "role_words": 186,
+   "tasks": {},
+   "verdict_pass": 0,
+   "verdict_fail": 0,
+   "top_provider": "none",
+   "skills_used": 0,
+   "recent_fail_reasons": [],
+   "score_pass_rate": null,
+   "training_need": "no verdicts yet: run 3 practice tasks"
+  },
+  {
+   "agent": "knowledge-keeper",
+   "dept": "Support",
+   "kind": "helper",
+   "has_role_file": true,
+   "role_words": 146,
+   "tasks": {},
+   "verdict_pass": 0,
+   "verdict_fail": 0,
+   "top_provider": "none",
+   "skills_used": 0,
+   "recent_fail_reasons": [],
+   "score_pass_rate": null,
+   "training_need": "no verdicts yet: run 3 practice tasks"
+  },
+  {
+   "agent": "lead-capture",
+   "dept": "Growth",
+   "kind": "helper",
+   "has_role_file": true,
+   "role_words": 133,
+   "tasks": {},
+   "verdict_pass": 0,
+   "verdict_fail": 0,
+   "top_provider": "none",
+   "skills_used": 0,
+   "recent_fail_reasons": [],
+   "score_pass_rate": null,
+   "training_need": "no verdicts yet: run 3 practice tasks"
+  },
+  {
+   "agent": "market-analyst",
+   "dept": "Research",
+   "kind": "helper",
+   "has_role_file": true,
+   "role_words": 93,
+   "tasks": {
+    "review": 20
+   },
+   "verdict_pass": 0,
+   "verdict_fail": 0,
+   "top_provider": "pollinations",
+   "skills_used": 40,
+   "recent_fail_reasons": [],
+   "score_pass_rate": null,
+   "training_need": "no verdicts yet: run 3 practice tasks"
+  },
+  {
+   "agent": "onboarding-agent",
+   "dept": "Support",
+   "kind": "helper",
+   "has_role_file": true,
+   "role_words": 133,
+   "tasks": {},
+   "verdict_pass": 0,
+   "verdict_fail": 0,
+   "top_provider": "none",
+   "skills_used": 0,
+   "recent_fail_reasons": [],
+   "score_pass_rate": null,
+   "training_need": "no verdicts yet: run 3 practice tasks"
+  },
+  {
+   "agent": "ops-lead",
+   "dept": "Ops",
+   "kind": "lead",
+   "has_role_file": true,
+   "role_words": 88,
+   "tasks": {
+    "review": 20,
+    "blocked": 1
+   },
+   "verdict_pass": 0,
+   "verdict_fail": 0,
+   "top_provider": "pollinations",
+   "skills_used": 40,
+   "recent_fail_reasons": [],
+   "score_pass_rate": null,
+   "training_need": "no verdicts yet: run 3 practice tasks"
+  },
+  {
+   "agent": "outreach-drafter",
+   "dept": "Growth",
+   "kind": "lead",
+   "has_role_file": true,
+   "role_words": 90,
+   "tasks": {
+    "review": 14,
+    "blocked": 2
+   },
+   "verdict_pass": 1,
+   "verdict_fail": 0,
+   "top_provider": "pollinations",
+   "skills_used": 28,
+   "recent_fail_reasons": [],
+   "score_pass_rate": null,
+   "training_need": "no verdicts yet: run 3 practice tasks"
+  },
+  {
+   "agent": "payment-matcher",
+   "dept": "Finance",
+   "kind": "helper",
+   "has_role_file": true,
+   "role_words": 153,
+   "tasks": {},
+   "verdict_pass": 0,
+   "verdict_fail": 0,
+   "top_provider": "none",
+   "skills_used": 0,
+   "recent_fail_reasons": [],
+   "score_pass_rate": null,
+   "training_need": "no verdicts yet: run 3 practice tasks"
+  },
+  {
+   "agent": "proposal-writer",
+   "dept": "Sales",
+   "kind": "helper",
+   "has_role_file": true,
+   "role_words": 126,
+   "tasks": {},
+   "verdict_pass": 0,
+   "verdict_fail": 0,
+   "top_provider": "none",
+   "skills_used": 0,
+   "recent_fail_reasons": [],
+   "score_pass_rate": null,
+   "training_need": "no verdicts yet: run 3 practice tasks"
+  },
+  {
+   "agent": "qa-lead",
+   "dept": "QA",
+   "kind": "lead",
+   "has_role_file": true,
+   "role_words": 92,
+   "tasks": {
+    "review": 18,
+    "blocked": 1
+   },
+   "verdict_pass": 2,
+   "verdict_fail": 0,
+   "top_provider": "pollinations",
+   "skills_used": 26,
+   "recent_fail_reasons": [],
+   "score_pass_rate": null,
+   "training_need": "no verdicts yet: run 3 practice tasks"
+  },
+  {
+   "agent": "reminder-agent",
+   "dept": "Finance",
+   "kind": "helper",
+   "has_role_file": true,
+   "role_words": 153,
+   "tasks": {},
+   "verdict_pass": 0,
+   "verdict_fail": 0,
+   "top_provider": "none",
+   "skills_used": 0,
+   "recent_fail_reasons": [],
+   "score_pass_rate": null,
+   "training_need": "no verdicts yet: run 3 practice tasks"
+  },
+  {
+   "agent": "render-tester",
+   "dept": "QA",
+   "kind": "helper",
+   "has_role_file": true,
+   "role_words": 95,
+   "tasks": {
+    "review": 22,
+    "blocked": 1
+   },
+   "verdict_pass": 1,
+   "verdict_fail": 0,
+   "top_provider": "pollinations",
+   "skills_used": 44,
+   "recent_fail_reasons": [],
+   "score_pass_rate": null,
+   "training_need": "no verdicts yet: run 3 practice tasks"
+  },
+  {
+   "agent": "reporter",
+   "dept": "Ops",
+   "kind": "helper",
+   "has_role_file": true,
+   "role_words": 90,
+   "tasks": {
+    "review": 20,
+    "blocked": 1
+   },
+   "verdict_pass": 0,
+   "verdict_fail": 1,
+   "top_provider": "pollinations",
+   "skills_used": 40,
+   "recent_fail_reasons": [
+    "listed 'Docker untested' under 'done but untested'; it is not done at all, so it belongs u"
+   ],
+   "score_pass_rate": null,
+   "training_need": "no verdicts yet: run 3 practice tasks"
+  },
+  {
+   "agent": "research-lead",
+   "dept": "(not on roster)",
+   "kind": "",
+   "has_role_file": true,
+   "role_words": 86,
+   "tasks": {},
+   "verdict_pass": 0,
+   "verdict_fail": 0,
+   "top_provider": "none",
+   "skills_used": 0,
+   "recent_fail_reasons": [],
+   "score_pass_rate": null,
+   "training_need": "no verdicts yet: run 3 practice tasks"
+  },
+  {
+   "agent": "researcher-lead",
+   "dept": "Research",
+   "kind": "lead",
+   "has_role_file": true,
+   "role_words": 86,
+   "tasks": {
+    "review": 13
+   },
+   "verdict_pass": 2,
+   "verdict_fail": 0,
+   "top_provider": "pollinations",
+   "skills_used": 26,
+   "recent_fail_reasons": [],
+   "score_pass_rate": null,
+   "training_need": "no verdicts yet: run 3 practice tasks"
+  },
+  {
+   "agent": "sales-lead",
+   "dept": "Sales",
+   "kind": "lead",
+   "has_role_file": true,
+   "role_words": 92,
+   "tasks": {
+    "review": 12,
+    "blocked": 1
+   },
+   "verdict_pass": 0,
+   "verdict_fail": 0,
+   "top_provider": "pollinations",
+   "skills_used": 24,
+   "recent_fail_reasons": [],
+   "score_pass_rate": null,
+   "training_need": "no verdicts yet: run 3 practice tasks"
+  },
+  {
+   "agent": "site-builder",
+   "dept": "(not on roster)",
+   "kind": "",
+   "has_role_file": true,
+   "role_words": 88,
+   "tasks": {},
+   "verdict_pass": 0,
+   "verdict_fail": 0,
+   "top_provider": "none",
+   "skills_used": 0,
+   "recent_fail_reasons": [],
+   "score_pass_rate": null,
+   "training_need": "no verdicts yet: run 3 practice tasks"
+  },
+  {
+   "agent": "support-agent",
+   "dept": "Support",
+   "kind": "helper",
+   "has_role_file": true,
+   "role_words": 160,
+   "tasks": {},
+   "verdict_pass": 0,
+   "verdict_fail": 0,
+   "top_provider": "none",
+   "skills_used": 0,
+   "recent_fail_reasons": [],
+   "score_pass_rate": null,
+   "training_need": "no verdicts yet: run 3 practice tasks"
+  },
+  {
+   "agent": "ticket-router",
+   "dept": "Support",
+   "kind": "helper",
+   "has_role_file": true,
+   "role_words": 151,
+   "tasks": {},
+   "verdict_pass": 0,
+   "verdict_fail": 0,
+   "top_provider": "none",
+   "skills_used": 0,
+   "recent_fail_reasons": [],
+   "score_pass_rate": null,
+   "training_need": "no verdicts yet: run 3 practice tasks"
+  },
+  {
+   "agent": "video-director",
+   "dept": "Build",
+   "kind": "helper",
+   "has_role_file": true,
+   "role_words": 109,
+   "tasks": {
+    "review": 16
+   },
+   "verdict_pass": 0,
+   "verdict_fail": 0,
+   "top_provider": "pollinations",
+   "skills_used": 32,
+   "recent_fail_reasons": [],
+   "score_pass_rate": null,
+   "training_need": "no verdicts yet: run 3 practice tasks"
+  },
+  {
+   "agent": "web-coder",
+   "dept": "Build",
+   "kind": "helper",
+   "has_role_file": true,
+   "role_words": 94,
+   "tasks": {
+    "review": 22,
+    "blocked": 1
+   },
+   "verdict_pass": 1,
+   "verdict_fail": 1,
+   "top_provider": "pollinations",
+   "skills_used": 38,
+   "recent_fail_reasons": [
+    "headless Chrome: digits work (7 then 6 shows 76) but the layout is broken (button grid has"
+   ],
+   "score_pass_rate": null,
+   "training_need": "no verdicts yet: run 3 practice tasks"
+  },
+  {
+   "agent": "whatsapp-agent",
+   "dept": "Sales",
+   "kind": "helper",
+   "has_role_file": true,
+   "role_words": 96,
+   "tasks": {
+    "review": 8,
+    "blocked": 1
+   },
+   "verdict_pass": 0,
+   "verdict_fail": 0,
+   "top_provider": "pollinations",
+   "skills_used": 15,
+   "recent_fail_reasons": [],
+   "score_pass_rate": null,
+   "training_need": "no verdicts yet: run 3 practice tasks"
+  }
+ ]
+}

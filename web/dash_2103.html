@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Agency Ops Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #0a090a;
+            color: #efece8;
+        }
+        .top-bar {
+            background-color: #151314;
+            padding: 16px;
+            text-align: center;
+        }
+        .left-sidebar {
+            position: fixed;
+            top: 64px;
+            left: 0;
+            bottom: 0;
+            width: 200px;
+            background-color: #151314;
+            padding: 16px;
+        }
+        .card-grid {
+            margin-left: 200px;
+            padding: 16px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-gap: 16px;
+        }
+        .card {
+            background-color: #151314;
+            padding: 16px;
+            border-radius: 8px;
+        }
+        .accent {
+            color: #e8b34b;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <h1>Dark Agency Ops Dashboard</h1>
+    </div>
+    <div class="left-sidebar">
+        <ul>
+            <li>Menu Item 1</li>
+            <li>Menu Item 2</li>
+            <li>Menu Item 3</li>
+        </ul>
+    </div>
+    <div class="card-grid" id="card-grid">
+        <!-- cards will be rendered here -->
+    </div>
+
+    <script>
+        // fetch tasks data
+        fetch('/tasks.json')
+            .then(response => response.json())
+            .then(data => {
+                const taskCount = data.length;
+                const taskCard = document.createElement('div');
+                taskCard.classList.add('card');
+                taskCard.innerHTML = `<h2>Tasks</h2><p>Count: <span class="accent">${taskCount}</span></p>`;
+                document.getElementById('card-grid').appendChild(taskCard);
+            })
+            .catch(error => console.error('Error fetching tasks:', error));
+
+        // fetch roster data
+        fetch('/roster.json')
+            .then(response => response.json())
+            .then(data => {
+                const rosterCount = data.length;
+                const rosterCard = document.createElement('div');
+                rosterCard.classList.add('card');
+                rosterCard.innerHTML = `<h2>Roster</h2><p>Count: <span class="accent">${rosterCount}</span></p>`;
+                document.getElementById('card-grid').appendChild(rosterCard);
+            })
+            .catch(error => console.error('Error fetching roster:', error));
+    </script>
+</body>
+</html>

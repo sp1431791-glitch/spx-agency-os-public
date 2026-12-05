@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SPX Command</title>
+<style>
+:root{--bg:#04101f;--bg2:#06182c;--p:#08162a;--b:#12425a;--t:#d7e9f7;--d:#7f9db5;--cy:#22d3ee;--cy2:#38bdf8;--vi:#7c5cff}
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{background:radial-gradient(800px 520px at 8% 12%,#1b3a66aa,transparent),radial-gradient(700px 500px at 90% 90%,#2a1d5c88,transparent),var(--bg);color:var(--t);font:13px/1.4 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:grid;grid-template-columns:232px 1fr;grid-template-rows:56px 1fr 34px;grid-template-areas:"side top" "side main" "side stat";overflow:hidden}
+body.bare{grid-template-columns:1fr;grid-template-rows:1fr;grid-template-areas:"main"}body.bare #side,body.bare #top,body.bare #stat{display:none}
+#side{grid-area:side;background:linear-gradient(180deg,rgba(18,30,58,.55),rgba(8,14,30,.45));backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border-right:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;overflow:auto;padding:14px 10px 10px;box-shadow:inset -1px 0 0 rgba(255,255,255,.04)}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 8px 16px}.brand svg{display:none}.brand{padding:2px 8px 14px}.brand b{display:inline;font-size:15px;letter-spacing:.2em;color:#eef4ff}.brand small{display:inline;font-size:15px;letter-spacing:.2em;color:#5eead4;font-weight:700;margin-left:7px}.brand>div{white-space:nowrap}
+.grp{padding:10px 10px 4px;font-size:10px;letter-spacing:.2em;color:#7d8aa3;font-weight:600}
+#side{scrollbar-width:none}#side::-webkit-scrollbar{display:none}#side a{display:flex;align-items:center;gap:12px;margin:1px 0;padding:7px 12px;border-radius:10px;color:#aab8cc;text-decoration:none;font-size:13px;cursor:pointer;border:1px solid transparent;transition:.15s}
+#side a svg,#tabs a svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#side a:hover{background:rgba(255,255,255,.07);color:#fff}
+#side a.on{color:#5eead4;background:rgba(255,255,255,.08);border-color:rgba(94,234,212,.45);box-shadow:none}#side a.on svg{stroke:#5eead4}
+#side a em{margin-left:auto;font-style:normal;font-size:9.5px;letter-spacing:.08em;color:#fff;background:linear-gradient(90deg,#7c5cff,#c026d3);border-radius:6px;padding:1px 7px}
+.ls{margin-top:auto;padding:9px 12px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.05);font-size:12px}.ls h4{font-size:10px;letter-spacing:.2em;color:#7d8aa3;margin-bottom:8px;font-weight:600}.ls div{display:flex;justify-content:space-between;gap:8px;padding:2px 0;color:#aab8cc}.ls b{color:#eef4ff;font-weight:600}.ls b.ok{color:#4ade80}.ls b.bad{color:#fb7185}.ls b.wn{color:#facc15}
+#top{grid-area:top;display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(10,18,38,.55);backdrop-filter:blur(14px)}
+#top h1{font-size:15px;font-weight:600;letter-spacing:.04em;white-space:nowrap}
+.sr{flex:1;max-width:620px;margin:0 auto;display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);border-radius:999px;padding:7px 14px}.sr input{flex:1;background:none;border:0;outline:0;color:var(--t);font-size:13px;min-width:0}.sr svg{width:16px;height:16px;stroke:var(--d);fill:none;stroke-width:2}
+.pill{font-size:12px;color:var(--t);border:1px solid #1d6a8c;border-radius:999px;padding:6px 12px;background:#061427;white-space:nowrap}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#64748b;margin-right:7px}.dot.ok{background:#4ade80;box-shadow:0 0 8px #4ade80}.dot.bad{background:#fb7185;box-shadow:0 0 8px #fb7185}
+.av{width:34px;height:34px;border-radius:50%;border:1px solid var(--cy);display:flex;align-items:center;justify-content:center;color:var(--cy);background:#061427}
+#menu{display:none;background:none;border:1px solid var(--b);color:var(--t);border-radius:8px;padding:4px 9px;font-size:16px}
+#main{grid-area:main;position:relative;min-height:0}#main iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
+#stat{grid-area:stat;display:flex;gap:22px;align-items:center;padding:0 16px;background:rgba(8,14,30,.6);border-top:1px solid rgba(255,255,255,.08);font-size:11.5px;color:var(--d);white-space:nowrap;overflow:hidden}
+#stat b{color:#eaf8ff;letter-spacing:.14em}#stat .sp{flex:1}#stat a{border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:4px 12px;color:#eaf8ff;background:rgba(255,255,255,.06);cursor:pointer}
+#tabs{display:none;grid-area:stat}
+@media(max-width:820px){
+ body{grid-template-columns:1fr;grid-template-rows:50px 1fr 58px;grid-template-areas:"top" "main" "stat"}
+ body.bare{grid-template-rows:1fr 58px;grid-template-areas:"main" "stat"}
+ #side{position:fixed;z-index:20;top:50px;bottom:58px;left:0;width:260px;background:rgba(10,16,32,.94);transform:translateX(-100%);transition:.2s}#side.open{transform:none;box-shadow:0 0 40px #000a}
+ #menu{display:block}#stat{display:none}.sr,#top .hide{display:none}#top h1{flex:1}
+ #tabs{display:flex;background:#05111f;border-top:1px solid var(--b)}
+ #tabs a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;color:var(--d);text-decoration:none;cursor:pointer}
+ #tabs a.on{color:var(--cy);text-shadow:0 0 8px #22d3ee}
+}
+
+*:focus-visible{outline:2px solid #5eead4!important;outline-offset:2px}
+</style></head><body>
+<aside id="side"><div class="brand"><svg viewBox="0 0 40 40"><path d="M20 3l15 8.5v17L20 37 5 28.5v-17z" fill="#061a33" stroke="#22d3ee" stroke-width="1.6"/><path d="M20 11l8 4.6v8.8L20 29l-8-4.6v-8.8z" fill="none" stroke="#7c5cff" stroke-width="1.4"/><circle cx="20" cy="20" r="3" fill="#7df0ff"/></svg><div><b>SPX</b><small>COMMAND</small></div></div><div id="nav"></div><div class="ls" id="ls"><h4>LIVE STATUS</h4><div><span>Servers</span><b id="l1">...</b></div><div><span>Tasks doing</span><b id="l2">...</b></div><div><span>Blocked</span><b id="l3">...</b></div><div><span>Router</span><b id="l4">...</b></div><div><span>Updated</span><b id="l5">...</b></div></div></aside>
+<header id="top"><button id="menu" aria-label="Menu">&#9776;</button><h1 id="ttl">Dashboard</h1><div class="sr hide"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" aria-label="Search agents and tasks, press Enter" placeholder="Search agents and tasks, press Enter" autocomplete="off"></div><span class="pill hide"><span class="dot" id="dot"></span><span id="pl">checking</span></span><div class="av hide">S</div></header>
+<main id="main"><iframe id="fr" title="page"></iframe></main>
+<footer id="stat"><b>SPX COMMAND</b><span>AI Agency Command Center</span><span class="sp"></span><span id="s1">live status loading</span><span id="clk"></span><a data-k="activity">Live Activity &rsaquo;</a></footer>
+<nav id="tabs"></nav>
+<script>
+var I={d:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>',
+o:'<svg viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6M7 10h2M15 10h2"/></svg>',
+b:'<svg viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 3 5 3 3 0 0 0 5 1V4a3 3 0 0 0-3 0zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-3 5 3 3 0 0 1-5 1"/></svg>',
+w:'<svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 6h4a3 3 0 0 1 3 3M7 18h4a3 3 0 0 0 3-3M14 12h3"/></svg>',
+f:'<svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17l9 5 9-5"/></svg>',
+u:'<svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
+h:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+j:'<svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 16h6"/></svg>',
+c:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+k:'<svg viewBox="0 0 24 24"><path d="M9 7V3M15 7V3M7 7h10v5a5 5 0 0 1-10 0zM12 17v4"/></svg>',
+r:'<svg viewBox="0 0 24 24"><path d="M3 12h5l3-7 3 14 3-7h4"/></svg>',
+s:'<svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg>',
+a:'<svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>',
+v:'<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+m:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>'};
+var local=location.port==='8899'||location.port==='8898';var J=local?'http://127.0.0.1:8898/':'';
+var P=[['Main navigation',[['dashboard','Dashboard','d','index.html'],['office','Office','o','office.html'],['brain','Brain','b','brain.html'],['workflow','Workflow','w','flow.html'],['floors','Floors','f','building.html'],['map','World map','m','map.html']]],
+['Agency',[['upgrades','Upgrades','u','upgrades.html'],['history','History','h','history.html'],['summary','Summary','s','summary.html'],['activity','Routing activity','a','activity.html'],['learning','Learning','b','learn.html']]],
+['Assistant',[['jarvis','Jarvis','j','command.html'],['chat','Chat','c',J+'chat.html'],['voice','Voice','v','voice.html'],['connectors','Connectors','k','connect.html'],['router','Router','r','router.html']]]];
+var flat=[];P.forEach(function(g){g[1].forEach(function(x){flat.push(x)})});
+document.getElementById('nav').innerHTML=P.map(function(g){return '<div class="grp">'+g[0].toUpperCase()+'</div>'+g[1].map(function(x){return '<a data-k="'+x[0]+'">'+I[x[2]]+x[1]+(x[4]?'<em>'+x[4]+'</em>':'')+'</a>'}).join('')}).join('');
+var T=['dashboard','office','brain','jarvis','router'];
+document.getElementById('tabs').innerHTML=T.map(function(k){var x=flat.filter(function(y){return y[0]===k})[0];return '<a data-k="'+k+'">'+I[x[2]]+x[1]+'</a>'}).join('')+'<a data-k="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>More</a>';
+function go(k,hash){var x=flat.filter(function(y){return y[0]===k})[0]||flat[0];var fr=document.getElementById('fr');
+ if(fr.getAttribute('data-k')!==x[0]||hash){fr.setAttribute('data-k',x[0]);fr.src=x[3]+(hash||'')}
+ document.body.classList.toggle('bare',x[0]==='jarvis');document.getElementById('ttl').textContent=x[1];document.title=x[1]+' - SPX Command';
+ document.querySelectorAll('a[data-k]').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-k')===x[0])});
+ document.getElementById('side').classList.remove('open');if(location.hash!=='#'+x[0])history.replaceState(null,'','#'+x[0])}
+window.addEventListener('message',function(e){if(e.data&&e.data.go)go(e.data.go)});
+document.body.addEventListener('click',function(e){var a=e.target.closest('a[data-k]');if(!a)return;var k=a.getAttribute('data-k');if(k==='more'){document.getElementById('side').classList.toggle('open');return}go(k)});
+document.getElementById('menu').onclick=function(){document.getElementById('side').classList.toggle('open')};
+var Rr=[];fetch('roster.json').then(function(r){return r.json()}).then(function(j){Rr=j.roster}).catch(function(){});
+document.getElementById('q').addEventListener('keydown',function(e){if(e.key!=='Enter')return;var v=this.value.trim().toLowerCase();if(!v)return;var m=Rr.filter(function(r){return (r.name+' '+r.id+' '+r.dept).toLowerCase().indexOf(v)>=0})[0];if(m){go('office','#/a/'+encodeURIComponent(m.id));this.value=''}else if(/^#?\d+$/.test(v)){go('office','#/t/'+v.replace('#',''));this.value=''}else{this.placeholder='No agent matches that';this.value=''}});
+function clk(){document.getElementById('clk').textContent=new Date().toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}clk();setInterval(clk,30000);
+go((location.hash||'#dashboard').slice(1));
+async function st(){try{var r=await fetch(local?'dashdata.json':'api/state',{cache:'no-store'});var s=await r.json();
+ if(s.services&&!Array.isArray(s.services)){var up=Object.values(s.services).filter(Boolean).length,n=Object.keys(s.services).length;document.getElementById('dot').className='dot '+(up===n?'ok':'bad');document.getElementById('pl').textContent=up===n?'Agency online':(n-up)+' service(s) down';
+  document.getElementById('s1').innerHTML='<span class="dot '+(up===n?'ok':'bad')+'"></span>'+s.total+' tasks | '+Object.entries(s.counts).map(function(a){return a[1]+' '+a[0]}).join(', ')+' | '+s.problems.blocked_total+' blocked';}
+ else if(s.services){var ok=s.services.filter(function(x){return x.ok}).length;document.getElementById('dot').className='dot '+(ok===s.services.length?'ok':'bad');document.getElementById('pl').textContent=ok===s.services.length?'Agency online':(s.services.length-ok)+' check(s) failing';
+  document.getElementById('s1').innerHTML='<span class="dot '+(ok===s.services.length?'ok':'bad')+'"></span>'+s.tasks+' tasks | '+Object.entries(s.status).map(function(a){return a[1]+' '+a[0]}).join(', ');}
+}catch(e){document.getElementById('dot').className='dot bad';document.getElementById('pl').textContent='no status';document.getElementById('s1').textContent='status unavailable'}}
+async function ls(){try{var d=await (await fetch(local?'dashdata.json':'api/state',{cache:'no-store'})).json();var sv=d.services;var up,n;if(Array.isArray(sv)){up=sv.filter(function(x){return x.ok}).length;n=sv.length}else{up=Object.values(sv||{}).filter(Boolean).length;n=Object.keys(sv||{}).length}
+ var e=document.getElementById('l1');e.textContent=up+' of '+n+' up';e.className=up===n?'ok':'bad';
+ var stt=d.status||d.counts||{};document.getElementById('l2').textContent=stt.doing||0;var b=document.getElementById('l3');b.textContent=stt.blocked||0;b.className=(stt.blocked||0)>0?'wn':'ok';
+ document.getElementById('l5').textContent=(d.generated||'').slice(11,16)||'?'}catch(e){document.getElementById('l1').textContent='unavailable'}
+ try{var r=await (await fetch('router_status.json',{cache:'no-store'})).json();var m=r.models||[];var f=m.filter(function(x){return x.failures>0}).length;var rr=document.getElementById('l4');rr.textContent=m.length+' models, '+f+' failing';rr.className=f?'wn':'ok'}catch(e){document.getElementById('l4').textContent='n/a'}}
+st();ls();setInterval(st,15000);setInterval(ls,20000);
+</script><script src="nav.js" defer></script></body></html>

@@ -1,0 +1,27 @@
+{
+ "requests": [
+  {
+   "id": 1,
+   "from": "hermes",
+   "action": "follow",
+   "target": "@video_editing_sanju_10k_up_40",
+   "note": "e2e proof via HTTP next",
+   "status": "done",
+   "ts": 1796304770.2646337,
+   "gate_at_submit": {
+    "allowed": true,
+    "follows_today": 1,
+    "cap_today": 30,
+    "reasons": []
+   },
+   "result": "followed via saved session; profile button verified Following",
+   "done_ts": 1796304824.6693263,
+   "gate_at_take": {
+    "allowed": true,
+    "follows_today": 1,
+    "cap_today": 30,
+    "reasons": []
+   }
+  }
+ ]
+}

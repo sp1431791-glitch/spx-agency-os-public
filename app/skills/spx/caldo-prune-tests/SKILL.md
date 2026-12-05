@@ -1,0 +1,3 @@
+# caldo-prune-tests
+Use when writing or reviewing tests (test qa review code).
+Source: github.com/caldoai/skills (MIT), full text at skills/github/caldoai__skills/skills/prune-tests/SKILL.md. Our summary: keep a test only if it fails when intended behavior breaks and changes only when behavior changes. Remove tests that depend on the past (assert removed code stays gone), on nothing (test the browser, mock the unit then assert the mock, repeat what types guarantee), or on the implementation (private state, call order, expected value computed by the same logic as the code). If another test already guards the same behavior, remove the copy.

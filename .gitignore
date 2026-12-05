@@ -1,0 +1,12 @@
+*.gguf
+*.log
+*.pyc
+*.token
+.env
+__pycache__/
+app/calls/lucknow_gyms.csv
+calls.db
+learning.jsonl
+node_modules/
+secrets/
+tasks.json

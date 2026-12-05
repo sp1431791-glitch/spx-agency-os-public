@@ -1,0 +1,131 @@
+{
+ "_note": "Keys are never stored here. key_ref names a vault entry. Order = priority (free/local first).",
+ "providers": [
+  {
+   "id": "pollinations",
+   "type": "openai-compatible",
+   "base_url": "https://text.pollinations.ai/openai/v1",
+   "key_ref": null,
+   "models": [
+    "openai"
+   ],
+   "cost": "free keyless, anonymous tier, 16k char prompt cap, rate limited, no SLA; task text leaves the server",
+   "enabled": true
+  },
+  {
+   "id": "ovh-anon",
+   "type": "openai-compatible",
+   "base_url": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",
+   "key_ref": null,
+   "models": [
+    "gpt-oss-120b",
+    "Mistral-Small-3.2-24B-Instruct-2506",
+    "gemma-4-26b-a4b",
+    "Qwen3.6-27B",
+    "Meta-Llama-3_3-70B-Instruct",
+    "gpt-oss-20b",
+    "Qwen3.5-9B",
+    "nemotron3-nano-30b",
+    "DeepSeek-V4.1-Flash-1017",
+    "Qwen3.8-27B"
+   ],
+   "rotate_models": true,
+   "cost": "OVHcloud AI Endpoints anonymous tier: official docs say 2 requests/min per IP per model, so rotating models gives more. Free, no key; task text leaves the server (OVHcloud). Source: docs.ovhcloud.com AI Endpoints troubleshooting.",
+   "enabled": true,
+   "models_fast": [
+    "gpt-oss-20b",
+    "Qwen3.5-9B",
+    "nemotron3-nano-30b",
+    "gemma-4-26b-a4b",
+    "Mistral-Small-3.2-24B-Instruct-2506"
+   ]
+  },
+  {
+   "id": "ollama-local",
+   "type": "openai-compatible",
+   "base_url": "http://127.0.0.1:11434/v1",
+   "key_ref": null,
+   "models": [
+    "llama3.2",
+    "qwen2.5-coder"
+   ],
+   "cost": "free",
+   "enabled": true
+  },
+  {
+   "id": "llamacpp-local",
+   "type": "openai-compatible",
+   "base_url": "http://127.0.0.1:8080/v1",
+   "key_ref": null,
+   "models": [
+    "local"
+   ],
+   "cost": "free",
+   "enabled": false
+  },
+  {
+   "id": "gemini",
+   "type": "gemini",
+   "base_url": "https://generativelanguage.googleapis.com",
+   "key_ref": "vault:gemini_api_key",
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash",
+    "gemini-flash-latest"
+   ],
+   "cost": "free-tier",
+   "enabled": true,
+   "key_file": "/home/sandbox/.vault/gemini-api-key-v3-long-key-from-ai-studio-not-a-password-f3c8e1/password"
+  },
+  {
+   "id": "openrouter",
+   "type": "openai-compatible",
+   "base_url": "https://openrouter.ai/api/v1",
+   "key_ref": "vault:openrouter_api_key",
+   "models": [],
+   "cost": "varies",
+   "enabled": false
+  },
+  {
+   "id": "freellmapi",
+   "type": "openai-compatible",
+   "base_url": "http://freellmapi:3001/v1",
+   "key_ref": "vault:freellmapi_key",
+   "models": [
+    "auto"
+   ],
+   "cost": "free tiers (UNVERIFIED service, repo MIT, not run)",
+   "enabled": false
+  },
+  {
+   "id": "groq",
+   "type": "openai-compatible",
+   "base_url": "https://api.groq.com/openai/v1",
+   "key_ref": "vault:groq_api_key",
+   "models": [
+    "llama-3.3-70b-versatile"
+   ],
+   "cost": "free tier (check current limits)",
+   "enabled": false
+  }
+ ],
+ "routing": {
+  "default": [
+   "ovh-anon",
+   "pollinations",
+   "ollama-local"
+  ],
+  "coding": [
+   "ovh-anon",
+   "ollama-local",
+   "pollinations"
+  ],
+  "fallback_on_error": true,
+  "council": [
+   "gemini",
+   "ovh-anon",
+   "pollinations"
+  ]
+ }
+}

@@ -1,0 +1,38 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Connectors</title>
+<link rel=stylesheet href=skeleton.css>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#000;color:#e9e9ea;font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:16px;max-width:560px;margin:auto}
+h1{font-size:20px;margin:4px 0 2px;font-weight:600}h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8b9097;margin:22px 0 8px;font-weight:600}
+.sub{color:#8b9097;font-size:12.5px}.card{border:1px solid #23262b;background:#0b0c0e;border-radius:12px;padding:12px;margin:8px 0}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center}.nm{font-weight:600;font-size:14.5px}.u{color:#8b9097;font-size:12px;word-break:break-all;margin-top:2px}
+.tag{font-size:11px;border-radius:6px;padding:2px 8px;border:1px solid #2c3036;color:#c9ccd1;white-space:nowrap}
+.tag.ok{border-color:#1f6b45;color:#7fe0aa}.tag.wait{border-color:#7a5a12;color:#f0c46a}.tag.bad{border-color:#7a2230;color:#ff9aa8}
+input{width:100%;background:#0b0c0e;border:1px solid #2c3036;color:#fff;border-radius:10px;padding:12px;font-size:14px;margin:6px 0}
+button{background:#e9e9ea;color:#000;border:0;border-radius:10px;padding:11px 16px;font-size:14px;font-weight:600;min-height:44px}
+button.g{background:transparent;color:#e9e9ea;border:1px solid #2c3036}
+.note{border-left:2px solid #3a3e45;padding:2px 10px;color:#a6aab0;font-size:12.5px;margin:10px 0}.msg{margin:8px 0;font-size:13px}
+</style>
+<h1>Connectors</h1><div class=sub>Connect a website or app by link. Nothing is used until you approve it.</div>
+<h2>Add a connection</h2>
+<div class=card><input id=u type=url aria-label="https://your-website.com" placeholder="https://your-website.com" autocomplete=off><input id=n aria-label="Name (optional)" placeholder="Name (optional)" autocomplete=off>
+<button id=add>Request connection</button><div class=msg id=m></div>
+<div class=note>Passwords, tokens and API keys are never typed here. For apps that need a sign-in, approve the request and your assistant sends you a private vault link to save the login yourself.</div></div>
+<h2>Waiting for you</h2><div id=wait><span class="sk b"></span></div>
+<h2>Your connections</h2><div id=mine><span class="sk b"></span></div>
+<h2>Built into the agency</h2><div id=base><span class="sk b"></span></div>
+<script>
+const e=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const J=u=>fetch(u+'?'+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
+const LBL={CONNECTED:['Connected','ok'],waiting_for_vault:['Needs vault login','wait'],awaiting_owner_approval:['Needs approval','wait'],rejected:['Rejected','bad'],revoked:['Revoked','bad'],ERROR:['Check failed','bad'],approved:['Approved','wait'],void:['Cancelled','bad']};
+async function load(){const [R,B]=await Promise.all([J('connection_requests.json'),J('connectors.json')]);const rs=(R&&R.requests)||[];
+const w=rs.filter(r=>r.status=='awaiting_owner_approval'),o=rs.filter(r=>r.status!='awaiting_owner_approval');
+const card=(r,act)=>{const l=LBL[r.status]||[r.status,''];return `<div class=card><div class=row><span class=nm>${e(r.name)}</span><span class="tag ${l[1]}">${l[0]}</span></div><div class=u>${e(r.url)}</div><div class=sub>${e(r.purpose)}</div><div class=sub>Allowed: ${(r.scope?r.scope=='read_public_page':r.kind=='website')?'read one public page, no sign-in':'you save the login yourself in the vault; nothing typed here'} · expires after ${r.expires_days||30} days</div>${(r.status!='revoked'&&r.status!='rejected'&&r.status!='void')?`<button class=g data-rv="${e(r.id)}" style="margin-top:8px">Revoke</button>`:''}${r.result&&r.result.title?`<div class=sub>Page title: ${e(r.result.title)}</div>`:''}${r.result&&r.result.error?`<div class=sub>${e(r.result.error)}</div>`:''}${act?`<div class=sub style="margin-top:8px">Decide in the Approvals screen or Telegram /approvals (card ${e(r.card)}).</div>`:''}</div>`};
+wait.innerHTML=w.length?w.map(r=>card(r,1)).join(''):'<div class=sub>Nothing waiting.</div>';
+mine.innerHTML=o.length?o.map(r=>card(r)).join(''):'<div class=sub>No connections yet.</div>';
+base.innerHTML=B?B.connectors.map(c=>`<div class=card><div class=row><span class=nm>${e(c.name)}</span><span class=tag>${e(c.status.replace(/-/g,' '))}</span></div><div class=sub>${e(c.detail)}</div></div>`).join(''):'<div class=sub>Could not load.</div>'}
+document.addEventListener('click',async ev=>{const id=ev.target.dataset&&ev.target.dataset.rv;if(!id)return;if(!confirm('Revoke this connection?'))return;try{const r=await fetch('/api/connect_revoke',{method:'POST',headers:{'X-SPX':'1','Content-Type':'application/json'},body:JSON.stringify({id})});const j=await r.json();m.textContent=j.message;load()}catch(x){m.textContent='In Telegram send: /revoke '+id}});
+add.onclick=async()=>{m.textContent='Sending...';try{const r=await fetch('/api/connect',{method:'POST',headers:{'X-SPX':'1','Content-Type':'application/json'},body:JSON.stringify({url:u.value,name:n.value})});const j=await r.json();
+m.textContent=j.ok?'Request '+j.id+' created. Approve it to use it.':(j.error||'Could not add');if(j.ok){u.value='';n.value='';load()}}catch(x){m.textContent='This page cannot send from here. In Telegram send: /connect '+u.value}};
+load();
+</script>
+<script src="nav.js" defer></script>

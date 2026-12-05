@@ -1,0 +1,11 @@
+/* Skeleton loading: placeholder blocks in the real content's shape. Neutral grey, no color accent. */
+.sk{display:block;border-radius:6px;background:#1a1d22;position:relative;overflow:hidden}
+.sk::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent);animation:skm 1.3s ease-in-out infinite}
+@keyframes skm{to{transform:translateX(100%)}}
+.sk.l{height:12px;margin:8px 0}.sk.l.s{width:40%}.sk.l.m{width:70%}.sk.l.f{width:100%}
+.sk.t{height:22px;width:55%;margin:6px 0}
+.sk.b{height:64px;margin:8px 0}
+.sk.card{height:120px;border-radius:10px;margin:8px 0}
+.skg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.skrow{padding:10px 0;border-bottom:1px solid #15171b}
+@media (prefers-reduced-motion:reduce){.sk::after{animation:none}}

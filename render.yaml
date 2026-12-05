@@ -1,0 +1,14 @@
+# Render blueprint - free tier. No paid add-ons.
+services:
+  - type: web
+    name: spx-agency-os
+    runtime: python
+    plan: free
+    buildCommand: pip install -r app/requirements.txt || true
+    startCommand: bash render_start.sh
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.10"
+      - key: PHONE_PORT
+        value: "10000"

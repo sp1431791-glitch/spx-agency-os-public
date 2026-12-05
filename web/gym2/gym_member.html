@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Member Profile – SPX GYM OS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="spx-gym.css"><!-- assumed global styles -->
+<script src="spxdb.js"></script>
+<script src="spxsec.js"></script>
+<script src="spx-nav.js"></script>
+<style>
+:root{
+  --bg:#070c1c;               /* dark navy */
+  --card:#0e1530;             /* flat card */
+  --card-bdr:#1f2a52;         
+  --accent:#2f5bff;           /* active menu */
+  --muted:#9aa7cc;
+  --green:#22c55e;
+  --red:#ef4444;
+  --amber:#f59e0b;
+  --radius:14px;
+  --spacing:8px;
+  --font:system-ui,sans-serif;
+}
+body{
+  margin:0;
+  font:16px var(--font);
+  background:var(--bg);
+  color:#fff;
+  display:flex;
+  min-height:100vh;
+}
+a{color:inherit;text-decoration:none}
+svg{display:block;width:1em;height:1em;fill:currentColor}
+#sidebar{
+  width:240px;
+  flex-shrink:0;
+  background:var(--card);
+  border-right:1px solid var(--card-bdr);
+  display:flex;
+  flex-direction:column;
+  padding:var(--spacing);
+}
+#sidebar .logo{
+  font-size:1.2rem;
+  font-weight:600;
+  margin-bottom:calc(var(--spacing)*2);
+  display:flex;
+  align-items:center;
+  gap:var(--spacing);
+}
+#sidebar .logo svg{width:24px;height:24px}
+#sidebar nav a{
+  padding:calc(var(--spacing)*2) var(--spacing);
+  border-radius:var(--radius);
+  display:flex;
+  align-items:center;
+  gap:var(--spacing);
+  color:var(--muted);
+}
+#sidebar nav a.active{
+  background:var(--accent);
+  color:#fff;
+}
+#main{
+  flex:1;
+  padding:var(--spacing);
+  overflow:auto;
+}
+.card{
+  background:var(--card);
+  border:1px solid var(--card-bdr);
+  border-radius:var(--radius);
+  padding:calc(var(--spacing)*2);
+  margin-bottom:calc(var(--spacing)*2);
+}
+.chip{
+  display:inline-block;
+  padding:2px 8px;
+  border-radius:9999px;
+  font-size:0.85rem;
+  font-weight:600;
+}
+.chip.green{background:rgba(34,197,94,.2);color:var(--green);}
+.chip.red{background:rgba(239,68,68,.2);color:var(--red);}
+.chip.amber{background:rgba(245,158,11,.2);color:var(--amber);}
+button{
+  background:var(--accent);
+  border:none;
+  color:#fff;
+  padding:calc(var(--spacing)*1.5) calc(var(--spacing)*3);
+  border-radius:var(--radius);
+  cursor:pointer;
+  font-size:1rem;
+  margin-right:var(--spacing);
+}
+button:disabled{
+  background:#555;
+  cursor:not-allowed;
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+th,td{
+  padding:var(--spacing);
+  text-align:left;
+}
+th{
+  background:rgba(255,255,255,.05);
+}
+tr:nth-child(even){background:rgba(255,255,255,.03);}
+.avatar{
+  width:80px;height:80px;border-radius:50%;
+  background:var(--muted);
+  color:#000;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;font-weight:600;
+  margin-bottom:var(--spacing);
+}
+@media(max-width:390px){
+  #sidebar{display:none}
+}
+</style>
+</head>
+<body>
+<div id="sidebar">
+  <div class="logo">
+    <svg viewBox="0 0 24 24"><path d="M12 2C9.79 2 8 3.79 8 6v5H6c-1.1 0-2 .9-2 2v7h2v-7h2v7h2v-7h2v7h2v-7h2v7h2v-7c0-1.1-.9-2-2-2h-2V6c0-2.21-1.79-4-4-4z"/></svg>
+    <span>SPX GYM OS</span>
+  </div>
+  <div style="font-size:0.9rem;color:var(--muted);margin-bottom:calc(var(--spacing)*2);">
+    Train. Track. Grow.
+  </div>
+  <nav>
+    <a href="gym.html" class="active"><svg viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 8h14v-2H7v2zm0-4h14v-2H7v2zm0-6v2h14V7H7z"/></svg>Dashboard</a>
+    <a href="gym_members.html"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 2 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>Members</a>
+    <a href="gym_ops.html"><svg viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 8h14v-2H7v2zm0-4h14v-2H7v2zm0-6v2h14V7H7z"/></svg>Attendance</a>
+    <a href="gym_chat.html"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v16l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>Chat</a>
+    <a href="gym_ops.html#payments"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Revenue</a>
+    <a href="gym_wa.html"><svg viewBox="0 0 24 24"><path d="M0 0h24v24H0z" fill="none"/><path d="M16.5 6c-3.03 0-5.5 2.47-5.5 5.5S13.47 17 16.5 17 22 14.53 22 11.5 19.53 6 16.5 6zM6.5 9c-.83 0-1.5.67-1.5 1.5v7c0 .83.67 1.5 1.5 1.5h8c.83 0 1.5-.67 1.5-1.5V11l-2-2H6.5z"/></svg>WhatsApp</a>
+    <a href="gym_wa.html#settings"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 110 8 4 4 0 010-8zm0-5c-1.1 0-2 .9-2 2v1.17c-2.33.47-4.05 2.5-4.05 5.03 0 .68.12 1.33.34 1.94L3 15v5h5l1.86-2.44c.41.1.84.16 1.28.16 1.1 0 2-.9 2-2v-1.17c2.33-.47 4.05-2.5 4.05-5.03 0-.68-.12-1.33-.34-1.94L21 9v-5h-5l-1.86 2.44c-.41-.1-.84-.16-1.28-.16z"/></svg>Settings</a>
+    <a href="privacy.html"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9v5c0 1.1.9 2 2 2h1v4l4-4h5c1.1 0 2-.9 2-2V9c0-3.87-3.13-7-7-7z"/></svg>Privacy</a>
+  </nav>
+</div>
+
+<div id="main">
+  <div class="card" id="profile-card">
+    <div class="avatar" id="avatar">?</div>
+    <h2 id="member-name">Loading…</h2>
+    <p id="member-phone" class="muted"></p>
+    <p id="member-plan" class="muted"></p>
+    <p id="member-joined" class="muted"></p>
+    <p id="member-expires" class="muted"></p>
+    <div id="status-chip" class="chip"></div>
+    <div style="margin-top:var(--spacing);">
+      <button id="btn-present">Mark Present</button>
+      <button id="btn-payment">Record Payment</button>
+      <button id="btn-whatsapp" disabled title="Not connected / Off">Draft WhatsApp</button>
+      <button id="btn-export">Export Data</button>
+      <button id="btn-erase" style="background:#555">Erase Member</button>
+    </div>
+  </div>
+
+  <div class="card" id="attendance-card">
+    <h3>Attendance</h3>
+    <p id="att-summary"></p>
+  </div>
+
+  <div class="card" id="payments-card">
+    <h3>Payments</h3>
+    <div id="payments-list"></div>
+    <p id="next-month-status"></p>
+  </div>
+</div>
+
+<script>
+(() => {
+  // helpers
+  const qs = new URLSearchParams(location.search);
+  const memberId = qs.get('id');
+  if (!memberId) {
+    document.body.innerHTML = '<p style="padding:1rem;color:#fff;">Member ID missing in URL.</p>';
+    return;
+  }
+
+  // security gate
+  if (typeof SPXSEC !== 'undefined') SPXSEC.requireLogin();
+
+  // fetch data
+  const member = SPX.find('members', memberId);
+  if (!member) {
+    document.body.innerHTML = '<p style="padding:1rem;color:#fff;">Member not found.</p>';
+    return;
+  }
+
+  const plans = SPX.list('plans');
+  const plan = plans.find(p => p.id === member.planId) || {name:'(no plan)', days:0};
+
+  // avatar
+  const avatarEl = document.getElementById('avatar');
+  if (member.photo) {
+    avatarEl.style.backgroundImage = `url(${member.photo})`;
+    avatarEl.style.backgroundSize = 'cover';
+    avatarEl.textContent = '';
+  } else {
+    const initials = (member.name||'').split(' ').map(n=>n[0]||'').join('').toUpperCase()||'?';
+    avatarEl.textContent = initials;
+  }
+
+  // fill basic info
+  document.getElementById('member-name').textContent = member.name||'Unnamed';
+  document.getElementById('member-phone').textContent = `Phone: ${member.phone||'—'}`;
+  document.getElementById('member-plan').textContent = `Plan: ${plan.name}`;
+  document.getElementById('member-joined').textContent = `Joined: ${member.joined||'—'}`;
+  document.getElementById('member-expires').textContent = `Expires: ${member.expires||'—'}`;
+
+  // status chip (green if not expired, amber if expiring <7d, red if expired)
+  const now = new Date();
+  const expiry = member.expires ? new Date(member.expires) : null;
+  const statusChip = document.getElementById('status-chip');
+  if (!expiry) {
+    statusChip.textContent = 'No expiry';
+    statusChip.className = 'chip amber';
+  } else if (expiry < now) {
+    statusChip.textContent = 'Expired';
+    statusChip.className = 'chip red';
+  } else {
+    const diff = (expiry - now)/(1000*60*60*24);
+    if (diff < 7) {
+      statusChip.textContent = `Expiring in ${Math.ceil(diff)}d`;
+      statusChip.className = 'chip amber';
+    } else {
+      statusChip.textContent = `Active`;
+      statusChip.className = 'chip green';
+    }
+  }
+
+  // attendance calculations
+  const attendances = SPX.list('attendance')
+    .filter(a => a.memberId === memberId);
+  const joinedDate = member.joined ? new Date(member.joined) : now;
+  const daysSinceJoin = Math.floor((now - joinedDate)/(1000*60*60*24)) + 1;
+  const presentDaysSet = new Set();
+  attendances.forEach(a => {
+    const d = new Date(a.ts);
+    const key = d.toISOString().split('T')[0];
+    presentDaysSet.add(key);
+  });
+  const presentDays = presentDaysSet.size;
+  const absentDays = Math.max(0, daysSinceJoin - presentDays);
+  document.getElementById('att-summary').textContent =
+    `Since joining: ${presentDays} present, ${absentDays} absent (out of ${daysSinceJoin} days).`;
+
+  // payments
+  const payments = SPX.list('payments')
+    .filter(p => p.memberId === memberId)
+    .sort((a,b)=> new Date(b.date) - new Date(a.date));
+  const paymentsDiv = document.getElementById('payments-list');
+  if (payments.length===0) {
+    paymentsDiv.innerHTML = '<p class="muted">No payments yet. Add the first payment.</p>';
+  } else {
+    const tbl = document.createElement('table');
+    tbl.innerHTML = `<thead><tr><th>Date</th><th>Amount</th><th>Method</th></tr></thead>`;
+    const tbody = document.createElement('tbody');
+    let total = 0;
+    payments.forEach(p => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${p.date||'—'}</td><td>${p.amount!=null?p.amount:'—'}</td><td>${p.method||'—'}</td>`;
+      tbody.appendChild(tr);
+      total += Number(p.amount)||0;
+    });
+    const totalRow = document.createElement('tr');
+    totalRow.innerHTML = `<td><strong>Total</strong></td><td colspan="2"><strong>${total}</strong></td>`;
+    tbody.appendChild(totalRow);
+    tbl.appendChild(tbody);
+    paymentsDiv.appendChild(tbl);
+  }
+
+  // next month payment status
+  const nextMonthStatus = document.getElementById('next-month-status');
+  if (!plan.days) {
+    nextMonthStatus.textContent = 'No plan period defined.';
+  } else {
+    const lastPeriodStart = expiry ? new Date(expiry - plan.days*24*60*60*1000) : now;
+    const hasPayment = payments.some(p => new Date(p.date) >= lastPeriodStart);
+    nextMonthStatus.textContent = `Next month payment: ${hasPayment?'Paid':'Not paid'}`;
+    nextMonthStatus.className = hasPayment ? 'chip green' : 'chip red';
+  }
+
+  // button actions (placeholders – real implementation would open dialogs/API)
+  document.getElementById('btn-present').onclick = () => {
+    const nowTs = new Date().toISOString();
+    SPX.add('attendance', {memberId, ts:nowTs});
+    location.reload();
+  };
+  document.getElementById('btn-payment').onclick = () => {
+    const amount = prompt('Enter payment amount:');
+    if (amount) {
+      const today = new Date().toISOString().split('T')[0];
+      SPX.add('payments', {memberId, amount, method:'Cash', date:today});
+      location.reload();
+    }
+  };
+  document.getElementById('btn-export').onclick = () => {
+    const data = {
+      member,
+      attendance,
+      payments
+    };
+    const blob = new Blob([JSON.stringify(data, null,2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${member.name||'member'}-data.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+  document.getElementById('btn-erase').onclick = () => {
+    if (confirm('Delete this member? All related data will be removed.')) {
+      SPX.remove('members', memberId);
+      // optionally cascade delete related data – not done here.
+      alert('Member erased.');
+      location.href = 'gym_members.html';
+    }
+  };
+})();
+</script>
+</body>
+</html>

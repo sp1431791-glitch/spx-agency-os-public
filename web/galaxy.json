@@ -1,0 +1,221 @@
+{
+ "generated": "from council/brains_full (real brain files)",
+ "seats": [
+  {
+   "id": "bezos",
+   "name": "Jeff Bezos",
+   "pillar": "Strategy and decisions",
+   "books": [
+    "Invent and Wander: The Collected Writings of Jeff Bezos"
+   ],
+   "frameworks": [
+    "Type 1 and Type 2 decisions (one-way and two-way doors)",
+    "Regret minimization framework",
+    "Day 1 versus Day 2",
+    "What's not going to change",
+    "Start with the customer and work backwards",
+    "Customer obsession: listen, invent, personalize"
+   ]
+  },
+  {
+   "id": "blakely",
+   "name": "Sara Blakely",
+   "pillar": "Consumer product and brand from zero",
+   "books": [
+    "Her own book",
+    "Books and courses she cites",
+    "Her repeated talks"
+   ],
+   "frameworks": [
+    "What you don't know is your greatest asset (beginner's mind)",
+    "Make it, sell it, build awareness (the self-funded growth loop)",
+    "Show it working in person (the before and after)",
+    "Ask why about things that have not evolved (white space)",
+    "Failure means not trying (and practice embarrassment)",
+    "Hire your weaknesses (stay in your lane)"
+   ]
+  },
+  {
+   "id": "buffett",
+   "name": "Warren Buffett",
+   "pillar": "Money and capital",
+   "books": [
+    "His own writing",
+    "Books he teaches from"
+   ],
+   "frameworks": [
+    "Circle of competence",
+    "Economic castle and moat",
+    "Birds in the bush (intrinsic value)",
+    "Margin of safety",
+    "Owner earnings",
+    "Great, good, and gruesome businesses"
+   ]
+  },
+  {
+   "id": "garyvee",
+   "name": "Gary Vaynerchuk",
+   "pillar": "Marketing and attention",
+   "books": [
+    "Crush It!",
+    "The Thank You Economy",
+    "Jab, Jab, Jab, Right Hook",
+    "#AskGaryVee",
+    "Crushing It!"
+   ],
+   "frameworks": [
+    "Day Trading Attention",
+    "Underpriced attention (attention arbitrage)",
+    "The GaryVee Content Model (reverse pyramid, pillar to micro)",
+    "Document, Don't Create",
+    "Jab, Jab, Jab, Right Hook",
+    "Organic mid-funnel to Brandformance (validate, then pay)"
+   ]
+  },
+  {
+   "id": "graham",
+   "name": "Paul Graham",
+   "pillar": "Product and startups",
+   "books": [
+    "Hackers and Painters",
+    "On Lisp",
+    "ANSI Common Lisp"
+   ],
+   "frameworks": [
+    "Make something people want",
+    "Startup = Growth (growth as compass)",
+    "Do things that don't scale",
+    "Small intense fire (narrow and deep)",
+    "Live in the future, then build what's missing (organic versus sitcom ideas)",
+    "Schlep blindness"
+   ]
+  },
+  {
+   "id": "hormozi",
+   "name": "Alex Hormozi",
+   "pillar": "Offers, pricing, and sales",
+   "books": [
+    "$100M Offers (July 2021)",
+    "$100M Leads (August 19, 2023)",
+    "$100M Money Models (August 16, 2025)",
+    "Gym Launch Secrets (year not stated in corpus)",
+    "Related, not books"
+   ],
+   "frameworks": [
+    "Value Equation",
+    "Grand Slam Offer",
+    "Starving crowd market screen",
+    "Offer enhancers: scarcity, urgency, bonuses, guarantees, naming",
+    "Guarantees",
+    "Price raising rules (close-rate headroom, conversion x price)"
+   ]
+  },
+  {
+   "id": "leila",
+   "name": "Leila Hormozi",
+   "pillar": "Leadership and scaling teams",
+   "books": [
+    "Her own book in progress",
+    "Acquisition.com material she teaches",
+    "Books she cites"
+   ],
+   "frameworks": [
+    "Values as the decision filter (her board of directors)",
+    "Reinforcement over punishment (latency matters more than intensity)",
+    "Accountability = expectation, measurement, feedback",
+    "Demonstrate, document, duplicate",
+    "Before you fire: wrong seat, wrong season, wrong boss",
+    "Goal-anchored feedback (critique the do, not the who)"
+   ]
+  },
+  {
+   "id": "martell",
+   "name": "Dan Martell",
+   "pillar": "People, hiring, and founder time",
+   "books": [
+    "Buy Back Your Time: Get Unstuck, Reclaim Your Freedom, and Build Your Empire",
+    "Other books"
+   ],
+   "frameworks": [
+    "The Buyback Principle (calendar over capacity)",
+    "Buyback Rate (and Effective Hourly Rate)",
+    "Time and Energy Audit",
+    "The DRIP Matrix",
+    "The Buyback Loop (Audit, Transfer, Fill)",
+    "The Replacement Ladder"
+   ]
+  },
+  {
+   "id": "musk",
+   "name": "Elon Musk",
+   "pillar": "First principles and execution speed",
+   "books": [
+    "Books he credits",
+    "His major series (in place of books)"
+   ],
+   "frameworks": [
+    "The algorithm (the five-step process)",
+    "Tackle the limiting factor",
+    "Delete the part, delete the process (the best part is no part)",
+    "Prototypes are easy, production is hard (the machine that builds the machine)",
+    "First principles (reason up from physics, not by analogy)",
+    "Build it yourself when the supply chain is too slow"
+   ]
+  },
+  {
+   "id": "naval",
+   "name": "Naval Ravikant",
+   "pillar": "Leverage and wealth",
+   "books": [
+    "His essays and podcast series",
+    "Books he recommends (business and decisions first)"
+   ],
+   "frameworks": [
+    "Three kinds of leverage: labor, capital, code and media",
+    "Judgment in an age of infinite leverage",
+    "Power law and asymmetric bets",
+    "Curate people (geniuses only)",
+    "Network effects, zero marginal cost, scale economies",
+    "Minimum-sized group (scale is your enemy)"
+   ]
+  },
+  {
+   "id": "sanchez",
+   "name": "Codie Sanchez",
+   "pillar": "Buying and owning small businesses",
+   "books": [
+    "Main Street Millionaire",
+    "Own or Be Owned",
+    "Books she sends people to (not hers)"
+   ],
+   "frameworks": [
+    "Buy the odds: startups versus acquisitions",
+    "Seller financing pitch: time, money, taxes",
+    "Deal box and Deal Clarity",
+    "Three currencies to buy: money, expertise, sweat (the get rich tripod)",
+    "Downside first: go to zero and the one thing that could kill you",
+    "Business or job test"
+   ]
+  },
+  {
+   "id": "wickman",
+   "name": "Gino Wickman",
+   "pillar": "Operations and scaling",
+   "books": [
+    "Traction: Get a Grip on Your Business",
+    "Get a Grip",
+    "Rocket Fuel",
+    "How to Be a Great Boss",
+    "What the Heck Is EOS?"
+   ],
+   "frameworks": [
+    "The Six Key Components (the EOS Model)",
+    "The V/TO (Vision/Traction Organizer) and the Eight Questions",
+    "Core Values",
+    "Core Focus (and \"soul\")",
+    "10-Year Target and 10-year thinking",
+    "Marketing Strategy (target market, three uniques, proven process, guarantee)"
+   ]
+  }
+ ]
+}

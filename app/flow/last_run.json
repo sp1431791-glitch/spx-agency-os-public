@@ -1,0 +1,25 @@
+{
+  "log": [
+    {
+      "node": "s",
+      "status": "ok",
+      "ms": 0
+    },
+    {
+      "node": "c",
+      "status": "ok",
+      "ms": 0
+    }
+  ],
+  "results": {
+    "s": {
+      "triggered": true,
+      "time": 1796294252.8818321,
+      "interval_seconds": 30
+    },
+    "c": {
+      "tick": true
+    }
+  },
+  "skipped": []
+}

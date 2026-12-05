@@ -1,0 +1,493 @@
+/* ==============================================================
+   SPX GYM OS – Design System
+   =============================================================== */
+
+/* ---------- 0. CSS Variables (tokens) ------------------------ */
+:root {
+  /* Colours */
+  --color-bg-page:           #070c1c;   /* dark navy */
+  --color-bg-card:           #0e1530;   /* flat card background */
+  --color-border-card:       #1f2a52;   /* card border */
+  --color-bg-active:         #2f5bff;   /* active menu/tab */
+  --color-text-primary:       #ffffff;  /* white text */
+  --color-text-muted:         #9aa7cc;  /* muted label text */
+  --color-primary:           #2f5bff;   /* generic accent */
+  --color-status-green:      #22c55e;   /* status green */
+  --color-status-red:        #ef4444;   /* status red */
+  --color-status-amber:      #f59e0b;   /* status amber */
+  --color-btn-bg:            #2f5bff;
+  --color-btn-text:          #ffffff;
+  --color-btn-bg-hover:      #1c48c2;   /* darker accent for hover */
+  --color-btn-bg-disabled:   #4b5d8a;   /* disabled btn */
+  --color-link:              #2f5bff;
+  --color-link-hover:        #1c48c2;
+  --color-focus:             #ffffff;
+  --color-input-bg:          #20273c;   /* input bg */
+  --color-input-border:      #1f2a52;
+  --color-input-focus:       #2f5bff;
+  --color-chat-sent-bg:      #0e1530;
+  --color-chat-received-bg:  #13244e;
+  --color-chat-text:         #ffffff;
+
+  /* Typography */
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                 "Helvetica Neue", Arial, sans-serif;
+  --font-size-base: 14px;
+  --font-size-sm: 12px;
+  --font-size-md: 16px;
+  --font-size-lg: 18px;
+  --font-weight-regular: 400;
+  --font-weight-bold: 600;
+  --line-height: 1.5;
+
+  /* Spacing – geometric scale, base 4px */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-9: 40px;
+  --space-10: 48px;
+  --space-11: 56px;
+  --space-12: 64px;
+  --space-13: 80px;
+  --space-14: 96px;
+  --space-15: 128px;
+
+  /* Radii */
+  --radius-card: 14px;
+
+  /* Z-Index */
+  --z-sidebar: 1000;
+  --z-topbar: 1100;
+  --z-bottomnav: 500;
+}
+
+/* ---------- 1. Global Resets & Body ---------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+html {
+  font-size: var(--font-size-base);
+}
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-page);
+  min-width: 320px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- 2. Layout – Sidebar, Header, Main ----------------- */
+.wrapper {
+  display: flex;
+  flex: 1 0 0;
+}
+
+.sidebar {
+  width: 240px;
+  min-width: 240px;
+  background-color: var(--color-bg-card);
+  border-right: 1px solid var(--color-border-card);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  z-index: var(--z-sidebar);
+}
+
+.sidebar .logo {
+  padding: var(--space-6) var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  border-bottom: 1px solid var(--color-border-card);
+}
+
+.sidebar .logo svg {
+  width: 32px;
+  height: 32px;
+  fill: var(--color-text-primary);
+}
+
+.sidebar nav {
+  flex: 1 0 0;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--space-3);
+}
+
+.sidebar nav a {
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-weight: var(--font-weight-regular);
+}
+.sidebar nav a:hover,
+.sidebar nav a:focus {
+  color: var(--color-text-primary);
+}
+.sidebar nav a.is-active {
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-active);
+}
+
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 240px;
+  right: 0;
+  height: 56px;
+  background-color: var(--color-bg-card);
+  border-bottom: 1px solid var(--color-border-card);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-4);
+  z-index: var(--z-topbar);
+}
+
+.topbar .title {
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-lg);
+}
+
+.topbar .status {
+  background-color: var(--color-status-amber);
+  color: var(--color-text-primary);
+  padding: var(--space-1) var(--space-2);
+  border-radius: 8px;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+}
+
+.topbar .avatar {
+  width: 32px;
+  height: 32px;
+  background-color: var(--color-border-card);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--font-weight-bold);
+}
+
+.main {
+  margin-left: 240px; /* accommodate sidebar */
+  margin-top: 56px;   /* accommodate topbar */
+  padding: var(--space-6);
+  flex-grow: 1;
+  background-color: var(--color-bg-page);
+}
+
+/* ---------- 3. Bottom Tab Bar (mobile) ---------------------- */
+.bottom-nav {
+  display: none; /* hidden on wider screens */
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  background-color: var(--color-bg-card);
+  border-top: 1px solid var(--color-border-card);
+  display: flex;
+  justify-content: space-around;
+  z-index: var(--z-bottomnav);
+}
+
+.bottom-nav a {
+  flex: 1 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  padding: var(--space-2) 0;
+}
+
+.bottom-nav a.is-active {
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-active);
+}
+
+/* ---------- 4. Cards ---------------------------------------- */
+.card {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border-card);
+  border-radius: var(--radius-card);
+  padding: var(--space-6);
+  margin-bottom: var(--space-5);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.card h2 {
+  margin-top: 0;
+  margin-bottom: var(--space-3);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.card p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* Stat Card – small individual metric */
+.stat-card {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border-card);
+  border-radius: var(--radius-card);
+  padding: var(--space-5);
+  text-align: center;
+  flex: 1 0 0;
+}
+
+.stat-card .value {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+.stat-card .label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+/* ---------- 5. Table ---------------------------------------- */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border-card);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.table th, .table tbody td {
+  padding: var(--space-4) var(--space-6);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table th {
+  background-color: var(--color-bg-card);
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-bold);
+}
+
+.table tr:nth-child(even) {
+  background-color: var(--color-bg-card);
+}
+
+.table tr:hover {
+  background-color: var(--color-bg-card);
+}
+
+/* Status chip inside table */
+.chip {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--font-size-sm);
+  border-radius: 12px;
+  color: var(--color-text-primary);
+}
+.chip.green { background-color: var(--color-status-green); }
+.chip.red   { background-color: var(--color-status-red); }
+.chip.amber { background-color: var(--color-status-amber); }
+
+/* ---------- 6. Buttons -------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-btn-bg);
+  color: var(--color-btn-text);
+  border: none;
+  border-radius: var(--radius-card);
+  padding: var(--space-3) var(--space-6);
+  font-weight: var(--font-weight-regular);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn:hover:not(:disabled) {
+  background-color: var(--color-btn-bg-hover);
+}
+.btn:disabled,
+.btn[disabled] {
+  background-color: var(--color-btn-bg-disabled);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.btn:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- 7. Form Elements ------------------------------- */
+.form-group {
+  margin-bottom: var(--space-5);
+}
+.form-group label {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-muted);
+}
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: var(--space-3);
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-input-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--color-input-focus);
+}
+
+/* ---------- 8. Toggle Switch ------------------------------- */
+.toggle {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 24px;
+}
+.toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.toggle .slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: var(--color-input-border);
+  transition: background-color 0.4s;
+  border-radius: 12px;
+}
+.toggle .slider::before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 2px;
+  bottom: 2px;
+  background-color: var(--color-text-primary);
+  transition: transform 0.4s;
+  border-radius: 50%;
+}
+.toggle input:checked + .slider {
+  background-color: var(--color-status-green);
+}
+.toggle input:checked + .slider::before {
+  transform: translateX(24px);
+}
+
+/* ---------- 9. Chat Bubbles --------------------------------- */
+.chat-bubble {
+  max-width: 72%;
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius-card);
+  margin-bottom: var(--space-4);
+  color: var(--color-chat-text);
+}
+.chat-bubble.sent {
+  background-color: var(--color-chat-sent-bg);
+  align-self: flex-end;
+}
+.chat-bubble.received {
+  background-color: var(--color-chat-received-bg);
+  align-self: flex-start;
+}
+
+/* ---------- 10. Empty State --------------------------------- */
+.empty-state {
+  text-align: center;
+  padding: var(--space-12);
+  color: var(--color-text-muted);
+}
+
+/* ---------- 11. Responsive ----------------------------------- */
+@media (max-width: 390px) {
+  body {
+    min-width: unset;
+  }
+  .sidebar {
+    display: none;
+  }
+  .topbar {
+    left: 0;
+    width: 100%;
+  }
+  .main {
+    margin-left: 0;
+    margin-top: 56px;
+    padding: var(--space-5) var(--space-4);
+  }
+  .bottom-nav {
+    display: flex;
+  }
+}
+
+@media (min-width: 391px) and (max-width: 1439px) {
+  .sidebar {
+    width: 240px;
+  }
+  .main {
+    margin-left: 240px;
+    padding: var(--space-6);
+  }
+}
+
+@media (min-width: 1440px) {
+  .sidebar {
+    width: 240px;
+  }
+  .main {
+    margin-left: 240px;
+    padding: var(--space-12) var(--space-12);
+  }
+}
+
+/* --- sandbox style pass: missing classes used by role-written pages --- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.input,select.input,input.input{width:100%;box-sizing:border-box;padding:11px 12px;margin:4px 0 8px;border-radius:8px;border:1px solid #1f2a52;background:#070c1c;color:#e8ecff;font-size:15px}
+.input:focus{outline:2px solid #2f5bff;outline-offset:0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.row.mb-2,.mb-2{margin-bottom:8px}
+.p-2{padding:16px}
+.error{color:#ff8a8a;font-size:12px;display:block;min-height:0}
+a.btn,.btn{text-decoration:none;display:inline-block;cursor:pointer}
+a.btn-text{color:#7fa0ff;text-decoration:none}
+.stat-label{font-size:12px;color:#9aa7cc;text-transform:uppercase;letter-spacing:.04em}
+.stat-value{font-size:26px;font-weight:600;color:#fff;margin-top:4px}
+label{color:#9aa7cc;font-size:13px}
+.card h3{margin:0 0 8px}

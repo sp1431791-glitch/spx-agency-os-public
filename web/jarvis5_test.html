@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CEO Knowledge Graph</title>
+<style>
+:root{
+  /* design tokens */
+  --bg:#000;
+  --text:#fff;
+  --accent:#ffe4c4;        /* warm white used for UI buttons etc. */
+  --radius:8px;
+  --radius-large:12px;
+  --spacing:8px;
+  --radius-outer:24px;
+
+  /* department glow colours (8) – contradiction to one‑accent rule, but required */
+  --dept-0:#e57373;
+  --dept-1:#ba68c8;
+  --dept-2:#64b5f6;
+  --dept-3:#4db6ac;
+  --dept-4:#ffb74d;
+  --dept-5:#a1887f;
+  --dept-6:#90a4ae;
+  --dept-7:#f06292;
+}
+
+/* Layout */
+body{
+  margin:0;
+  font-family:system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  display:grid;
+  gap:var(--spacing);
+  padding:var(--spacing);
+  grid-template-columns: 200px 1fr 250px;
+  height:100vh;
+  box-sizing:border-box;
+  overflow:hidden;
+}
+@media (max-width:480px){
+  body{ grid-template-columns:1fr; }
+  .left, .right{ height:250px; overflow:auto; }
+  .center{ height:calc(100vh - 520px); } /* adjusted for centering */
+}
+.left, .right{
+  background:rgba(255,255,255,.05);
+  border-radius:var(--radius);
+  overflow:auto;
+  padding:var(--spacing);
+}
+.center{
+  position:relative;
+  overflow:hidden;
+  min-height:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+canvas{
+  background:var(--bg);
+  border-radius:var(--radius);
+  width:100%;
+  height:100%;
+}
+.pulse canvas{
+  animation:pulseGlow 1.5s infinite;
+}
+@keyframes pulseGlow{
+  0%{filter:drop-shadow(0 0 10px var(--accent));}
+  50%{filter:drop-shadow(0 0 20px var(--accent));}
+  100%{filter:drop-shadow(0 0 10px var(--accent));}
+}
+
+/* Left panel */
+.dept-list{list-style:none;margin:0;padding:0;}
+.dept{
+  cursor:pointer;
+  padding:var(--spacing);
+  display:flex;
+  align-items:center;
+  gap:var(--spacing);
+}
+.dept.active{background:rgba(255,255,255,.1);}
+.dept-dot{
+  width:12px;height:12px;border-radius:50%;
+}
+.dept-count{font-size:.9rem;opacity:.7;}
+.button{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  background:var(--accent);
+  color:var(--bg);
+  padding:6px 12px;
+  border-radius:var(--radius);
+  cursor:pointer;
+  font-size:.9rem;
+  margin-top:var(--spacing);
+}
+.button:hover{opacity:.9;}
+
+/* Right panel */
+.agent{border-bottom:1px solid rgba(255,255,255,.1);padding:var(--spacing) 0;}
+.agent:last-child{border-bottom:none;}
+.agent h4{margin:0;font-size:1rem;}
+.agent p{margin:.3rem 0;font-size:.9rem;}
+.connection{display:inline-block;margin-right:var(--spacing);font-size:.85rem;color:rgba(255,255,255,.7);}
+
+/* Tooltip for nodes */
+.tooltip{
+  position:absolute;
+  pointer-events:none;
+  background:rgba(0,0,0,.8);
+  color:#fff;
+  padding:4px 8px;
+  border-radius:4px;
+  font-size:.8rem;
+  white-space:nowrap;
+  transform:translate(-50%, -110%);
+  opacity:0;
+  transition:opacity .2s;
+}
+node:hover .tooltip{opacity:1;}
+</style>
+</head>
+<body>
+<div class="left">
+  <div class="button" id="btnAll">All Departments</div>
+  <ul class="dept-list" id="deptList"></ul>
+</div>
+<div class="center" id="center">
+  <canvas id="graphCanvas"></canvas>
+</div>
+<div class="right" id="rightPanel"></div>
+<script>
+// ===================== Utility =====================
+function getColorByIndex(i){ return getComputedStyle(document.documentElement).getPropertyValue(`--dept-${i}`).trim(); }
+
+// ===================== Data =====================
+let rosterData, tasksData;
+async function loadData(){
+  const [rres, tres] = await Promise.all([
+    fetch('roster.json').then(r=>r.json()),
+    fetch('tasks.json').then(t=>t.json())
+  ]);
+  rosterData = rres;
+  tasksData = tres;
+}
+const DEPT_COUNT = 8;
+
+// ===================== UI Elements =====================
+const canvas = document.getElementById('graphCanvas');
+const ctx = canvas.getContext('2d');
+const deptListEl = document.getElementById('deptList');
+const btnAll = document.getElementById('btnAll');
+const rightPanelEl = document.getElementById('rightPanel');
+let canvasWidth, canvasHeight;
+
+// ===================== State =====================
+let filteredDept = null; // null means all
+let rotationOffset = 0;
+let animationRequest = null;
+let isPlaying = true;
+
+// ===================== Helper functions =====================
+function resizeCanvas(){
+  canvasWidth = canvas.width = canvas.clientWidth;
+  canvasHeight = canvas.height = canvas.clientHeight;
+}
+function clearCanvas(){
+  ctx.clearRect(0,0,canvasWidth,canvasHeight);
+}
+function drawGlowingCircle(x,y,r,color){
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.shadowColor=color;
+  ctx.shadowBlur=8;
+  ctx.beginPath();
+  ctx.arc(0,0,r,0,Math.PI*2);
+  ctx.strokeStyle=color;
+  ctx.lineWidth=2;
+  ctx.stroke();
+  ctx.restore();
+}
+function drawLine(x1,y1,x2,y2,color){
+  ctx.save();
+  ctx.shadowColor=color;
+  ctx.shadowBlur=4;
+  ctx.beginPath();
+  ctx.moveTo(x1,y1);
+  ctx.lineTo(x2,y2);
+  ctx.strokeStyle=color;
+  ctx.lineWidth=1;
+  ctx.stroke();
+  ctx.restore();
+}
+// ===================== Graph Computation =====================
+const roleById = {};
+let rolesArray = [];
+let connections = {}; // id => [peerId]
+function buildGraph(){
+  rolesArray = rosterData.roster.map(r=>({...r}));
+  rolesArray.forEach(r=>roleById[r.id]=r);
+  // Determine depts
+  rolesArray.forEach(r=>{ if(!(r.dept in connections)) connections[r.dept]={}; });
+  rolesArray.forEach(r=>{connections[r.dept][r.id]=[];});
+  // Build intra-dept connections (up to 4 peers) + to CEO
+  const ceo = rolesArray.find(r=>r.id==='ceo');
+  rolesArray.forEach(r=>{
+    if(r.id==='ceo') return;
+    const deptPeers = Object.keys(connections[r.dept]).filter(id=>id!==r.id);
+    for(let i=0;i<Math.min(4,deptPeers.length);i++){
+      const peerId=deptPeers[i];
+      connections[r.dept][r.id].push(peerId);
+      connections[r.dept][peerId].push(r.id); // ensure bidirectional
+    }
+    // Connect to CEO
+    connections[r.dept][r.id].push('ceo');
+    connections['ceo'] = connections['ceo'] || {};
+    connections['ceo'][r.id] = connections['ceo'][r.id] || [];
+    connections['ceo'][r.id].push(r.id); // to CEO
+  });
+  // Identify unique depts
+  deckDept = Array.from(new Set(rolesArray.map(r=>r.dept)));
+}
+// ===================== Rendering =====================
+const nodePositions = {}; // id => {x,y}
+function calculatePositions(){
+  const centerX=canvasWidth/2, centerY=canvasHeight/2;
+  nodePositions['ceo']={x:centerX,y:centerY};
+  const depts=Array.from(new Set(rolesArray.map(r=>r.dept))).filter(d=>!filteredDept||d===filteredDept);
+  const maxR=Math.max(80,Math.min(canvasWidth,canvasHeight)/2-60);
+  depts.forEach((dept,idx)=>{
+    const deptRoles=rolesArray.filter(r=>r.dept===dept && r.id!=='ceo');
+    if(!deptRoles.length) return;
+    const sector=(2*Math.PI)/depts.length;
+    const start=idx*sector+rotationOffset;
+    const slots=Math.ceil(deptRoles.length/2);
+    deptRoles.forEach((role,i)=>{
+      const ring=i%2;
+      const r=maxR*(ring?0.95:0.58);
+      const frac=(Math.floor(i/2)+0.5)/(slots||1);
+      const angle=start+frac*sector*0.85;
+      nodePositions[role.id]={x:centerX+r*Math.cos(angle),y:centerY+r*Math.sin(angle)};
+    });
+  });
+}
+function timeOffset(){ return rotationOffset; }
+function render(){
+  clearCanvas();
+  const centerX = canvasWidth/2, centerY = canvasHeight/2;
+  // Draw CEO first (big glowing)
+  const ceoPos=nodePositions['ceo'] || {x:centerX,y:centerY};
+  drawGlowingCircle(ceoPos.x,ceoPos.y,30,getColorByIndex(0));
+  ctx.fillStyle=getColorByIndex(0);
+  ctx.font="bold 16px system-ui";
+  ctx.textAlign="center";
+  ctx.textBaseline="middle";
+  ctx.fillText("Jarvis (CEO)", ceoPos.x, ceoPos.y);
+
+  // Draw connections
+  const filteredScopes = filteredDept ? [filteredDept] : Array.from(new Set(rolesArray.map(r=>r.dept)));
+  filteredScopes.forEach((dept,idx)=>{
+    const deptRoles = rolesArray.filter(r=>r.dept===dept && r.id!=='ceo');
+    const color=getColorByIndex(idx);
+    deptRoles.forEach(role=>{
+      const pos=nodePositions[role.id];
+      if(!pos) return;
+      drawGlowingCircle(pos.x,pos.y,12,color);
+      ctx.fillStyle=color;
+      ctx.font="10px system-ui";
+      ctx.textAlign="center";
+      ctx.textBaseline="middle";
+      ctx.fillText(role.name,pos.x,pos.y);
+
+      const ceo=nodePositions['ceo'];
+      if(ceo) drawLine(pos.x,pos.y,ceo.x,ceo.y,color);
+      const peerIds = [...new Set(connections[dept][role.id]||[])];
+      peerIds.forEach(pid=>{
+        if(pid==='ceo') return;
+        const target=nodePositions[pid];
+        if(!target) return;
+        drawLine(pos.x,pos.y,target.x,target.y,color);
+      });
+    });
+  });
+
+  // Draw intra-dept edges to CEO and peers not in scope? Already did.
+
+  // Node tooltips
+  // handled via mouse events below
+}
+function animate(){
+  rotationOffset += 0.0009; // slow rotation (radians/frame)
+  calculatePositions();
+  render();
+  animationRequest = requestAnimationFrame(animate);
+}
+function startAnimation(){
+  if(animationRequest) cancelAnimationFrame(animationRequest);
+  animationRequest=requestAnimationFrame(animate);
+}
+function stopAnimation(){
+  if(animationRequest){cancelAnimationFrame(animationRequest);animationRequest=null;}
+}
+function togglePlay(){
+  isPlaying=!isPlaying;
+  if(isPlaying) startAnimation(); else stopAnimation();
+}
+
+// ===================== Mouse interaction =====================
+canvas.addEventListener('mousemove',e=>{
+  const rect=canvas.getBoundingClientRect();
+  const mx=e.clientX-rect.left, my=e.clientY-rect.top;
+  let hovered = null;
+  Object.entries(nodePositions).forEach(([id,pos])=>{
+    const dx=pos.x-mx, dy=pos.y-my;
+    if(Math.hypot(dx,dy)<12) hovered=id;
+  });
+  if(hovered){
+    const role=roleById[hovered];
+    canvas.style.cursor='pointer';
+    // Display tooltip
+    let tt=document.getElementById('nodeTip');
+    if(!tt){
+      tt=document.createElement('div');
+      tt.id='nodeTip';
+      tt.className='tooltip';
+      canvas.appendChild(tt);
+    }
+    tt.textContent=role.name+` (${role.state})`;
+    tt.style.left=mx+'px';
+    tt.style.top=my+'px';
+    tt.style.opacity=1;
+  }else{
+    const tt=document.getElementById('nodeTip');
+    if(tt) tt.style.opacity=0;
+  }
+});
+canvas.addEventListener('click',e=>{
+  // Not used
+});
+  
+// ===================== Left Panel =====================
+function renderDeptList(){
+  deptListEl.innerHTML='';
+  const depts = Array.from(new Set(rolesArray.map(r=>r.dept))).sort();
+  depts.forEach((dept,i)=>{
+    const count=rolesArray.filter(r=>r.dept===dept).length;
+    const li=document.createElement('li');
+    li.className='dept';
+    li.dataset.dept=dept;
+    li.title='click to filter';
+    li.style.background=filteredDept===dept?vw(0):'';
+    li.onclick=()=>{ filteredDept=dept; renderDeptList(); drawGraph(); };
+
+    const dot=document.createElement('div');
+    dot.className='dept-dot';
+    dot.style.background=getColorByIndex(i);
+    li.appendChild(dot);
+
+    li.appendChild(document.createTextNode(` ${dept} (${count})`));
+    deptListEl.appendChild(li);
+  });
+}
+btnAll.onclick=()=>{
+  filteredDept=null;
+  renderDeptList();
+  drawGraph();
+};
+// ===================== Right Panel =====================
+function renderAgentList(){
+  rightPanelEl.innerHTML='';
+  rolesArray.forEach(role=>{
+    const div=document.createElement('div'); div.className='agent';
+    const h4=document.createElement('h4'); h4.textContent=role.name;
+    const pDept=document.createElement('p'); pDept.textContent='Dept: '+role.dept;
+    const pState=document.createElement('p'); pState.textContent='State: '+(role.state||'idle');
+    const ids=[...new Set((connections[role.dept]&&connections[role.dept][role.id])||[])];
+    const names=ids.map(cid=>roleById[cid]?roleById[cid].name:cid);
+    const pConns=document.createElement('p'); pConns.textContent='Connections: '+names.join(', ');
+    div.appendChild(h4); div.appendChild(pDept); div.appendChild(pState); div.appendChild(pConns);
+    rightPanelEl.appendChild(div);
+  });
+}
+function occupation(id){
+  const role=roleById[id];
+  const dept=role.dept;
+  const ids=connections[dept][id]||[];
+  return ids;
+}
+
+// ===================== Speaking =====================
+const speechBtn=document.createElement('button'); speechBtn.className='button';
+speechBtn.textContent='Speak Status';
+speechBtn.style.position='absolute';speechBtn.style.left='12px';speechBtn.style.bottom='12px';speechBtn.style.zIndex='5';document.getElementById('center').appendChild(speechBtn);
+speechBtn.onclick=()=>speakStatus();
+async function speakStatus(){
+  const tasks=tasksData.tasks||[];
+  const InProgress=tasks.filter(t=>t.status==='doing').length;
+  const text=`${rolesArray.length} roles across ${DEPT_COUNT} departments. ${InProgress} tasks in progress.`;
+  const utter=new SpeechSynthesisUtterance(text);
+  const voices=window.speechSynthesis.getVoices();
+  const minLang=voices.reduce((acc,v)=> acc?.lang.localeCompare(v.lang)||0, null);
+  const best=voices.filter(v=>v.lang===minLang)[0] || voices[0];
+  utter.voice=best; utter.rate=0.9;
+  utter.onstart=()=>{center.classList.add('pulse');};
+  utter.onend=()=>{center.classList.remove('pulse');};
+// unwanted: no cancel or error check
+  window.speechSynthesis.speak(utter);
+}
+
+// ===================== Draw Graph =====================
+function drawGraph(){
+  if(!filteredDept){
+    btnAll.classList.add('active');
+  }else{
+    btnAll.classList.remove('active');
+  }
+  calculatePositions();
+  render();
+}
+window.addEventListener('load',async()=>{
+  await loadData();
+  buildGraph();
+  resizeCanvas();
+  renderDeptList();
+  renderAgentList();
+  drawGraph();
+  startAnimation();
+  btnAll.onclick();
+});
+window.addEventListener('resize',()=>{
+  resizeCanvas();
+  drawGraph();
+});
+</script>
+</body>
+</html>

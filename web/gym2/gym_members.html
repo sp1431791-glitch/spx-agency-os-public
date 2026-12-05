@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPX GYM OS - Members</title>
+    <style>
+        body {
+            background-color: #070c1c;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            background-color: #0e1530;
+            border: 1px solid #1f2a52;
+            border-radius: 14px;
+            padding: 20px;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .sidebar li {
+            margin-bottom: 10px;
+        }
+        .sidebar a {
+            color: #9aa7cc;
+            text-decoration: none;
+        }
+        .sidebar a.active {
+            color: #2f5bff;
+        }
+        .top-header {
+            background-color: #0e1530;
+            border: 1px solid #1f2a52;
+            border-radius: 14px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .status-chip {
+            background-color: #22c55e;
+            color: white;
+            border-radius: 10px;
+            padding: 5px 10px;
+        }
+        .members-list {
+            margin-top: 100px;
+            margin-left: 250px;
+        }
+        .member-item {
+            background-color: #0e1530;
+            border: 1px solid #1f2a52;
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 10px;
+        }
+        .add-member-form {
+            background-color: #0e1530;
+            border: 1px solid #1f2a52;
+            border-radius: 14px;
+            padding: 20px;
+        }
+        @media only screen and (max-width: 390px) {
+            .sidebar {
+                display: none;
+            }
+            .top-header {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+            }
+            .members-list {
+                margin-top: 60px;
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>SPX GYM OS</h2>
+        <ul>
+            <li><a href="gym.html">Dashboard</a></li>
+            <li><a href="gym_members.html" class="active">Members</a></li>
+            <li><a href="gym_ops.html">Attendance</a></li>
+            <li><a href="gym_chat.html">Chat</a></li>
+            <li><a href="gym_ops.html#payments">Revenue</a></li>
+            <li><a href="gym_wa.html">WhatsApp and AI Agent</a></li>
+            <li><a href="gym_wa.html#settings">Settings</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+        </ul>
+    </div>
+    <div class="top-header">
+        <h2>SPX GYM OS</h2>
+        <div class="status-chip">Active</div>
+        <div>Admin</div>
+    </div>
+    <div class="members-list">
+        <h2>Members</h2>
+        <input type="search" aria-label="Search members" placeholder="Search members">
+        <ul id="members-list">
+            <!-- members list will be generated here -->
+        </ul>
+        <div class="add-member-form">
+            <h2>Add Member</h2>
+            <form>
+                <label for="name">Name:</label>
+                <input type="text" id="name" required>
+                <label for="phone">Phone:</label>
+                <input type="tel" id="phone" pattern="[0-9]{10,13}" required>
+                <label for="plan">Plan:</label>
+                <select id="plan" required>
+                    <!-- plans will be generated here -->
+                </select>
+                <label for="joined">Joined:</label>
+                <input type="date" id="joined" required>
+                <label for="consent">Consent to contact on WhatsApp:</label>
+                <input type="checkbox" id="consent" required>
+                <button type="submit">Add Member</button>
+            </form>
+        </div>
+    </div>
+    <script src="spxdb.js"></script>
+    <script src="spxsec.js"></script>
+    <script src="spx-nav.js"></script>
+    <script>
+        SPXSEC.requireLogin();
+        // generate members list and plans
+        const membersList = document.getElementById('members-list');
+        const plansSelect = document.getElementById('plan');
+        SPX.list('members').then(members => {
+            members.forEach(member => {
+                const memberItem = document.createElement('li');
+                memberItem.textContent = member.name;
+                membersList.appendChild(memberItem);
+            });
+        });
+        SPX.list('plans').then(plans => {
+            plans.forEach(plan => {
+                const planOption = document.createElement('option');
+                planOption.textContent = plan.name;
+                plansSelect.appendChild(planOption);
+            });
+        });
+        // add event listener to add member form
+        const addMemberForm = document.querySelector('.add-member-form form');
+        addMemberForm.addEventListener('submit', event => {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const plan = document.getElementById('plan').value;
+            const joined = document.getElementById('joined').value;
+            const consent = document.getElementById('consent').checked;
+            SPX.add('members', { name, phone, plan, joined, consent });
+        });
+    </script>
+</body>
+</html>

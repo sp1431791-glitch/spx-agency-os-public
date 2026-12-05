@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPX Agency Building</title>
+<style>
+body{margin:0;background:#14101f;color:#e8e4f5;font-family:system-ui,sans-serif;overflow:hidden}
+#top{position:fixed;left:0;right:0;top:0;padding:8px 14px;background:#14101fcc;display:flex;gap:14px;flex-wrap:wrap;font-size:12px;z-index:2;align-items:baseline}
+#top b{color:#c9b8ff} h1{font-size:15px;margin:0} a{color:#8ad0ff}
+canvas{display:block;width:100vw;height:100vh;touch-action:none}
+#panel{position:fixed;right:10px;bottom:10px;width:250px;background:#241d3acc;border:1px solid #4a3f78;border-radius:8px;padding:10px;font-size:12px;display:none;z-index:2}
+#hint{position:fixed;left:10px;bottom:10px;font-size:11px;color:#9d94c0;z-index:2}
+</style><script>if(self!==top){document.write("<style>header{display:none!important}#spxth{display:none!important}body{max-width:none!important;margin:0!important}</style>")}</script><link rel="stylesheet" href="skin.css"></head><body>
+<div id="top"><h1>SPX Agency Building</h1><span>generated <b id="gen">-</b></span><span>live agents <b id="nw">-</b></span><span>defined roles (idle) <b id="nr">-</b></span><span>floors <b id="nf">-</b></span><span>open tasks <b id="kb">-</b></span><span>funnel (real): leads <b id="fl">-</b> / approved <b id="fa">-</b> / replies <b id="fr">-</b> / meetings <b id="fm">-</b> / paid <b id="fp">-</b></span><a href="/index.html">board</a></div>
+<canvas id="cv"></canvas><div id="panel"></div>
+<div id="hint">Scroll/pinch = zoom, drag = move, click a worker for details. Only real status.json data: no simulated workers.</div>
+<script>var RSTATE={};
+const A='assets/',IMGS={};
+const load=(n,s)=>new Promise(r=>{const i=new Image();i.onload=()=>{IMGS[n]=i;r()};i.onerror=()=>r();i.src=s});
+const ANCH={floor:{dx:64,dy:224},desk:{dx:55,dy:246},chair:{dx:59,dy:229},char:{dx:64,dy:229},wall:{dx:40,dy:232},wallS:{dx:88,dy:232},wallCornerS:{dx:64,dy:232}};
+const W=8,H=4,FH=330,DESKS_PER_FLOOR=6;let ROSTER=[];const FACES={};
+function onBreak(){const h=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'})).getHours();return h===0}
+const DEPTS=[['Brain',/hermes|gateway|telegram|session/i],['Build',/eunvera|build|continuity|app/i]];
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let S=null,cam={x:0,y:0,z:0.8,auto:1},hit=[],sel=null,floorsInfo=[];
+function resize(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}
+addEventListener('resize',resize);resize();
+const iso=(i,j)=>[(i-j)*64,(i+j)*32];
+function layout(){
+  const agents=(S&&S.agents)||[];
+  const groups={};DEPTS.forEach(d=>groups[d[0]]=[]);groups.Other=[];
+  agents.forEach(a=>{const t=a.name+' '+a.role;let g='Other';for(const d of DEPTS){if(d[1].test(t)){g=d[0];break}}groups[g].push(a)});
+  const floors=[];
+  Object.keys(groups).forEach(k=>{const l=groups[k];for(let p=0;p<Math.max(1,Math.ceil(l.length/DESKS_PER_FLOOR));p++){if(!l.length)break;floors.push({name:k+(l.length>DESKS_PER_FLOOR?' '+(p+1):''),workers:l.slice(p*DESKS_PER_FLOOR,(p+1)*DESKS_PER_FLOOR)})}});
+  const rg={};ROSTER.forEach(r=>{(rg[r.dept]=rg[r.dept]||[]).push(Object.assign({role:r.kind+' ('+r.dept+')',idleRole:true,id:r.id},r,(window.RSTATE&&RSTATE[r.id])?{state:RSTATE[r.id].state,detail:RSTATE[r.id].detail,idleRole:false}:{}))});
+  Object.keys(rg).forEach(k=>floors.push({name:k+' (defined roles)',workers:rg[k].slice(0,6)}));
+  floors.unshift({name:'Lobby / Kanban',workers:[],lobby:true});
+  return floors;
+}
+function drawFloor(f,fi,t){
+  const oy=-fi*FH; ctx.save();ctx.translate(0,oy);
+  const ops=[];const put=(img,i,j,an,fl)=>ops.push({img,i,j,an,fl,k:i+j});
+  for(let i=0;i<W;i++)for(let j=0;j<H;j++){const im=IMGS.floor_E;if(!im)continue;const[sx,sy]=iso(i,j);ctx.drawImage(im,sx-64,sy-224,128,256)}
+  put('wallCorner_S',0,0,'wallCornerS',1);for(let i=1;i<W;i++)put('wall_S',i,0,'wallS',1);for(let j=1;j<H;j++)put('wall_E',0,j,'wall',1);
+  const spots=[[2,1],[4,1],[6,1],[2,3],[4,3],[6,3]];const brk=onBreak();
+  const pos=[];
+  f.workers.forEach((w,k)=>{const[di,dj]=spots[k];put('bookcaseWideBooksDesk_E',di,dj,'desk');
+    const on=(w.state==='online'||w.state==='active');const ci=(fi*6+k)%8;const away=brk&&w.idleRole;
+    put('libraryChair_E',di-.85,dj,'chair');
+    let rx=di-.85,ry=dj,roam=false;
+    if(!on&&!away&&!window.NOROAM){const P=[[3,2.5],[1.2,2.2],[7.5,2],[4,0.6],[5.5,4.2]],ph=(t/1000+k*3.1+fi*1.7)/9,n=Math.floor(ph),f2=ph-n,A=P[(n+k)%P.length],B=P[(n+k+1)%P.length],home=[di-.85,dj];
+      const mv=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u],e=u=>u*u*(3-2*u);
+      let p=f2<.25?mv(home,A,e(f2/.25)):f2<.75?A:mv(A,home,e((f2-.75)/.25));rx=p[0];ry=p[1];roam=Math.hypot(rx-home[0],ry-home[1])>.15}
+    if(!away)put(on?'Human_'+ci+'_Pickup'+(Math.floor(t/140)%10):'Human_'+ci+'_Idle0',rx,ry,'char');pos.push([w,di,dj,on,away,roam])});
+  if(f.lobby)put('longTableChairs_E',3,2.5,'desk');
+  ops.sort((a,b)=>a.k-b.k);
+  for(const o of ops){const im=IMGS[o.img];if(!im)continue;const a=ANCH[o.an]||ANCH.desk;const[sx,sy]=iso(o.i,o.j);
+    if(o.fl){ctx.save();ctx.filter='saturate(.15) brightness(1.25)'}ctx.drawImage(im,sx-a.dx,sy-a.dy,128,256);if(o.fl)ctx.restore()}
+  ctx.font='bold 14px system-ui';ctx.fillStyle='#c9b8ff';ctx.textAlign='left';ctx.fillText('Floor '+fi+': '+f.name,-380,iso(0,H)[1]-150);
+  pos.forEach(([w,di,dj,on,away,roam])=>{const[lx,ly]=iso(di+.4,dj+.75);
+    if(w.id&&FACES[w.id])ctx.drawImage(FACES[w.id],lx-82,ly-70,34,34);
+    // desk monitor: real detail text
+    ctx.fillStyle='#0b1a12';ctx.fillRect(lx-60,ly-70,120,40);ctx.strokeStyle=on?'#8dffa8':'#8a7fb0';ctx.strokeRect(lx-60,ly-70,120,40);
+    ctx.fillStyle=on?'#8dffa8':'#c8c0e8';ctx.font='9px monospace';ctx.textAlign='left';
+    (w.detail||'no data').replace(/(.{1,22})(\s|$)/g,'$1\n').split('\n').slice(0,3).forEach((ln,q)=>ctx.fillText(ln,lx-56,ly-58+q*11));
+    ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(lx-55,ly+2,110,24);ctx.textAlign='center';ctx.fillStyle=on?'#8dffa8':'#ffd98a';ctx.font='11px system-ui';ctx.fillText(w.name,lx,ly+13);ctx.fillStyle='#9d94c0';ctx.font='9px system-ui';ctx.fillText(away?'on break (scheduled, cosmetic)':roam?'walking (cosmetic, idle, not work)':w.state,lx,ly+23);if(away){ctx.fillStyle='#fff';ctx.fillRect(lx-50,ly-96,100,18);ctx.fillStyle='#222';ctx.font='9px system-ui';ctx.fillText('Lunch time, sir!',lx,ly-84)}
+    const m=ctx.getTransform();hit.push({w,f:f.name,x:lx*m.a+m.e,y:(ly-20)*m.d+m.f,r:50*m.a})});
+  if(f.lobby){const K=(S&&S.kanban)||{};const[bx,by]=iso(3,-0.5);const open=(K.todo||[]).length+(K.doing||[]).length;
+    ctx.fillStyle='#f5f2ea';ctx.fillRect(bx-90,by-120,180,86);ctx.fillStyle='#222';ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillText('KANBAN  todo '+(K.todo||[]).length+' / doing '+(K.doing||[]).length+' / done '+(K.done||[]).length,bx,by-104);
+    ctx.font='9px system-ui';((K.doing||[]).concat(K.todo||[])).slice(0,5).forEach((t,q)=>ctx.fillText(String(t).slice(0,34),bx,by-90+q*11));
+    if(!open)ctx.fillText("no open tasks",bx,by-90)}
+  ctx.restore();
+}
+const TOFF=+(new URLSearchParams(location.search).get("toff")||0);function render(t){t+=TOFF;
+  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);hit=[];
+  const d=devicePixelRatio;ctx.setTransform(cam.z*d,0,0,cam.z*d,cam.x*d+cv.width/2,cam.y*d+cv.height*0.8);
+  for(let fi=floorsInfo.length-1;fi>=0;fi--)drawFloor(floorsInfo[fi],fi,t);
+}
+let drag=null,pts={};
+cv.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,e.deltaY<0?1.12:1/1.12)},{passive:false});
+function zoomAt(px,py,k){const nz=Math.max(.25,Math.min(4,cam.z*k)),k2=nz/cam.z;const cx=innerWidth/2,cy=innerHeight*.8;cam.x=(px-cx)-(px-cx-cam.x)*k2;cam.y=(py-cy)-(py-cy-cam.y)*k2;cam.z=nz}
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts[e.pointerId]=[e.clientX,e.clientY];drag={x:e.clientX,y:e.clientY,moved:0,d0:pinch()}});
+cv.addEventListener('pointermove',e=>{if(!pts[e.pointerId])return;const o=pts[e.pointerId];pts[e.pointerId]=[e.clientX,e.clientY];
+  if(Object.keys(pts).length==2){const d=pinch();if(drag.d0){const c=center();zoomAt(c[0],c[1],d/drag.d0)}drag.d0=d;drag.moved=9;return}
+  cam.x+=e.clientX-o[0];cam.y+=e.clientY-o[1];drag.moved+=Math.abs(e.clientX-o[0])+Math.abs(e.clientY-o[1])});
+cv.addEventListener('pointerup',e=>{delete pts[e.pointerId];if(drag&&drag.moved<6)click(e.clientX,e.clientY)});
+function pinch(){const v=Object.values(pts);return v.length==2?Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1]):0}
+function center(){const v=Object.values(pts);return[(v[0][0]+v[1][0])/2,(v[0][1]+v[1][1])/2]}
+function click(x,y){const d=devicePixelRatio;let b=null;for(const h of hit){if(Math.hypot(x*d-h.x,y*d-h.y)<h.r*d*1.0)b=h}
+  const p=document.getElementById('panel');if(!b){p.style.display='none';return}
+  const w=b.w;p.style.display='block';p.innerHTML='<b>'+esc(w.name)+'</b><br>role: '+esc(w.role)+'<br>state: '+esc(w.state)+'<br>floor: '+esc(b.f)+'<br>doing now: '+esc(w.detail||'no data')+'<br><span style="color:#9d94c0">source: status.json at '+esc(S.generated_at)+'</span>'}
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+async function boot(){
+  const jobs=[];['floor_E','wall_E','wall_S','wallCorner_S'].forEach(n=>jobs.push(load(n,A+'prototype/Isometric/'+n+'.png')));
+  ['bookcaseWideBooksDesk_E','libraryChair_E','longTableChairs_E'].forEach(n=>jobs.push(load(n,A+'library/Isometric/'+n+'.png')));
+  for(let c=0;c<8;c++){jobs.push(load('Human_'+c+'_Idle0',A+'prototype/Characters/Human/Human_'+c+'_Idle0.png'));for(let f=0;f<10;f++)jobs.push(load('Human_'+c+'_Pickup'+f,A+'prototype/Characters/Human/Human_'+c+'_Pickup'+f+'.png'))}
+  try{ROSTER=(await (await fetch('roster.json')).json()).roster}catch(e){}
+  ROSTER.forEach(r=>jobs.push(new Promise(res=>{const i=new Image();i.onload=()=>{FACES[r.id]=i;res()};i.onerror=()=>res();i.src='faces/'+r.id+'.svg'})));
+  await Promise.all(jobs);
+  async function poll(){try{RSTATE=(await (await fetch('roster_state.json',{cache:'no-store'})).json()).roles||{}}catch(e){RSTATE={}}try{S=await (await fetch('status.json',{cache:'no-store'})).json();floorsInfo=layout();
+    gen.textContent=S.generated_at;nw.textContent=(S.agents||[]).length;nr.textContent=ROSTER.length;nf.textContent=floorsInfo.length;const K=S.kanban||{};kb.textContent=(K.todo||[]).length+(K.doing||[]).length}catch(e){}}
+  await poll();cam.z=Math.min(Math.max(0.6,Math.min(0.8,(innerHeight-60)/(floorsInfo.length*FH*1.0+200))),(innerWidth-16)/920);cam.x=Math.max(0,(920-innerWidth)/40);async function fun(){try{const f=await (await fetch('funnel.json',{cache:'no-store'})).json();fl.textContent=f.leads_found;fa.textContent=f.contacts_approved;fr.textContent=f.replies;fm.textContent=f.meetings;fp.textContent=f.paid_clients}catch(e){}}fun();setInterval(fun,10000);setInterval(poll,5000);
+  (function loop(){render(performance.now());requestAnimationFrame(loop)})();
+}
+boot();
+</script><script src="nav.js" defer></script></body></html>

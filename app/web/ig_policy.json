@@ -1,0 +1,38 @@
+{
+ "account_handle": "elk.64120513",
+ "session": "cloud-browser config-c saved profile (no credentials stored anywhere in the agency)",
+ "max_posts_per_day": 2,
+ "min_gap_hours": 6,
+ "allowed_actions": [
+  "post_photo",
+  "post_reel"
+ ],
+ "forbidden_actions": [
+  "like",
+  "comment",
+  "dm",
+  "story",
+  "bulk_anything"
+ ],
+ "follow_ramp": {
+  "enabled": true,
+  "decided_by": "owner via main, 2026-12-03; main advised against, owner confirmed",
+  "start_date": "2026-12-03",
+  "start_per_day": 30,
+  "step_per_clean_day": 10,
+  "max_per_day": 100,
+  "window_start_ist": "09:00",
+  "window_end_ist": "23:00",
+  "min_gap_floor_min": 1,
+  "targets": "video editing + app development agency niche accounts, mixed with feed-suggested; owner confirmed 6:52 PM via main",
+  "halt": true,
+  "halt_reason": "Instagram action block 'Try Again Later' on follow at 9:51 PM IST after 49 follows today; stopped, not dismissed",
+  "on_warning_block_or_checkpoint": "halt=true immediately, report to main, resume only on main instruction",
+  "unfollow_phase": "later, separate policy after ramp stabilizes; not started",
+  "cap_override": 100,
+  "cap_override_note": "owner via main: 100 cap; pace random 60-120s from 7:13 PM (main: no per-second); stop on any warning"
+ },
+ "on_checkpoint": "stop immediately and ask the owner through main",
+ "posting_path": "agent-driven cloud browser on the saved session, human-paced; roles never post directly",
+ "set_by": "owner via main, 2026-12-03"
+}

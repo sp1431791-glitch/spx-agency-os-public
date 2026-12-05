@@ -1,0 +1,123 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Team Meeting</title><link rel="stylesheet" href="skin.css"><script src="theme.js"></script>
+<style>
+body{margin:0;padding:0 0 84px}
+.strip{position:sticky;top:0;z-index:5;display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:8px 14px;background:rgba(6,12,24,.82);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.1);font-size:12.5px}
+.strip b{color:#f2f7ff}.strip .k{color:#93a7c4}.strip a{margin-left:auto}
+.wrap{padding:14px;max-width:1100px;margin:0 auto}
+.hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.hd h1{margin:0}.pill{font-size:11.5px;padding:2px 9px;border-radius:99px;border:1px solid rgba(255,255,255,.18);color:#93a7c4}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.tile{position:relative;border-radius:14px;padding:14px 10px 10px;text-align:center;min-height:150px;display:flex;flex-direction:column;align-items:center;gap:6px;border:2px solid rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025))}
+.tile.act{border-color:#5eead4;box-shadow:0 0 0 3px rgba(94,234,212,.15)}
+.tile.mute{opacity:.6}
+.av{width:64px;height:64px;border-radius:50%;overflow:hidden;background:#1b2a3d;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600;color:#cfe0f3}
+.av img{width:150%;height:150%;object-fit:cover;object-position:50% 32%}
+.nm{font-weight:600;font-size:14px;color:#f2f7ff}.rl{font-size:11.5px;color:#93a7c4}
+.tk{font-size:11.5px;color:#c4d3e6;line-height:1.3;max-height:3.9em;overflow:hidden}
+.bd{position:absolute;top:8px;right:8px;font-size:10.5px;padding:1px 7px;border-radius:99px;background:rgba(255,255,255,.08);color:#93a7c4}
+.act .bd{background:#5eead4;color:#04101f;font-weight:600}
+.host{max-width:420px;margin:0 auto 12px;min-height:110px}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:10px;padding:12px;background:rgba(6,12,24,.85);backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,.1)}
+.bar button{padding:10px 16px;font-size:13px}
+.note{font-size:12px;color:#93a7c4;margin-top:10px}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.strip{gap:8px;font-size:11.5px}}
+#spxth:not(.in){display:none !important}
+#spxth.in{position:static !important;width:100%;margin-top:6px;display:block}
+.tg{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07)}.tg button{min-width:92px;padding:7px 10px}.tg.on button{border-color:#5eead4 !important;color:#5eead4 !important}.bar button{padding:10px 11px;font-size:12.5px;flex:1;max-width:100px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:6px 14px;background:rgba(6,12,24,.7);border-bottom:1px solid rgba(255,255,255,.08);font-size:11.5px;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:99px;border:1px solid rgba(255,255,255,.14);color:#c4d3e6}
+.chip i{width:7px;height:7px;border-radius:50%;background:#6b7a90;display:inline-block}
+.chip.ok i{background:#5eead4}.chip.bad i{background:#f87171}
+.pop{position:fixed;left:10px;right:10px;bottom:76px;max-height:60vh;overflow:auto;z-index:9;padding:12px;border-radius:14px;background:rgba(8,16,30,.96);border:1px solid rgba(255,255,255,.16);display:none;font-size:12.5px;max-width:520px;margin:0 auto}
+.pop.on{display:block}.pop h3{margin:0 0 8px;font-size:13px}
+.pop .r{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.07);color:#c4d3e6}.pop .r b{color:#f2f7ff}
+.pal{position:fixed;inset:0;z-index:20;background:rgba(2,6,14,.7);display:none;padding:60px 12px}
+.pal.on{display:block}.pal>div{max-width:560px;margin:0 auto;background:rgba(8,16,30,.98);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px}
+.pal input{width:100%;box-sizing:border-box;padding:11px;font-size:14px}
+.pal .res{max-height:55vh;overflow:auto;margin-top:8px}
+.pal .it{padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.07);font-size:12.5px;color:#c4d3e6;cursor:pointer}.pal .it b{color:#f2f7ff}
+</style></head><body>
+<div class="strip" id="strip"><span class="k">loading...</span><a href="index.html">Dashboard</a></div>
+<div class="chips" id="chips"></div>
+<div class="pop" id="pop"></div>
+<div class="pal" id="pal" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="if(event.target===this)pal(0)"><div><input id="q" aria-label="Search tasks and roles" placeholder="Search tasks and roles" autocomplete="off"><div class="res" id="res"></div></div></div>
+<div class="wrap">
+<div class="hd"><span id="orb" style="display:inline-block;width:56px;height:56px"></span><h1>Team Meeting</h1><span class="pill" id="cnt">-</span><span class="pill" id="upd">-</span></div>
+<div class="tile host"><span class="bd">Host</span><div class="av">S</div><div class="nm">Owner</div><div class="rl">Owner, no camera</div></div>
+<div class="grid" id="g"></div>
+<div class="note">Tiles come from the live role list. The highlighted tile is a role whose state is "active" right now. State "review" means its output waits for the owner. All text is model output and unverified.</div>
+</div>
+<div class="bar"><button onclick="pp('svc')">Services</button><button onclick="pp('apr')">Approvals <span id="na"></span></button><button onclick="pp('ctl')">Controls</button><button onclick="pal(1)">Search</button></div>
+<script>
+const $=id=>document.getElementById(id);
+const J=u=>fetch(u+'?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()});
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function lab(s,d){
+ s=(s||'idle');
+ if(s==='active'||s==='doing')return['act','Speaking','Working: '+d];
+ if(s==='starting'||s==='connecting')return['','Connecting',d||'starting'];
+ if(s==='blocked'||s==='disabled'||s==='error')return['mute','Muted',(d||'blocked')];
+ if(s==='review')return['','Review',d||'output waits for owner'];
+ return['','Idle','no task assigned'];
+}
+async function load(){
+ let ro=null,rs=null,ts=null;
+ try{ro=await J('roster.json')}catch(e){}
+ try{rs=await J('roster_state.json')}catch(e){}
+ try{ts=await J('tasks.json')}catch(e){}
+ TS=ts;RO=ro;const g=$('g');
+ if(!ro){g.innerHTML='<div class="note">No data: roster.json did not load.</div>';}
+ else{
+  const st=(rs&&rs.roles)||{};
+  const rows=ro.roster.map(r=>{const s=st[r.id]||{};const l=lab(s.state,(s.detail||'').replace(/^waiting for review:\s*/,''));return{r,l,s:s.state||'idle'}});
+  const ord={act:0,'':1,mute:2};rows.sort((a,b)=>(ord[a.l[0]]-ord[b.l[0]])||(a.s==='idle')-(b.s==='idle'));
+  g.innerHTML=rows.map(x=>`<div class="tile ${x.l[0]}"><span class="bd">${x.l[1]}</span><div class="av"><img src="faces/${esc(x.r.id)}.svg" alt="" onerror="this.remove()"></div><div class="nm">${esc(x.r.name)}</div><div class="rl">${esc(x.r.dept)} - ${esc(x.r.kind)}</div><div class="tk">${esc(x.l[2])}</div></div>`).join('');
+  document.querySelectorAll('.av').forEach(a=>{if(!a.querySelector('img'))a.textContent=a.closest('.tile').querySelector('.nm').textContent[0]});
+  const n=rows.filter(x=>x.l[0]==='act').length;
+  $('cnt').textContent=rows.length+' roles, '+n+' speaking';
+  $('upd').textContent=rs&&rs.generated_at?('state '+rs.generated_at):'state: no data';
+ }
+ let h='';
+ if(ts&&ts.tasks){const c={};ts.tasks.forEach(t=>c[t.status]=(c[t.status]||0)+1);
+  const k=['review','blocked','doing'];
+  h=k.map(s=>`<span><span class="k">${s}</span> <b>${c[s]||0}</b></span>`).join('')+`<span><span class="k">total</span> <b>${ts.tasks.length}</b></span>`;}
+ else h='<span class="k">tasks: no data</span>';
+ $('strip').innerHTML='<b>Agency</b>'+h+'<span class="k" id="clk"></span><a href="index.html">Dashboard</a>';
+ $('clk').textContent=new Date().toLocaleTimeString();
+}
+load();setInterval(load,15000);
+let DD=null,AP=null,TS=null,RO=null;
+function chips(){
+ let h='';
+ if(DD&&DD.services){h=DD.services.map(x=>{const n=x.name.replace(/ :\d+.*$/,'').replace(/ \(.*\)/,'');return `<span class="chip ${x.ok?'ok':'bad'}"><i></i>${esc(n)}</span>`}).join('');
+  h+=`<span class="chip"><i></i>cpu ${DD.sys.cpu}% ram ${DD.sys.ram}% disk ${DD.sys.disk}%</span>`;}
+ else h='<span class="chip"><i></i>services: no data</span>';
+ $('chips').innerHTML=h;
+ $('na').textContent=AP?('('+(AP.approvals||[]).length+')'):'(no data)';
+}
+function pp(k){const p=$('pop');if(p.dataset.k===k&&p.classList.contains('on')){p.classList.remove('on');return}p.dataset.k=k;let h='';
+ if(k==='svc'){h='<h3>Services (live health check, view only)</h3>'+(DD?DD.services.map(x=>`<div class="r"><b>${x.ok?'OK':'DOWN'}</b> ${esc(x.name)} <span class="k">${esc(x.detail||'')}</span></div>`).join(''):'<div class="r">No data</div>')+'<div class="r"><button onclick="pp(\'out\')">Latest finished tasks</button></div>'}
+ if(k==='apr'){const a=AP&&AP.approvals;h='<h3>Approvals waiting</h3>'+(a?(a.length?a.map(x=>`<div class="r">${esc(JSON.stringify(x).slice(0,160))}</div>`).join(''):'<div class="r">None waiting.</div>'):'<div class="r">No data</div>')}
+ if(k==='out'){const t=TS&&TS.tasks;h='<h3>Latest finished tasks</h3>'+(t?t.filter(x=>x.finished).sort((a,b)=>b.finished.localeCompare(a.finished)).slice(0,8).map(x=>`<div class="r"><b>#${x.id}</b> ${esc(x.role)} - ${esc(x.status)} <span class="k">${esc(x.finished)}</span><br>${esc((x.title||'').slice(0,90))}</div>`).join(''):'<div class="r">No data</div>')}
+ if(k==='ctl'){h='<h3>Controls</h3><div id="ctlbox">Loading...</div><div id="thm"></div>'}
+ p.innerHTML=h;p.classList.add('on');if(k==='ctl')ctlLoad()}
+const CTL='http://localhost:8896';
+function cpw(){let p=sessionStorage.getItem('cp');if(!p){p=prompt('Control password');if(p)sessionStorage.setItem('cp',p)}return p}
+async function cc(path,body){const p=cpw();if(!p)return null;try{const r=await fetch(CTL+path,{method:body?'POST':'GET',headers:{'X-Ctl-Pass':p,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});if(r.status===401){sessionStorage.removeItem('cp');return{err:'Wrong password'}}if(r.status===429)return{err:'Locked for 15 min'};return await r.json()}catch(e){return{err:'Control server not reachable'}}}
+function ctlDraw(j){const b=$('ctlbox');if(!b)return;if(!j||j.err||!j.state){b.innerHTML='<div class="r">'+esc(j&&j.err||'No data')+'</div>';return}
+ const S=j.state;const row=(n,k,on,off,lab)=>`<div class="tg ${S[k]?'on':''}"><span><b>${n}</b><br><span class="k">${S[k]?lab[1]:lab[0]}</span></span><button onclick="ctlDo('${S[k]?off:on}')">${S[k]?'Resume':'Pause'}</button></div>`;
+ b.innerHTML=row('Bootcamp feeders','bootcamp','bootcamp_pause','bootcamp_resume',['running','PAUSED'])+row('Worker (claims new tasks)','worker','worker_pause','worker_resume',['running','PAUSED'])+`<div class="tg ${S.kill?'on':''}"><span><b>Kill switch (phone link)</b><br><span class="k">${S.kill?'ON, phone link is OFF':'off, phone link is on'}</span></span><button onclick="ctlDo('${S.kill?'kill_off':'kill_on'}')">${S.kill?'Turn off':'Turn on'}</button></div><div class="r k">State is read from the same flag files the buttons write. Every press is audit-logged. Running tasks finish; pause only stops new ones.</div>`}
+async function ctlLoad(){ctlDraw(await cc('/ctl/state'));const t=document.getElementById('spxth');if(t&&$('thm')){t.classList.add('in');$('thm').appendChild(t)}}
+async function ctlDo(a){ctlDraw(await cc('/ctl/do',{action:a}))}
+function pal(on){$('pal').classList.toggle('on',!!on);if(on){$('q').value='';$('q').focus();find()}}
+function find(){const q=$('q').value.toLowerCase().trim();const out=[];
+ (RO?RO.roster:[]).forEach(r=>{if(!q||(r.name+r.dept).toLowerCase().includes(q))out.push(`<div class="it"><b>${esc(r.name)}</b> role, ${esc(r.dept)}</div>`)});
+ (TS?TS.tasks:[]).forEach(t=>{if(q&&out.length<40&&((t.title||'')+t.role).toLowerCase().includes(q))out.push(`<div class="it"><b>#${t.id}</b> ${esc(t.role)} - ${esc(t.status)}<br>${esc((t.title||'').slice(0,100))}</div>`)});
+ $('res').innerHTML=out.slice(0,40).join('')||'<div class="it">No match</div>'}
+$('q').addEventListener('input',find);
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();pal(1)}if(e.key==='Escape')pal(0)});
+async function side(){try{DD=await J('dashdata.json')}catch(e){DD=null}try{AP=await J('approvals.json')}catch(e){AP=null}chips()}
+side();setInterval(side,15000);if(location.hash==='#ctl'){sessionStorage.setItem('cp',location.search.slice(1));setTimeout(()=>pp('ctl'),1500)}if(location.hash==='#svc')setTimeout(()=>pp('svc'),1500);if(location.hash==='#find'){setTimeout(()=>{pal(1);$('q').value='gym';find()},1500)}
+
+</script><script src="orb.js" type="module"></script><script>(function(){var l=document.createElement("span");l.className="pill";document.querySelector(".hd").appendChild(l);SPXOrb.mount($("orb"),{size:56,label:l})})()</script><script src="nav.js" defer></script></body></html>

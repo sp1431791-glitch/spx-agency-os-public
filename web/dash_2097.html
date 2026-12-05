@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Dashboard References</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #000;
+      --panel: #111;
+      --line: #303030;
+      --text: #f5f5f5;
+      --muted: #b5b5b5;
+      --accent: #fff;
+      --space-1: 8px;
+      --space-2: 16px;
+      --space-3: 24px;
+      --space-4: 32px;
+      --radius: 8px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 720px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    main {
+      width: min(1120px, calc(100% - 64px));
+      margin: 0 auto;
+      padding: 64px 0;
+    }
+    .eyebrow {
+      margin: 0 0 var(--space-1);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: 36px;
+      line-height: 1.15;
+      letter-spacing: -.03em;
+    }
+    .intro {
+      max-width: 620px;
+      margin: 12px 0 0;
+      color: var(--muted);
+    }
+    .notes {
+      display: flex;
+      gap: var(--space-2);
+      margin: var(--space-4) 0;
+    }
+    .note {
+      flex: 1;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+    }
+    .note strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+    .note p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-2);
+      margin-bottom: var(--space-2);
+    }
+    h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+    .count {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-2);
+    }
+    .card {
+      display: flex;
+      min-height: 146px;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      color: inherit;
+      text-decoration: none;
+      transition: border-color .15s ease, background .15s ease;
+    }
+    .card:hover {
+      border-color: #888;
+      background: #171717;
+    }
+    .card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-1);
+    }
+    .ref {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .arrow {
+      color: var(--muted);
+      font-size: 18px;
+    }
+    .card p {
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Dashboard collection</p>
+      <h1>Reference pages</h1>
+      <p class="intro">Browse the available dashboard references. Select a card to open its page.</p>
+    </header>
+
+    <section class="notes" aria-label="Reference notes">
+      <aside class="note">
+        <strong>ref02 — deferred</strong>
+        <p>Deferred by the owner.</p>
+      </aside>
+      <aside class="note">
+        <strong>ref11 — separate page</strong>
+        <p>The 3D office page is maintained separately from this collection.</p>
+      </aside>
+    </section>
+
+    <section aria-labelledby="available-heading">
+      <div class="section-heading">
+        <h2 id="available-heading">Available references</h2>
+        <span class="count">11 pages</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="ref01.html">
+          <span class="card-top"><span class="ref">ref01</span><span class="arrow" aria-hidden="true">↗</span></span>
+          <p>Open the ref01 dashboard reference.</p>
+        </a>
+        <a class="card" href="ref03.html">
+          <span class="card-top"><span class="ref">ref03</span><span class="arrow" aria-hidden="true">↗</span></span>
+          <p>Open the ref03 dashboard reference.</p>
+        </a>
+        <a class="card" href="ref04.html">
+          <span class="card-top"><span class="ref">ref04</span><span class="arrow" aria-hidden="true">↗</span></span>
+          <p>Open the ref04 dashboard reference.</p        </a>
+        <a class="card" href="ref05.html">
+          <span class="card-top"><span class="ref">ref05</span><span class="arrow" aria-hidden="true">↗</span></span>
+          <p>Open the ref05 dashboard reference.</p>
+        </a>
+        <a class="card" href="ref06.html">
+          <span class="card-top"><span class="ref">ref06</span><span class="arrow" aria-hidden="true">↗</span></span>
+          <p>Open the ref06 dashboard reference.</p>
+        </a>
+        <a class="card" href="ref07.html">
+          <span class="card-top"><span class="ref">ref07</span><span class="arrow" aria-hidden="true">↗</span></span>
+          <p>Open the ref07 dashboard reference.</p>
+        </a>
+        <a class="card" href="ref08.html">
+          <span class="card-top"><span class="ref">ref08</span><span class="arrow" aria-hidden="true">↗</span></span>
+          <p>Open the ref08 dashboard reference.</p>
+        </a>
+        <a class="card" href="ref09.html">
+          <span class="card-top"><span class="ref">ref09</span><span class="arrow" aria-hidden="true">↗</span></span>
+          <p>Open the ref09 dashboard reference.</p>
+        </a>
+        <a class="card" href="ref10.html">
+          <span class="card-top"><span class="ref">ref10</span><span class="arrow" aria-hidden="true">↗</span></span>
+          <p>Open the ref10 dashboard reference.</p>
+        </a>
+        <a class="card" href="ref12.html">
+          <span class="card-top"><span class="ref">ref12</span><span class="arrow" aria-hidden="true">↗</span></span>
+          <p>Open the ref12 dashboard reference.</p>
+        </a>
+        <a class="card" href="ref13.html">
+          <span class="card-top"><span class="ref">ref13</span><span class="arrow" aria-hidden="true">↗</span></span>
+          <p>Open the ref13 dashboard reference.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,1 @@
+- [2026-12-03 15:53:12] hired new role seo-scout (SEO Scout) dept Growth with skills: keyword research, on-page checks (hired, task #999998)

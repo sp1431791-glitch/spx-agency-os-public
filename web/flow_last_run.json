@@ -1,0 +1,22 @@
+{
+  "log": [
+    {
+      "node": "a",
+      "status": "ok",
+      "ms": 0
+    },
+    {
+      "node": "b",
+      "status": "ok",
+      "ms": 1000
+    }
+  ],
+  "results": {
+    "a": 2,
+    "b": {
+      "waited": 1.0,
+      "requested": 1.0
+    }
+  },
+  "skipped": []
+}

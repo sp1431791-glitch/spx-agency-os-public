@@ -1,0 +1,31 @@
+{
+ "vendor": "SAMPLE Photo Studio",
+ "note": "SAMPLE card with made-up prices for testing and demos only. Never send quotes from it. Each real vendor fills their own card.",
+ "currency": "INR",
+ "required": ["service", "date", "city", "guests"],
+ "cities": {"india": 0, "kanpur": 3000, "varanasi": 6000, "delhi": 8000},
+ "other_city_note": "Cities not listed need a call to confirm travel cost.",
+ "peak": {"months": [11, 12, 1, 2], "multiplier_pct": 15, "label": "wedding season"},
+ "advance_pct": 30,
+ "valid_days": 7,
+ "services": {
+  "photography": {
+   "aliases": ["photo", "photographer", "photography", "shoot", "फोटो", "फोटोग्राफर"],
+   "model": "packages",
+   "packages": [
+    {"name": "Silver (1 day, 1 photographer)", "price": 25000, "max_guests": 150, "includes": "1 photographer, 300 edited photos, online gallery"},
+    {"name": "Gold (1 day, photo + video)", "price": 45000, "max_guests": 400, "includes": "2 photographers, 1 videographer, 500 edited photos, 3-5 min highlight reel"},
+    {"name": "Platinum (2 days, photo + video)", "price": 80000, "max_guests": 1000, "includes": "2 photographers, 2 videographers, 800 edited photos, 5-8 min film, album"}
+   ]
+  },
+  "catering": {
+   "aliases": ["catering", "caterer", "food", "khana", "कैटरिंग", "खाना"],
+   "model": "per_guest",
+   "min_guests": 50,
+   "tiers": [
+    {"name": "Standard veg menu", "per_guest": 450, "includes": "2 starters, 4 mains, 2 desserts"},
+    {"name": "Premium veg menu", "per_guest": 750, "includes": "4 starters, 6 mains, 3 desserts, live counter"}
+   ]
+  }
+ }
+}

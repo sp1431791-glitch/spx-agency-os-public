@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Agency Dashboard</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin:0; font-family:system-ui,Arial,sans-serif;
+    background:#050405; color:#efeaf0; min-width:1200px;
+  }
+  .panel { background:#100d10; border-radius:8px; padding:1rem; margin:0.5rem; }
+  .sidebar { width:200px; background:#100d10; padding:1rem; vertical-align:top; }
+  .top-bar { flex:1; background:#100d10; } 
+  .main { flex:1; display:flex; flex-direction:column; gap:0.5rem; }
+  .card { background:#100d10; border-radius:8px; padding:0.75rem; }
+  .empty { text-align:center; color:#f472b6; font-style:italic; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { padding:0.5rem; text-align:left; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  th { background:#100d10; }
+  .status { font-weight:600; }
+  .role { font-size:0.9rem; color:#888; }
+  .dept-header { background:#100d10; font-weight:600; margin-top:1rem; }
+</style>
+</head>
+<body>
+<header class="top-bar" style="flex:1; display:flex; align-items:center; justify-content:space-between;">
+  <div class="panel" style="width:100%; text-align:center;">Agency Ops Dashboard</div>
+</header>
+<div style="display:flex; height:calc(100vh - 40px);">
+  <nav class="sidebar" aria-label="Navigation">
+    <div class="panel" style="margin-bottom:1rem;">
+      <h3 style="margin:0; text-align:center;">Menu</h3>
+    </div>
+  </nav>
+  <main class="main">
+    <section style="flex:1;">
+      <div class="card" id="stats">
+        <h3 style="margin:0; font-size:1rem;">Live Stats</h3>
+        <div id="counts" class="panel" style="text-align:center; line-height:1.5;">
+          <div><span id="tasksCount">0</span> tasks</div>
+          <div><span id="rosterCount">0</span> team members</div>
+        </div>
+      </div>
+      <div class="card" id="taskTable">
+        <h3 style="margin:0; font-size:1rem;">Tasks</h3>
+        <div class="panel" id="taskContainer"></div>
+      </div>
+      <div class="card" id="rosterPanel">
+        <h3 style="margin:0; font-size:1rem;">Roster</h3>
+        <div class="panel" id="rosterContainer"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(async function(){
+  const panel = document.querySelector('.panel');
+  const taskContainer = document.getElementById('taskContainer');
+  const rosterContainer = document.getElementById('rosterContainer');
+  const tasksCountEl = document.getElementById('tasksCount');
+  const rosterCountEl = document.getElementById('rosterCount');
+
+  function showEmpty(msg){
+    taskContainer.innerHTML = `<div class="empty">${msg}</div>`;
+    rosterContainer.innerHTML = `<div class="empty">${msg}</div>`;
+    tasksCountEl.textContent = '0';
+    rosterCountEl.textContent = '0';
+  }
+
+  async function loadData(){
+    const [tasksRes, rosterRes] = await Promise.all([fetch('/tasks.json'), fetch('/roster.json')]);
+    if(!tasksRes.ok || !rosterRes.ok){
+      showEmpty('Data unavailable – please check connections.');
+      return;
+    }
+    const [tasksData, rosterData] = await Promise.all([tasksRes.json(), rosterRes.json()]);
+    const tasks = tasksData.tasks || [];
+    const roster = rosterData.roster || [];
+    // Live counts
+    tasksCountEl.textContent = tasks.length;
+    rosterCountEl.textContent = roster.length;
+
+    // ---- Tasks table ----
+    const table = document.createElement('table');
+    const thead = document.createElement('thead');
+    const tbody = document.createElement('tbody');
+    thead.innerHTML = `<tr><th>Title</th><th>Status</th><th>Role</th></tr>`;
+    tasks.forEach(t=>{
+      const tr = document.createElement('tr');
+      const titleCell = document.createElement('td');
+      const title = t.title||'';
+      titleCell.textContent = title.length>60? title.slice(0,57)+'…' : title;
+      const statusCell = document.createElement('td');
+      statusCell.textContent = t.status||'pending';
+      statusCell.className='status';
+      const roleCell = document.createElement('td');
+      roleCell.textContent = t.role||'';
+      roleCell.className='role';
+      tr.append(titleCell,statusCell,roleCell);
+      tbody.appendChild(tr);
+    });
+    table.append(thead,tbody);
+    taskContainer.appendChild(table);
+
+    // ---- Roster by dept ----
+    const deptMap = {};
+    roster.forEach(r=>{
+      const d = r.dept||'Unspecified';
+      if(!deptMap[d]) deptMap[d]=[];
+      deptMap[d].push(r);
+    });
+    Object.keys(deptMap).sort().forEach(d=>{
+      const head = document.createElement('div');
+      head.className='dept-header';
+      head.textContent = d + (r=>r.length>0?': '+r.map(x=>x.name).join(', ').slice(0,30):'');
+      const group = document.createElement('div');
+      group.style.marginTop='0.5rem';
+      deptMap[d].forEach(r=>{
+        const name = document.createElement('span');
+        name.textContent = r.name+'('+r.id+')';
+        name.style.display='block';
+        group.appendChild(name);
+      });
+      head.appendChild(group);
+      rosterContainer.appendChild(head);
+    });
+  }
+
+  loadData().catch(err=>{
+    // network error or JSON parse fails – still show empty state
+    showEmpty('Data unavailable – please check connections.');
+  });
+})();
+</script>
+</body>
+</html>

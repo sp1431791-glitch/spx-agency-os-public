@@ -1,0 +1,20 @@
+/* SPX black skin: true black, neutral greys, one warm-white accent, no gradients/glow/glass. Loaded last; overrides older navy/purple pages. */
+:root{--b1:#e9e9ea!important;--v1:#e9e9ea!important;--ln:#23262b!important;--pn:#0b0c0e!important;--tx:#e9e9ea!important;--dm:#8b9097!important;--bg:#000!important;--card:#0b0c0e!important;--line:#23262b!important;--mu:#8b9097!important;--ac:#e9e9ea!important}
+html,body,body.light{background:#000!important;color:#e9e9ea!important;backdrop-filter:none!important}
+*{text-shadow:none!important;scrollbar-color:#2c3036 transparent!important}
+*:not(canvas):not(iframe):not(.d):not(.dot){box-shadow:none!important}
+a{color:#e9e9ea!important}h1 span{color:#8b9097!important}
+.st,.room,.p,.ac,.tile,.foot,.kv div,.qa a,.c,.card,.dt,.tab,.pill,pre,.badge,.fl,select,input,.panel{background:#0b0c0e!important;border-color:#23262b!important;color:#e9e9ea!important;backdrop-filter:none!important;background-image:none!important}
+.tab.on,.tab.active,.pill.on,.dt .on,.dt span.on{background:#e9e9ea!important;color:#000!important;border-color:#e9e9ea!important}
+.btn,.b{background:#e9e9ea!important;background-image:none!important;color:#000!important;border:1px solid #e9e9ea!important}
+.b.off{background:transparent!important;color:#8b9097!important;border-color:#2c3036!important}
+.sub,.k,.dm,small{color:#8b9097!important}
+.s{background:transparent!important;border:1px solid #2c3036!important;color:#c9ccd1!important}
+.s.CONNECTED{border-color:#1f6b45!important;color:#7fe0aa!important}.s.ERROR,.s.EXPIRED,.s.RECONNECT{border-color:#7a2230!important;color:#ff9aa8!important}.s.PERMISSION{border-color:#7a5a12!important;color:#f0c46a!important}
+.d{box-shadow:none!important}
+.en{background:#000!important;border-color:#3a3e45!important;color:#e9e9ea!important}
+.room svg *{stroke:#8b9097!important;fill-opacity:.15}.room svg [fill]:not([fill=none]){fill:#8b9097!important}
+.tile svg,.room .ic,.ico{color:#e9e9ea!important;stroke:#e9e9ea!important}
+.tile>div:first-child,.room>div:first-child{background:#0b0c0e!important;border-color:#23262b!important}
+/* optional texture: add class "grain" to <body>. Subtle film grain, no animation, ignores taps. */
+body.grain::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}

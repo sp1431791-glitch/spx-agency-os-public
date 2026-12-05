@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SPX Gym OS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#070c1c;color:#fff;min-height:100vh}
+#app{display:flex;flex-direction:column;height:100vh}
+#header{background:#0e1530;padding:8px 12px;display:flex;align-items:center;justify-content:space-between}
+#header h1{font-size:1.2rem;margin:0}
+#status{background:#22c55e;color:#000;padding:2px 6px;border-radius:4px;font-size:0.8rem}
+#sidebar{width:240px;background:#0e1530;border-right:1px solid #1f2a52;display:flex;flex-direction:column}
+#logo{margin:8px 0;font-size:1.1rem}
+#menu{list-style:none}
+#menu li{margin:6px 0}
+#menu a{color:#fff;text-decoration:none;padding:6px 12px;display:block;border-radius:2px}
+#menu a.active{background:#2f5bff;color:#000}
+#main{flex:1;overflow:auto;padding:8px;background:#0e1530}
+#content{background:#0e1530;padding:8px}
+.card{background:#0e1530;border:1px solid #1f2a52;border-radius:14px;padding:12px;margin-bottom:12px}
+.stat{font-size:1.5rem;margin-bottom:4px}
+.empty{color:#9aa7cc;font-style:italic}
+.tab-bar{position:fixed;bottom:0;left:0;width:100%;background:#0e1530;display:flex;justify-content-space-around;padding:6px 0}
+.tab-bar a{color:#fff;text-decoration:none;padding:4px 12px}
+.tab-bar a.active{background:#2f5bff;color:#000}
+@media(min-width:600px){
+#sidebar{display:flex}
+#tab-bar-mobile{display:none}
+}
+@media(max-width:599px){
+#sidebar{display:none}
+#header{border-bottom:1px solid #1f2a52}
+#tab-bar-mobile{position:fixed;bottom:0;left:0;width:100%;background:#0e1530;display:flex;justify-content-space-around;padding:6px 0}
+#tab-bar-mobile a{color:#fff;padding:4px 12px}
+}
+svg{width:100%;height:100%;fill:none;stroke:#fff}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="header">
+    <h1>SPX Gym OS</h1>
+    <div id="status"><span id="status-text">Offline</span></div>
+  </div>
+  <nav id="sidebar">
+    <div id="logo">SPX Gym OS</div>
+    <ul id="menu">
+      <li><a href="gym.html" class="active">Dashboard</a></li>
+      <li><a href="gym_members.html">Members</a></li>
+      <li><a href="gym_ops.html">Attendance</a></li>
+      <li><a href="gym_chat.html">Chat</a></li>
+      <li><a href="gym_wa.html">WhatsApp &amp; AI</a></li>
+      <li><a href="gym_wa.html#settings">Settings</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+    </ul>
+  </nav>
+  <main id="main">
+    <section id="content">
+      <h2>Dashboard</h2>
+      <div class="card"><div class="stat" id="total-members">0</div><small class="empty">sample</small></div>
+      <div class="card"><div class="stat" id="present-today">0</div><small class="empty">sample</small></div>
+      <div class="card"><div class="stat" id="absent-today">0</div><small class="empty">sample</small></div>
+      <div class="card"><div class="stat" id="revenue">$0</div><small class="empty">sample</small></div>
+      <div class="card">
+        <svg viewBox="0 0 100 100"><circle stroke-dasharray="100 100" cx="50" cy="50" r="50"/></svg>
+        <p class="empty">Present / Absent donut (sample data)</p>
+      </div>
+      <h3>Recent Members</h3>
+      <table style="width:100%;border-collapse:collapse"><tr><th style="text-align:left">Name</th><th style="text-align:center">Plan</th></tr><tr><td class="empty"> — </td><td class="empty"> — </td></tr></table>
+      <h3>Revenue (last 7 days)</h3>
+      <svg viewBox="0 0 100 30"><rect x="0" y="27" width="0" height="3" fill="#2f5bff"/></svg>
+      <p class="empty">Bar shows sample revenue trend</p>
+      <a href="gym_wa.html" class="empty">Send WhatsApp draft</a>
+      <a href="gym_wa.html#plans" class="empty">Plans</a>
+      <h3>Recent Activity</h3>
+      <p class="empty">No activity yet.</p>
+    </section>
+  </main>
+  <footer class="tab-bar-mobile" id="mobile-tab">
+    <a href="gym.html" class="tab">Home</a>
+    <a href="gym_members.html" class="tab">Members</a>
+    <a href="gym_ops.html" class="tab">Attendance</a>
+    <a href="gym_chat.html" class="tab">Chat</a>
+    <a href="gym_more.html" class="tab">More</a>
+  </footer>
+</div>
+<script>
+/* placeholders – marked as sample */
+document.querySelectorAll('[id$="-members"],[id$="-present"],[id$="-absent"],[id$="revenue"]').forEach(el=>el.textContent='0');
+document.getElementById('status-text').textContent='Offline';
+</script>
+</body>
+</html>

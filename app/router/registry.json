@@ -1,0 +1,197 @@
+{
+ "_note": "Free-LLM registry. status=real observed state, never guessed. free-tier numbers are UNVERIFIED until verified_url is filled from an official page. Keys live in the vault only (key_ref names the entry); no key is stored here.",
+ "providers": [
+  {
+   "id": "ollama-local",
+   "name": "Ollama (local)",
+   "base_url": "http://127.0.0.1:11434/v1",
+   "key_needed": false,
+   "key_ref": null,
+   "models": [
+    "llama3.2",
+    "qwen2.5-coder"
+   ],
+   "free_limits": "local hardware only",
+   "needs_card": false,
+   "needs_cn_phone": false,
+   "status": "not running here",
+   "verified_url": null,
+   "order": 1
+  },
+  {
+   "id": "llamacpp-local",
+   "name": "llama.cpp GGUF (local, models/router.py)",
+   "base_url": "local-python",
+   "key_needed": false,
+   "key_ref": null,
+   "models": [
+    "fastest benchmarked GGUF"
+   ],
+   "free_limits": "local CPU, slow",
+   "needs_card": false,
+   "needs_cn_phone": false,
+   "status": "works (offline last resort)",
+   "verified_url": null,
+   "order": 99
+  },
+  {
+   "id": "ovh-anon",
+   "name": "OVHcloud AI Endpoints anonymous",
+   "base_url": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",
+   "key_needed": false,
+   "key_ref": null,
+   "models": [
+    "gpt-oss-120b",
+    "Mistral-Small-3.2-24B-Instruct-2506",
+    "gemma-4-26b-a4b",
+    "Qwen3.6-27B",
+    "Meta-Llama-3_3-70B-Instruct",
+    "gpt-oss-20b",
+    "Qwen3.5-9B",
+    "nemotron3-nano-30b",
+    "DeepSeek-V4.1-Flash-1017",
+    "Qwen3.8-27B"
+   ],
+   "free_limits": "anonymous: about 2 requests/min per IP per model (per provider docs earlier noted)",
+   "needs_card": false,
+   "needs_cn_phone": false,
+   "status": "observed HTTP 429 in task logs",
+   "verified_url": "https://docs.ovhcloud.com",
+   "order": 2
+  },
+  {
+   "id": "pollinations",
+   "name": "Pollinations anonymous",
+   "base_url": "https://text.pollinations.ai/openai/v1",
+   "key_needed": false,
+   "key_ref": null,
+   "models": [
+    "openai"
+   ],
+   "free_limits": "rate limited, no SLA",
+   "needs_card": false,
+   "needs_cn_phone": false,
+   "status": "observed HTTP 402 in task logs",
+   "verified_url": null,
+   "order": 3
+  },
+  {
+   "id": "gemini",
+   "name": "Google Gemini API (AI Studio)",
+   "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+   "key_needed": true,
+   "key_ref": "vault:gemini_api_key",
+   "models": [
+    "gemini-flash (name per official list)"
+   ],
+   "free_limits": "free tier exists, per-model limits on official page",
+   "needs_card": false,
+   "needs_cn_phone": false,
+   "status": "not connected, no key",
+   "verified_url": "https://ai.google.dev/gemini-api/docs/rate-limits",
+   "note": "Google account; some projects need verification",
+   "order": 10,
+   "enabled": false
+  },
+  {
+   "id": "groq",
+   "name": "Groq",
+   "base_url": "https://api.groq.com/openai/v1",
+   "key_needed": true,
+   "key_ref": "vault:groq_api_key",
+   "models": [
+    "per official model list"
+   ],
+   "free_limits": "Free plan, rate limits per model on official page",
+   "needs_card": false,
+   "needs_cn_phone": false,
+   "status": "not connected, no key",
+   "verified_url": "https://console.groq.com/docs/rate-limits",
+   "note": "",
+   "order": 11,
+   "enabled": false
+  },
+  {
+   "id": "openrouter",
+   "name": "OpenRouter (free-tagged models only)",
+   "base_url": "https://openrouter.ai/api/v1",
+   "key_needed": true,
+   "key_ref": "vault:openrouter_api_key",
+   "models": [
+    "models ending :free"
+   ],
+   "free_limits": "free models: 20 req/min and 50 req/day (1,000/day after buying 10 credits; third-party test Nov 2026, matches docs)",
+   "needs_card": false,
+   "needs_cn_phone": false,
+   "status": "not connected, no key",
+   "verified_url": "https://openrouter.ai/docs/api_reference/limits",
+   "note": "use only :free models, else it costs money",
+   "order": 12,
+   "enabled": false
+  },
+  {
+   "id": "cerebras",
+   "name": "Cerebras Inference",
+   "base_url": "https://api.cerebras.ai/v1",
+   "key_needed": true,
+   "key_ref": "vault:cerebras_api_key",
+   "models": [
+    "per official model list"
+   ],
+   "free_limits": "free tier for development, not production (pricing page)",
+   "needs_card": false,
+   "needs_cn_phone": false,
+   "status": "not connected, no key",
+   "verified_url": "https://www.cerebras.ai/pricing",
+   "note": "confirm no card at signup before use",
+   "order": 13,
+   "enabled": false
+  },
+  {
+   "id": "cloudflare-workers-ai",
+   "name": "Cloudflare Workers AI",
+   "base_url": "needs account id in URL",
+   "key_needed": true,
+   "key_ref": "vault:cloudflare_api_token",
+   "models": [
+    "per catalog"
+   ],
+   "free_limits": "10,000 neurons/day free, hard stop on Workers Free",
+   "needs_card": false,
+   "needs_cn_phone": false,
+   "status": "not connected, no key",
+   "verified_url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+   "note": "needs account id too; not in the first four",
+   "order": 14,
+   "enabled": false
+  },
+  {
+   "id": "nvidia-nim",
+   "name": "NVIDIA build.nvidia.com",
+   "base_url": "https://integrate.api.nvidia.com/v1",
+   "key_needed": true,
+   "key_ref": "vault:nvidia_api_key",
+   "models": [
+    "per catalog"
+   ],
+   "free_limits": "free prototyping credits, UNVERIFIED limits",
+   "needs_card": null,
+   "needs_cn_phone": false,
+   "status": "not connected, no key",
+   "verified_url": "https://build.nvidia.com",
+   "note": "phone verification UNVERIFIED, check before asking him",
+   "order": 15,
+   "enabled": false
+  }
+ ],
+ "excluded": [
+  {
+   "id": "mistral-la-plateforme",
+   "why": "free API reportedly ended Nov 2026 (third-party source free-llm.com, UNVERIFIED)"
+  },
+  {
+   "id": "github-models",
+   "why": "reported retired 30 Jul 2026 (third-party, UNVERIFIED)"
+  }
+ ]
+}

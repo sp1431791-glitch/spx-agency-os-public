@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>India road map (OSM demo)</title>
+<style>html,body{margin:0;height:100%;background:#0e1420;color:#dde;font-family:system-ui}canvas{display:block;width:100vw;height:100vh;touch-action:none}#h{position:fixed;top:8px;left:8px;background:#000a;padding:6px 10px;border-radius:8px;font-size:13px}#a{position:fixed;bottom:4px;right:6px;background:#000a;padding:2px 6px;font-size:11px;border-radius:6px}a{color:#9cf}</style>
+<canvas id=c></canvas><div id=h>Loading...</div><div id=a>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL)</div>
+<script>
+const cv=document.getElementById('c'),x=cv.getContext('2d');let W,H,D,cam={x:0,y:0,z:1};const COL=['#ff9d4d','#ffd34d','#fff','#c8d4ff','#7d8aa8','#4b566e','#39425a'],LW=[3,2.4,1.8,1.3,.8,.6,.5];
+function px(l,la){const k=Math.cos(26.85*Math.PI/180);return[(l-80.94)*k*111320/6,-(la-26.85)*111320/6]}
+function size(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio}addEventListener('resize',()=>{size();draw()});size();
+function draw(){const t=performance.now();x.setTransform(1,0,0,1,0,0);x.fillStyle='#0e1420';x.fillRect(0,0,W,H);const s=cam.z*devicePixelRatio*Math.min(innerWidth,innerHeight)/1300;x.setTransform(s,0,0,s,W/2+cam.x*devicePixelRatio,H/2+cam.y*devicePixelRatio);x.lineCap='round';x.lineJoin='round';
+ for(let c=6;c>=0;c--){if(c>=5&&cam.z<1.5)continue;x.strokeStyle=COL[c];x.lineWidth=LW[c]/Math.max(.6,Math.sqrt(cam.z));x.beginPath();for(const w of D.ways){if(w.c!==c)continue;w.p.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]))}x.stroke()}
+ document.getElementById('h').textContent=D.ways.length+' roads drawn, zoom '+cam.z.toFixed(2)+', draw '+(performance.now()-t).toFixed(0)+' ms'}
+fetch('lko_roads.json').then(r=>r.json()).then(j=>{D=j;D.ways.forEach(w=>w.p=w.g.map(p=>px(p[0],p[1])));draw()});
+let pts={},last=0;cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts[e.pointerId]=[e.clientX,e.clientY]};cv.onpointerup=e=>{delete pts[e.pointerId];last=0};
+cv.onpointermove=e=>{const p=pts[e.pointerId];if(!p)return;const ids=Object.keys(pts);if(ids.length==2){const o=ids.map(i=>pts[i]);const d0=Math.hypot(o[0][0]-o[1][0],o[0][1]-o[1][1]);pts[e.pointerId]=[e.clientX,e.clientY];const o2=ids.map(i=>pts[i]);const d1=Math.hypot(o2[0][0]-o2[1][0],o2[0][1]-o2[1][1]);cam.z=Math.max(.3,Math.min(40,cam.z*d1/d0))}else{cam.x+=e.clientX-p[0];cam.y+=e.clientY-p[1];pts[e.pointerId]=[e.clientX,e.clientY]}draw()};
+cv.onwheel=e=>{e.preventDefault();cam.z=Math.max(.3,Math.min(40,cam.z*(e.deltaY<0?1.2:1/1.2)));draw()};
+const q=new URLSearchParams(location.search);if(q.get('z'))setTimeout(()=>{cam.z=+q.get('z');cam.x=+(q.get('x')||0);cam.y=+(q.get('y')||0);draw()},800);
+</script>

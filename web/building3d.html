@@ -1,0 +1,87 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SPX HQ 3D</title>
+<style>body{margin:0;background:#0d0b16;color:#e8e4f5;font-family:system-ui;overflow:hidden}#hud{position:fixed;left:0;right:0;top:0;padding:8px 12px;font-size:12px;background:#0d0b16cc;z-index:2;display:flex;gap:12px;flex-wrap:wrap;align-items:center}#hud b{color:#c9b8ff}#info{position:fixed;left:10px;bottom:28px;max-width:260px;font-size:12px;background:#241d3acc;padding:8px;border-radius:8px;display:none}#foot{position:fixed;left:10px;bottom:6px;font-size:10px;color:#9d94c0}button{background:#3a2f66;color:#fff;border:0;padding:4px 8px;border-radius:6px}a{color:#8ad0ff}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script><script>if(self!==top){document.write("<style>header{display:none!important}#spxth{display:none!important}body{max-width:none!important;margin:0!important}</style>")}</script></head><body>
+<div id="hud"><b>SPX HQ 3D</b><span>live agents <b id="na">-</b></span><span>defined roles (idle) <b id="nr">-</b></span><span>models loaded <b id="nm">0</b></span><span>learning log <b id="nl">0</b> entries</span><span>fps <b id="fps">-</b></span><button id="q">quality: high</button><a href="building.html">2D view</a></div>
+<div id="info"></div><div id="foot">Characters, furniture, exterior: Kenney CC0 (Mini Characters 2.0, Furniture Kit 2.0, City Builder). three.js MIT. Workers = real status.json agents; idle roles sit or walk around (cosmetic, not work).</div>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import * as SU from 'three/addons/utils/SkeletonUtils.js';
+let low=/Android/i.test(navigator.userAgent)||location.hash==='#low';
+const sc=new THREE.Scene();sc.background=new THREE.Color(0x0d0b16);sc.fog=new THREE.Fog(0x0d0b16,60,160);
+const cam=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,300);cam.position.set(38,30,46);
+const r=new THREE.WebGLRenderer({antialias:!low});r.setPixelRatio(low?1:Math.min(2,devicePixelRatio));r.setSize(innerWidth,innerHeight);document.body.appendChild(r.domElement);
+const oc=new OrbitControls(cam,r.domElement);oc.target.set(0,15,0);{const q=new URLSearchParams(location.search);if(q.get('cam')){const c=q.get('cam').split(',').map(Number),l=(q.get('look')||'0,15,0').split(',').map(Number);cam.position.set(...c);oc.target.set(...l)}}oc.enableDamping=true;oc.touches={ONE:THREE.TOUCH.ROTATE,TWO:THREE.TOUCH.DOLLY_PAN};
+sc.add(new THREE.HemisphereLight(0xffffff,0x334,1.1));const dl=new THREE.DirectionalLight(0xffffff,1.4);dl.position.set(20,40,15);sc.add(dl);
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();r.setSize(innerWidth,innerHeight)});
+document.getElementById('q').onclick=e=>{low=!low;e.target.textContent='quality: '+(low?'low':'high');r.setPixelRatio(low?1:Math.min(2,devicePixelRatio));glassMats.forEach(m=>m.opacity=low?.12:.18)};
+const FW=14,FD=10,FH=3.6,glassMats=[];let loaded=0;const gl=new GLTFLoader();
+const loadGLB=u=>new Promise(res=>gl.load(u,g=>{loaded++;document.getElementById('nm').textContent=loaded;res(g)},undefined,()=>{console.warn('missing',u);res(null)}));
+const box=(w,h,d,c,x,y,z,p)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color:c}));m.position.set(x,y,z);(p||sc).add(m);return m};
+function monitorTex(lines,on){const c=document.createElement('canvas');c.width=256;c.height=128;const x=c.getContext('2d');x.fillStyle='#08140d';x.fillRect(0,0,256,128);x.fillStyle=on?'#8dffa8':'#b9b0dd';x.font='15px monospace';lines.slice(0,5).forEach((l,i)=>x.fillText(l,6,20+i*22));return new THREE.CanvasTexture(c)}
+const wrap=(t,n)=>String(t||'no data').match(new RegExp('.{1,'+n+'}(\\s|$)','g'))||['no data'];
+const DEPTS=[['Brain',/hermes|gateway|telegram|session/i],['Build',/eunvera|build|continuity|app/i]];
+const FN=['desk','chairDesk','computerScreen','computerKeyboard','computerMouse','bookcaseClosedWide','bookcaseOpen','pottedPlant','plantSmall1','loungeSofa','loungeSofaLong','table','tableRound','stairs','coatRackStanding','trashcan','rugRectangle','lampRoundFloor','televisionModern','cabinetTelevision','sideTable','speaker'];const FM={};
+const put=(n,par,x,y,z,ry,sc2)=>{const o=FM[n];if(!o)return null;const m=o.scene.clone();m.scale.setScalar(sc2||2);m.position.set(x,y,z);m.rotation.y=ry||0;par.add(m);return m};
+let man=null,mixers=[],S=null,R=[];const ROAM=[],SIT=10,SPD=1.2;const clock=new THREE.Clock(),pick=[];
+async function boot(){
+  const RS=await fetch('roster_state.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>({roles:{}}));
+  const [status,ros]=await Promise.all([fetch('status.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>null),fetch('roster.json').then(r=>r.json()).catch(()=>({roster:[]}))]);
+  fetch('learning.jsonl',{cache:'no-store'}).then(r=>r.text()).then(t=>nl.textContent=t.split('\n').filter(Boolean).length).catch(()=>{});S=status;R=ros.roster.map(x=>RS.roles[x.id]?{...x,state:RS.roles[x.id].state,detail:RS.roles[x.id].detail,hasTask:true}:x);na.textContent=((S&&S.agents)||[]).length;nr.textContent=R.length;
+  // ground + exterior (lazy: after building appears)
+  const g=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x2a3a2a}));g.rotation.x=-Math.PI/2;sc.add(g);
+  box(60,.05,6,0x333340,0,.03,FD/2+6);
+  // floors
+  const agents=(S&&S.agents)||[];const g1={};DEPTS.forEach(d=>g1[d[0]]=[]);g1.Other=[];
+  agents.forEach(a=>{let k='Other';for(const d of DEPTS)if(d[1].test(a.name+' '+a.role)){k=d[0];break}g1[k].push({...a,live:true})});
+  const rg={};R.forEach(x=>(rg[x.dept]=rg[x.dept]||[]).push({...x,live:false}));
+  const floors=[{name:'Reception / Kanban',w:[]},{name:'Brain',w:g1.Brain},{name:'Build (live)',w:g1.Build.concat(g1.Other)}];Object.keys(rg).forEach(k=>floors.push({name:k+' (roles)',w:rg[k]}));
+  while(floors.length<9)floors.push({name:'Expansion floor',w:[]});{const q=new URLSearchParams(location.search);if(q.get('floor')!=null){const fi=Math.min(8,Math.max(0,+q.get('floor')||0));setTimeout(()=>{cam.position.set(15,fi*3.6+6,19);oc.target.set(0,fi*3.6+1.6,0);const d=document.createElement('div');d.style.cssText='position:fixed;top:10px;left:10px;background:#000c;padding:8px 14px;border-radius:8px;font:600 16px system-ui;color:#fff;z-index:9';d.textContent='Floor '+(fi+1)+' of 9 - '+floors[fi].name;document.body.appendChild(d)},1200)}}
+  const CHN=['character-male-a','character-female-a','character-male-b','character-female-b','character-male-c','character-female-c','character-male-d','character-female-d','character-male-e','character-female-e','character-male-f','character-female-f','character-male-g','character-worker'];
+  const CHM=await Promise.all(CHN.map(n=>loadGLB('spx3d/chars/'+n+'.glb')));man=CHM[0];
+  await Promise.all(FN.map(async n=>{FM[n]=await loadGLB('spx3d/furn/'+n+'.glb')}));
+  floors.slice(0,9).forEach((f,i)=>{const y=i*FH,grp=new THREE.Group();sc.add(grp);
+    box(FW,.2,FD,0xbdb6a8,0,y,0,grp);
+    const gm=new THREE.MeshStandardMaterial({color:0x88ccff,transparent:true,opacity:.18,side:THREE.DoubleSide});glassMats.push(gm);
+    const wall=(w,d,x,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,FH-.2,d),gm);m.position.set(x,y+FH/2,z);grp.add(m)};
+    wall(FW,.05,0,FD/2);wall(FW,.05,0,-FD/2);wall(.05,FD,FW/2,0);wall(.05,FD,-FW/2,0);
+    [[-FW/2,-FD/2],[FW/2,-FD/2],[-FW/2,FD/2],[FW/2,FD/2]].forEach(([x,z])=>box(.2,FH,.2,0x555566,x,y+FH/2,z,grp));
+    put('bookcaseClosedWide',grp,-3,y+.1,-FD/2+.4,0);put('bookcaseOpen',grp,3,y+.1,-FD/2+.4,0);put('pottedPlant',grp,FW/2-1,y+.1,FD/2-1,0,2.5);put('pottedPlant',grp,-FW/2+1,y+.1,FD/2-1,0,2.5);put('lampRoundFloor',grp,FW/2-1,y+.1,-FD/2+1,0,2);put('trashcan',grp,-FW/2+1,y+.1,-FD/2+1,0,1.5);
+    if(i===0){put('loungeSofaLong',grp,-4,y+.1,3.5,Math.PI,2.5);put('rugRectangle',grp,-4,y+.12,2.2,0,2.5);put('tableRound',grp,-1,y+.1,3,0,2);put('coatRackStanding',grp,5,y+.1,3,0,2);put('televisionModern',grp,FW/2-1,y+1,0,-Math.PI/2,2);}
+    if(i===1)put('stairs',grp,FW/2-2,y+.1,FD/2-2,Math.PI,2.5);
+    if(i===0){box(3,1,1,0x6b4a2a,0,y+.6,2,grp);box(.1,1.6,3,0xf5f2ea,-FW/2+.3,y+2,-1,grp);} // reception desk + kanban board
+    f.w.slice(0,6).forEach((w,k)=>{const x=-5+(k%3)*4.5,z=-2.2+Math.floor(k/3)*4.4;
+      if(!put('desk',grp,x,y+.1,z,0)){box(2,.1,1,0x8a6a45,x,y+1.0,z,grp)}put('chairDesk',grp,x,y+.1,z+.75,Math.PI);put('computerKeyboard',grp,x,y+.86,z+.1,0);put('computerMouse',grp,x+.5,y+.86,z+.1,0);
+      const on=w.state==='online'||w.state==='active';
+      put('computerScreen',grp,x,y+.86,z-.3,0);const mon=new THREE.Mesh(new THREE.PlaneGeometry(.62,.34),new THREE.MeshBasicMaterial({map:monitorTex(wrap(w.name+': '+(w.detail||'no task'),20),on)}));mon.position.set(x,y+1.27,z-.23);grp.add(mon);
+      const cg=CHM[(i*6+k)%CHM.length];if(cg){const m=SU.clone(cg.scene);m.scale.setScalar(2);m.position.set(x,y+.32,z+.62);m.rotation.y=Math.PI;grp.add(m);
+        const mx=new THREE.AnimationMixer(m);const clip=n=>THREE.AnimationClip.findByName(cg.animations,n);const c0=(w.live||w.hasTask)?(clip('interact-right')||clip('sit')):clip('sit');if(c0){const ac=mx.clipAction(c0);ac.play();if(!(w.live||w.hasTask)){ac.paused=true}}mixers.push(mx);
+        if((!(w.live||w.hasTask)||new URLSearchParams(location.search).get('forceroam'))&&!new URLSearchParams(location.search).get('noroam')){const wk=clip('walk');if(wk){const wa=mx.clipAction(wk);const sa=c0?mx.clipAction(c0):null;
+          const side=(k%3===2?-1:1)*1.8,wp=[[-2.75,.3],[1.75,.3],[-6,.3],[6,.3]][(k+i)%4],H=[x,z+.62],P=[H,[x+side,H[1]],[wp[0],wp[1]],[x+side,H[1]],H];let L=0;const seg=[];for(let q=0;q<4;q++){const d=Math.hypot(P[q+1][0]-P[q][0],P[q+1][1]-P[q][1]);seg.push(d);L+=d}
+          ROAM.push({m,wa,sa,P,seg,L,y0:y+.32,y1:y+.1,off:(k*7+i*5)%11,state:'sit'})}}
+        m.userData={w:Object.assign({},w,{live:w.live||!!w.hasTask}),f:f.name};pick.push(m)}});
+  });
+  // rooftop: HVAC + solar
+  const ry=9*FH;box(3,1,2,0x888,-4,ry+.5,0);box(3,1,2,0x888,0,ry+.5,2);for(let i=0;i<4;i++){const p=box(2.4,.08,1.6,0x1b2a66,4+ (i%2)*2.8,ry+.6,-2+Math.floor(i/2)*2.2);p.rotation.x=-.4}
+  // exterior (Kenney CC0)
+  const ext=async(n,x,z,ry2=0,s=4)=>{const o=await loadGLB('spx3d/'+n+'.glb');if(!o)return;const m=o.scene.clone();m.position.set(x,0,z);m.rotation.y=ry2;m.scale.setScalar(s);sc.add(m)};
+  for(let i=-6;i<=6;i++)ext('road-straight',i*4,FD/2+6,Math.PI/2);
+  [-24,-16,16,24].forEach((x,i)=>ext(['building-small-a','building-small-b','building-small-c','building-small-d'][i],x,-14,0));
+  if(!low)[-10,-6,6,10,14].forEach(x=>ext('grass-trees-tall',x,FD/2+2.5,0));
+  ext('pavement-fountain',0,FD/2+3,0,3);
+  document.getElementById('foot').dataset.ready=1;
+}
+r.domElement.addEventListener('click',e=>{const rc=new THREE.Raycaster();rc.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1),cam);
+  const h=rc.intersectObjects(pick,true)[0],i=document.getElementById('info');if(!h){i.style.display='none';return}let o=h.object;while(o&&!o.userData.w)o=o.parent;if(!o)return;const w=o.userData.w;
+  i.style.display='block';i.textContent=w.name+' | '+(w.role||w.kind)+' | '+(w.live?w.state:'idle role, no task')+' | floor: '+o.userData.f+' | '+(w.detail||'')});
+let fr=0,ft=performance.now();
+function roam(tm){for(const r of ROAM){const cyc=SIT+r.L/SPD,u=(tm+r.off)%cyc;
+  if(u<SIT){if(r.state!=='sit'){r.state='sit';r.wa.stop();if(r.sa){r.sa.reset().play();r.sa.paused=true}r.m.position.set(r.P[0][0],r.y0,r.P[0][1]);r.m.rotation.y=Math.PI}continue}
+  if(r.state!=='walk'){r.state='walk';if(r.sa)r.sa.stop();r.wa.reset().play()}
+  let dist=(u-SIT)*SPD,q=0;while(q<3&&dist>r.seg[q]){dist-=r.seg[q];q++}const f=r.seg[q]?dist/r.seg[q]:0,a=r.P[q],b=r.P[q+1];
+  r.m.position.set(a[0]+(b[0]-a[0])*f,r.y1,a[1]+(b[1]-a[1])*f);r.m.rotation.y=Math.atan2(b[0]-a[0],b[1]-a[1])}}
+const TOFF=+(new URLSearchParams(location.search).get('toff')||0);
+(function loop(){const d=clock.getDelta();roam(clock.elapsedTime+TOFF);mixers.forEach(m=>m.update(d));oc.update();r.render(sc,cam);fr++;if(performance.now()-ft>1000){fps.textContent=fr;fr=0;ft=performance.now()}requestAnimationFrame(loop)})();
+boot().catch(e=>{document.getElementById('foot').textContent='load error: '+e});
+</script><script src="nav.js" defer></script></body></html>

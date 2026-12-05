@@ -1,0 +1,205 @@
+{
+ "generated": "2026-12-01 01:14:23",
+ "models": [
+  {
+   "provider": "ollama-local",
+   "model": "llama3.2",
+   "key_needed": false,
+   "ok": null,
+   "checks": 0,
+   "failures": 0,
+   "last_failure": null,
+   "last_ts": null
+  },
+  {
+   "provider": "ollama-local",
+   "model": "qwen2.5-coder",
+   "key_needed": false,
+   "ok": null,
+   "checks": 0,
+   "failures": 0,
+   "last_failure": null,
+   "last_ts": null
+  },
+  {
+   "provider": "llamacpp-local",
+   "model": "fastest benchmarked GGUF",
+   "key_needed": false,
+   "ok": null,
+   "checks": 0,
+   "failures": 0,
+   "last_failure": null,
+   "last_ts": null
+  },
+  {
+   "provider": "ovh-anon",
+   "model": "gpt-oss-120b",
+   "key_needed": false,
+   "ok": null,
+   "checks": 0,
+   "failures": 0,
+   "last_failure": null,
+   "last_ts": null
+  },
+  {
+   "provider": "ovh-anon",
+   "model": "Mistral-Small-3.2-24B-Instruct-2506",
+   "key_needed": false,
+   "ok": false,
+   "checks": 3,
+   "failures": 3,
+   "last_failure": "rate_limit at 2026-11-30 20:01:24",
+   "last_ts": "2026-11-30 20:01:24"
+  },
+  {
+   "provider": "ovh-anon",
+   "model": "gemma-4-26b-a4b",
+   "key_needed": false,
+   "ok": false,
+   "checks": 2,
+   "failures": 2,
+   "last_failure": "rate_limit at 2026-11-30 19:53:44",
+   "last_ts": "2026-11-30 19:53:44"
+  },
+  {
+   "provider": "ovh-anon",
+   "model": "Qwen3.6-27B",
+   "key_needed": false,
+   "ok": false,
+   "checks": 1,
+   "failures": 1,
+   "last_failure": "rate_limit at 2026-11-30 19:54:35",
+   "last_ts": "2026-11-30 19:54:35"
+  },
+  {
+   "provider": "ovh-anon",
+   "model": "Meta-Llama-3_3-70B-Instruct",
+   "key_needed": false,
+   "ok": null,
+   "checks": 0,
+   "failures": 0,
+   "last_failure": null,
+   "last_ts": null
+  },
+  {
+   "provider": "ovh-anon",
+   "model": "gpt-oss-20b",
+   "key_needed": false,
+   "ok": false,
+   "checks": 5,
+   "failures": 5,
+   "last_failure": "rate_limit at 2026-11-30 20:00:29",
+   "last_ts": "2026-11-30 20:00:29"
+  },
+  {
+   "provider": "ovh-anon",
+   "model": "Qwen3.5-9B",
+   "key_needed": false,
+   "ok": false,
+   "checks": 3,
+   "failures": 3,
+   "last_failure": "rate_limit at 2026-11-30 19:55:44",
+   "last_ts": "2026-11-30 19:55:44"
+  },
+  {
+   "provider": "ovh-anon",
+   "model": "nemotron3-nano-30b",
+   "key_needed": false,
+   "ok": false,
+   "checks": 3,
+   "failures": 3,
+   "last_failure": "rate_limit at 2026-11-30 19:58:38",
+   "last_ts": "2026-11-30 19:58:38"
+  },
+  {
+   "provider": "ovh-anon",
+   "model": "DeepSeek-V4.1-Flash-1017",
+   "key_needed": false,
+   "ok": null,
+   "checks": 0,
+   "failures": 0,
+   "last_failure": null,
+   "last_ts": null
+  },
+  {
+   "provider": "ovh-anon",
+   "model": "Qwen3.8-27B",
+   "key_needed": false,
+   "ok": null,
+   "checks": 0,
+   "failures": 0,
+   "last_failure": null,
+   "last_ts": null
+  },
+  {
+   "provider": "pollinations",
+   "model": "openai",
+   "key_needed": false,
+   "ok": false,
+   "checks": 17,
+   "failures": 17,
+   "last_failure": "quota at 2026-11-30 20:01:24",
+   "last_ts": "2026-11-30 20:01:24"
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-flash (name per official list)",
+   "key_needed": true,
+   "ok": null,
+   "checks": 0,
+   "failures": 0,
+   "last_failure": null,
+   "last_ts": null
+  },
+  {
+   "provider": "groq",
+   "model": "per official model list",
+   "key_needed": true,
+   "ok": null,
+   "checks": 0,
+   "failures": 0,
+   "last_failure": null,
+   "last_ts": null
+  },
+  {
+   "provider": "openrouter",
+   "model": "models ending :free",
+   "key_needed": true,
+   "ok": null,
+   "checks": 0,
+   "failures": 0,
+   "last_failure": null,
+   "last_ts": null
+  },
+  {
+   "provider": "cerebras",
+   "model": "per official model list",
+   "key_needed": true,
+   "ok": null,
+   "checks": 0,
+   "failures": 0,
+   "last_failure": null,
+   "last_ts": null
+  },
+  {
+   "provider": "cloudflare-workers-ai",
+   "model": "per catalog",
+   "key_needed": true,
+   "ok": null,
+   "checks": 0,
+   "failures": 0,
+   "last_failure": null,
+   "last_ts": null
+  },
+  {
+   "provider": "nvidia-nim",
+   "model": "per catalog",
+   "key_needed": true,
+   "ok": null,
+   "checks": 0,
+   "failures": 0,
+   "last_failure": null,
+   "last_ts": null
+  }
+ ]
+}

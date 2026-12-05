@@ -1,0 +1,1 @@
+- [2026-12-02 21:50:29] self-study note (grounded in skill source):  1 Keep the hero product centred and pinned while scroll position builds the CSS/SVG layers inside it. 2 Show thin-line callouts step by step and keep a small sticky order panel that updates with each step. 3 Use a true black and silver palette only, with  (study, task #1932)

@@ -1,0 +1,59 @@
+{
+ "requests": [
+  {
+   "id": "C-0001",
+   "url": "https://example.com/",
+   "name": "example.com",
+   "kind": "website",
+   "purpose": "read the public page to check it is reachable",
+   "status": "revoked",
+   "created": "2026-12-02 09:36:37",
+   "card": "A-0001",
+   "checked": "2026-12-02 09:36:37",
+   "result": {
+    "http": 200,
+    "title": "Example Domain",
+    "final_url": "https://example.com/"
+   },
+   "revoked": "2026-12-02 09:47:27"
+  },
+  {
+   "id": "C-0002",
+   "url": "https://github.com/octocat",
+   "name": "GitHub",
+   "kind": "api",
+   "purpose": "read the public page to check it is reachable",
+   "status": "waiting_for_vault",
+   "created": "2026-12-02 09:36:37",
+   "card": "A-0002",
+   "checked": null,
+   "result": null
+  },
+  {
+   "id": "C-0003",
+   "url": "https://example.org/",
+   "name": "Example site (test)",
+   "kind": "website",
+   "purpose": "read the public page to check it is reachable",
+   "status": "awaiting_owner_approval",
+   "created": "2026-12-02 09:37:07",
+   "card": "A-0003",
+   "checked": null,
+   "result": null
+  },
+  {
+   "id": "C-0004",
+   "url": "https://example.net/",
+   "name": "example.net",
+   "kind": "website",
+   "purpose": "read the public page to check it is reachable",
+   "scope": "read_public_page",
+   "expires_days": 30,
+   "status": "awaiting_owner_approval",
+   "created": "2026-12-02 09:47:27",
+   "card": "A-0004",
+   "checked": null,
+   "result": null
+  }
+ ]
+}

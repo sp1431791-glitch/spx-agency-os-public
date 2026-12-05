@@ -1,0 +1,71 @@
+{
+ "note": "Status is what the code in this package really does. 'stub' = placeholder, nothing implemented. Logins/tokens are never typed on this page: the owner asks his assistant for a vault link.",
+ "connectors": [
+  {
+   "id": "telegram",
+   "name": "Telegram command center (@spx_lko_agency_bot)",
+   "status": "implemented-live",
+   "detail": "Owner-only bot running: dashboard, buttons, commands, approval cards (none pending). Notifier and 9 PM report coded, not yet seen firing."
+  },
+  {
+   "id": "pollinations",
+   "name": "Pollinations (free LLM)",
+   "status": "implemented-tested",
+   "detail": "Live calls worked; rate limits (HTTP 402/503) seen under parallel use. No search/browsing."
+  },
+  {
+   "id": "llm-others",
+   "name": "Gemini / OpenRouter / Groq / Ollama",
+   "status": "implemented-disabled",
+   "detail": "Router code exists, disabled until a key (vault) or a local Ollama is present. Never run live."
+  },
+  {
+   "id": "email",
+   "name": "Gmail (drafts)",
+   "status": "stub-needs-owner-setup",
+   "detail": "Gmail API is free with OAuth by you. Plan: drafts only, sending needs your approval card. NOTHING implemented."
+  },
+  {
+   "id": "instagram",
+   "name": "Instagram (post/reel)",
+   "status": "stub-needs-owner-setup",
+   "detail": "Official Instagram Graph API publishing is free but needs a Business or Creator account linked to a Facebook Page, a Meta developer app (dev mode works for your own account) and an access token via vault link. Video must be at a public URL when posting. NOTHING implemented. No password login or scraping (against the rules of the site). Posting only after you approve the exact content."
+  },
+  {
+   "id": "linkedin",
+   "name": "LinkedIn",
+   "status": "stub",
+   "detail": "Nothing implemented."
+  },
+  {
+   "id": "whatsapp",
+   "name": "WhatsApp",
+   "status": "stub",
+   "detail": "Nothing implemented. Needs the WhatsApp Business API, owner's own number, approval card, AI disclosure."
+  },
+  {
+   "id": "telephony",
+   "name": "Phone calls (e.g. Twilio)",
+   "status": "stub",
+   "detail": "Nothing implemented. Needs a provider account + a number via vault, approval card, AI disclosure, owner's own number only for the test."
+  },
+  {
+   "id": "video-edit",
+   "name": "Video editing (local ffmpeg)",
+   "status": "implemented-tested-basic",
+   "detail": "ffmpeg exists in the sandbox. A TEST clip (crop to 9:16, scale 1080x1920, text overlay) was rendered and probed. Not wired to roles yet. No account or key needed. Output stays a draft file until you approve."
+  },
+  {
+   "id": "youtube",
+   "name": "YouTube upload",
+   "status": "stub-needs-owner-setup",
+   "detail": "YouTube Data API is free (daily quota allows about 6 uploads). Needs a Google Cloud project and OAuth consent by you. Caveat: uploads from an unaudited API project are locked to private. NOTHING implemented. Upload only after you approve."
+  },
+  {
+   "id": "voice-tts",
+   "name": "Voice (text to speech)",
+   "status": "blocked-licence-decision",
+   "detail": "Piper today is GPL-3.0, which breaks the MIT/Apache/BSD rule. Waiting for your decision. Nothing installed."
+  }
+ ]
+}

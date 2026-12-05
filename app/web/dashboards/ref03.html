@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agency Ops Dashboard</title>
+    <style>
+        :root {
+            --bg: #030408;
+            --panel: #0b0f1a;
+            --text: #e6e9f2;
+            --accent: #4f7cff;
+            --radius: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: system-ui, -apple-system, sans-serif;
+            display: flex;
+            min-width: 1200px;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        aside {
+            width: 240px;
+            background-color: var(--panel);
+            display: flex;
+            flex-direction: column;
+            padding: 2rem 1rem;
+            border-right: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            color: var(--accent);
+            letter-spacing: -0.5px;
+        }
+
+        nav ul {
+            list-style: none;
+        }
+
+        nav li {
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius);
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            color: rgba(230, 249, 242, 0.6);
+        }
+
+        nav li:hover {
+            background: rgba(255,255,255,0.05);
+            color: var(--text);
+        }
+
+        nav li.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            height: 64px;
+            background-color: var(--panel);
+            display: flex;
+            align-items: center;
+            padding: 0 2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .content-area {
+            padding: 2rem;
+        }
+
+        h2 {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1.5rem;
+            color: rgba(230, 249, 242, 0.5);
+        }
+
+        /* Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background-color: var(--panel);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .card .label {
+            font-size: 0.875rem;
+            color: rgba(230, 249, 242, 0.6);
+            margin-bottom: 0.5rem;
+        }
+
+        .card .value {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .error-msg {
+            color: #ff4f4f;
+            font-size: 0.875rem;
+        }
+
+        .section-title {
+            margin-top: 0;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <aside>
+        <div class="logo">AGENCY.OPS</div>
+        <nav>
+            <ul>
+                <li class="active">Dashboard</li>
+                <li>Tasks</li>
+                <li>Roster</li>
+                <li>Settings</li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <header>
+            <div style="font-weight: 600;">Overview</div>
+        </header>
+
+        <div class="content-area">
+            <h2 class="section-title">Task Status</h2>
+            <div id="task-grid" class="stats-grid">
+                <!-- JS Inject -->
+                <p class="error-msg">Loading tasks...</p>
+            </div>
+
+            <h2 class="section-title">Roster Distribution</h2>
+            <div id="roster-grid" class="stats-grid">
+                <!-- JS Inject -->
+                <p class="error-msg">Loading roster...</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        async function loadDashboard() {
+            const taskGrid = document.getElementById('task-grid');
+            const rosterGrid = document.getElementById('roster-grid');
+
+            // 1. Process Tasks
+            try {
+                const tasksResponse = await fetch('/tasks.json');
+                if (!tasksResponse.ok) throw new Error();
+                const _td = await tasksResponse.json(); const tasks = Array.isArray(_td) ? _td : (_td.tasks || []);
+                
+                renderTaskStats(tasks, taskGrid);
+            } catch (e) {
+                taskGrid.innerHTML = '<p class="error-msg">Task data unavailable</p>';
+            }
+
+            // 2. Process Roster
+            try {
+                const rosterResponse = await fetch('/roster.json');
+                if (!rosterResponse.ok) throw new Error();
+                const _rd = await rosterResponse.json(); const roster = Array.isArray(_rd) ? _rd : (_rd.roster || []);
+                
+                renderRosterStats(roster, rosterGrid);
+            } catch (e) {
+                rosterGrid.innerHTML = '<p class="error-msg">Roster data unavailable</p>';
+            }
+        }
+
+        function renderTaskStats(tasks, container) {
+            container.innerHTML = '';
+            
+            // Aggregate status counts
+            const counts = tasks.reduce((acc, task) => {
+                const status = task.status || 'unknown';
+                acc[status] = (acc[status] || 0) + 1;
+                return acc;
+            }, {});
+
+            // Render cards
+            Object.entries(counts).forEach(([status, count]) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="label">${status}</div>
+                    <div class="value">${count}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function renderRosterStats(roster, container) {
+            container.innerHTML = '';
+
+            // Aggregate department counts
+            const depts = roster.reduce((acc, person) => {
+                const dept = person.dept || 'unassigned';
+                acc[dept] = (acc[dept] || 0) + 1;
+                return acc;
+            }, {});
+
+            // Render cards
+            Object.entries(depts).forEach(([dept, count]) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="label">${dept}</div>
+                    <div class="value">${count}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', loadDashboard);
+    </script>
+</body>
+</html>

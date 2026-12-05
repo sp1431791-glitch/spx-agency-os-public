@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgentOps Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #030408;
+            color: #252549;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            background-color: #555355;
+            color: #194e4c;
+            padding: 10px 20px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+        }
+        .header .menu {
+            list-style-type: none;
+            padding: 0;
+            display: flex;
+            justify-content: space-between;
+        }
+        .header .menu li {
+            margin: 0 10px;
+        }
+        .header .menu li a {
+            color: #194e4c;
+            text-decoration: none;
+        }
+        .header .menu li a:hover {
+            text-decoration: underline;
+        }
+        .content {
+            padding: 20px;
+        }
+        .content h2 {
+            margin-top: 0;
+        }
+        .content .kpi-tiles {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        .content .kpi-tiles .tile {
+            background-color: #9a9a9a;
+            color: #194e4c;
+            padding: 10px 20px;
+            border-radius: 5px;
+            flex: 1;
+            margin: 0 10px;
+            text-align: center;
+        }
+        .content .kpi-tiles .tile h3 {
+            margin: 0;
+        }
+        .content .kpi-tiles .tile p {
+            margin: 5px 0 0;
+            font-size: 24px;
+        }
+        .content .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .content .dashboard-grid .card {
+            background-color: #9a9a9a;
+            color: #194e4c;
+            padding: 20px;
+            border-radius: 5px;
+        }
+        .content .dashboard-grid .card h3 {
+            margin-top: 0;
+        }
+        .content .dashboard-grid .card ul {
+            padding-left: 20px;
+        }
+        .footer {
+            background-color: #555355;
+            color: #194e4c;
+            padding: 10px 20px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        @media (max-width: 600px) {
+            .header .menu {
+                flex-direction: column;
+                align-items: center;
+            }
+            .content .kpi-tiles {
+                flex-direction: column;
+            }
+            .content .kpi-tiles .tile {
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>AgentOps Dashboard</h1>
+            <nav>
+                <ul class="menu">
+                    <li><a href="#overview">Overview</a></li>
+                    <li><a href="#agents">Agents</a></li>
+                    <li><a href="#tasks">Tasks</a></li>
+                    <li><a href="#logs">Logs</a></li>
+                </ul>
+            </nav>
+        </header>
+        <main class="content">
+            <section id="overview">
+                <h2>Overview</h2>
+                <div class="kpi-tiles">
+                    <div class="tile">
+                        <h3>Active Agents</h3>
+                        <p>12</p>
+                    </div>
+                    <div class="tile">
+                        <h3>Tasks Completed</h3>
+                        <p>345</p>
+                    </div>
+                    <div class="tile">
+                        <h3>Pending Tasks</h3>
+                        <p>8</p>
+                    </div>
+                    <div class="tile">
+                        <h3>Errors</h3>
+                        <p>2</p>
+                    </div>
+                </div>
+            </section>
+            <section id="agents">
+                <h2>Agents</h2>
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <h3>Agent 1</h3>
+                        <p>Status: Running</p>
+                        <p>Tasks: 50</p>
+                        <p>Last Active: 5 minutes ago</p>
+                    </div>
+                    <div class="card">
+                        <h3>Agent 2</h3>
+                        <p>Status: Idle</p>
+                        <p>Tasks: 40</p>
+                        <p>Last Active: 10 minutes ago</p>
+                    </div>
+                    <div class="card">
+                        <h3>Agent 3</h3>
+                        <p>Status: Error</p>
+                        <p>Tasks: 30</p>
+                        <p>Last Active: 15 minutes ago</p>
+                    </div>
+                </div>
+            </section>
+            <section id="tasks">
+                <h2>Tasks</h2>
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <h3>Task 1</h3>
+                        <p>Status: Completed</p>
+                        <p>Assigned to: Agent 1</p>
+                        <p>Completed: 2 minutes ago</p>
+                    </div>
+                    <div class="card">
+                        <h3>Task 2</h3>
+                        <p>Status: Pending</p>
+                        <p>Assigned to: Agent 2</p>
+                        <p>Due: 10 minutes</p>
+                    </div>
+                    <div class="card">
+                        <h3>Task 3</h3>
+                        <p>Status: Error</p>
+                        <p>Assigned to: Agent 3</p>
+                        <p>Failed: 5 minutes ago</p>
+                    </div>
+                </div>
+            </section>
+            <section id="logs">
+                <h2>Logs</h2>
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <h3>Log 1</h3>
+                        <p>Agent 1 completed Task 1</p>
+                        <p>Timestamp: 2 minutes ago</p>
+                    </div>
+                    <div class="card">
+                        <h3>Log 2</h3>
+                        <p>Agent 2 started Task 2</p>
+                        <p>Timestamp: 10 minutes ago</p>
+                    </div>
+                    <div class="card">
+                        <h3>Log 3</h3>
+                        <p>Agent 3 encountered an error</p>
+                        <p>Timestamp: 15 minutes ago</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer class="footer">
+            <p>&copy; 2023 AgentOps Dashboard</p>
+        </footer>
+    </div>
+</body>
+</html>

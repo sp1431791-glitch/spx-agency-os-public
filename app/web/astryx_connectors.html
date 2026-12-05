@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" data-astryx-theme="neutral" data-astryx-scheme="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Connectors (Astryx test)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@astryxdesign/core@0.7.17/src/reset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@astryxdesign/core@0.7.17/dist/astryx.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@astryxdesign/theme-neutral@0.7.17/dist/theme.css">
+<script type="importmap">{"imports":{"react":"https://esm.sh/react@19.2.0","react/jsx-runtime":"https://esm.sh/react@19.2.0/jsx-runtime","react-dom":"https://esm.sh/react-dom@19.2.0","react-dom/client":"https://esm.sh/react-dom@19.2.0/client","@astryxdesign/core":"https://esm.sh/@astryxdesign/core@0.7.17?external=react,react-dom"}}</script>
+<style>
+/* SPX true-black override of the neutral theme tokens (owner design rules) */
+:root,[data-astryx-theme]{--color-background-body:#000;--color-background-card:#0b0c0e;--color-background-surface:#0b0c0e;--color-background-muted:#0b0c0e;--color-background-popover:#0b0c0e}
+html{color-scheme:dark}html,body{background:#000;margin:0;font-family:var(--font-family-body,system-ui)}
+#root{max-width:560px;margin:auto;padding:16px}
+</style></head>
+<body><div id="root"></div>
+<script type="module">
+import * as React from 'react';
+import {createRoot} from 'react-dom/client';
+import {Stack,Heading,Text,Card,Button,Badge,Skeleton} from '@astryxdesign/core';
+const e=React.createElement;
+function App(){
+  const [rs,setRs]=React.useState(null);
+  React.useEffect(()=>{fetch('astryx_demo_sample.json?'+Date.now()).then(r=>r.ok?r.json():{requests:[]}).then(d=>setRs(d.requests)).catch(()=>setRs([]))},[]);
+  const L={CONNECTED:'Connected',awaiting_owner_approval:'Needs approval',waiting_for_vault:'Needs vault login',revoked:'Revoked',rejected:'Rejected',ERROR:'Check failed'};
+  return e(Stack,{gap:4},
+    e(Stack,{gap:1},e(Heading,{level:1},'Connectors'),e(Text,{color:'secondary'},'Connect a website or app by link. Nothing is used until you approve it.')),
+    rs===null?e(Skeleton,{height:96}):(rs.length?rs.map(r=>e(Card,{key:r.id},e(Stack,{gap:2},
+      e(Stack,{direction:'row',justify:'space-between',align:'center'},e(Text,{weight:'semibold'},r.name),e(Badge,{label:L[r.status]||r.status})),
+      e(Text,{color:'secondary',size:'sm'},r.url),
+      r.status!=='revoked'?e(Button,{variant:'secondary',label:'Revoke'}):null))):e(Text,null,'No connections yet.')));
+}
+createRoot(document.getElementById('root')).render(e(App));
+</script><script src="nav.js" defer></script></body></html>

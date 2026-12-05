@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Agent Office</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        #canvas {
+            width: 100%;
+            height: 100vh;
+            display: block;
+        }
+        .note {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    <div class="note">Positions are symbolic.</div>
+    <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+    <script>
+        // Initialize scene, camera, and renderer
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({
+            canvas: document.getElementById('canvas'),
+            antialias: true
+        });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        // Load role data
+        fetch('roster.json')
+            .then(response => response.json())
+            .then(data => {
+                const roles = data.roles;
+                // Create desks
+                roles.forEach((role, index) => {
+                    const deskGeometry = new THREE.BoxGeometry(1, 0.5, 1);
+                    const deskMaterial = new THREE.MeshBasicMaterial({ color: 0x444444 });
+                    const desk = new THREE.Mesh(deskGeometry, deskMaterial);
+                    desk.position.x = (index - roles.length / 2) * 2;
+                    desk.position.z = -5;
+                    scene.add(desk);
+
+                    // Add role label
+                    const labelGeometry = new THREE.PlaneGeometry(2, 0.5);
+                    const labelMaterial = new THREE.MeshBasicMaterial({ color: 0xffffff });
+                    const label = new THREE.Mesh(labelGeometry, labelMaterial);
+                    label.position.y = 1;
+                    label.position.x = desk.position.x;
+                    label.position.z = desk.position.z;
+                    const labelText = document.createElement('div');
+                    labelText.textContent = role.name;
+                    labelText.style.position = 'absolute';
+                    labelText.style.top = '0px';
+                    labelText.style.left = '0px';
+                    labelText.style.fontSize = '12px';
+                    labelText.style.color = 'white';
+                    document.body.appendChild(labelText);
+                    scene.add(label);
+
+                    // Fetch status data and update status dot
+                    fetch('tasks.json')
+                        .then(response => response.json())
+                        .then(statusData => {
+                            const status = statusData[role.name];
+                            if (status === 'doing') {
+                                const statusDotGeometry = new THREE.SphereGeometry(0.1, 16, 16);
+                                const statusDotMaterial = new THREE.MeshBasicMaterial({ color: 0x00ff00 });
+                                const statusDot = new THREE.Mesh(statusDotGeometry, statusDotMaterial);
+                                statusDot.position.y = 1.5;
+                                statusDot.position.x = desk.position.x;
+                                statusDot.position.z = desk.position.z;
+                                scene.add(statusDot);
+                            } else if (status === 'review') {
+                                const statusDotGeometry = new THREE.SphereGeometry(0.1, 16, 16);
+                                const statusDotMaterial = new THREE.MeshBasicMaterial({ color: 0xffff00 });
+                                const statusDot = new THREE.Mesh(statusDotGeometry, statusDotMaterial);
+                                statusDot.position.y = 1.5;
+                                statusDot.position.x = desk.position.x;
+                                statusDot.position.z = desk.position.z;
+                                scene.add(statusDot);
+                            } else {
+                                const statusDotGeometry = new THREE.SphereGeometry(0.1, 16, 16);
+                                const statusDotMaterial = new THREE.MeshBasicMaterial({ color: 0x808080 });
+                                const statusDot = new THREE.Mesh(statusDotGeometry, statusDotMaterial);
+                                statusDot.position.y = 1.5;
+                                statusDot.position.x = desk.position.x;
+                                statusDot.position.z = desk.position.z;
+                                scene.add(statusDot);
+                            }
+                        })
+                        .catch(error => console.error('Error fetching status data:', error));
+                });
+
+                // Add Jarvis (CEO) desk
+                const jarvisDeskGeometry = new THREE.BoxGeometry(2, 1, 2);
+                const jarvisDeskMaterial = new THREE.MeshBasicMaterial({ color: 0x444444 });
+                const jarvisDesk = new THREE.Mesh(jarvisDeskGeometry, jarvisDeskMaterial);
+                jarvisDesk.position.x = 0;
+                jarvisDesk.position.z = -10;
+                scene.add(jarvisDesk);
+
+                // Add orbit controls
+                const controls = new THREE.OrbitControls(camera, renderer.domElement);
+                controls.update();
+
+                // Animate scene
+                function animate() {
+                    requestAnimationFrame(animate);
+                    controls.update();
+                    renderer.render(scene, camera);
+                }
+                animate();
+            })
+            .catch(error => console.error('Error loading role data:', error));
+    </script>
+</body>
+</html>

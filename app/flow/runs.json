@@ -1,0 +1,75 @@
+[
+ {
+  "ts": "2026-12-03 16:07:32",
+  "ok": true,
+  "ok_count": 2,
+  "failed_count": 0,
+  "skipped_count": 0,
+  "scheduled": "test-clock",
+  "log": [
+   {
+    "node": "s",
+    "status": "ok",
+    "ms": 0
+   },
+   {
+    "node": "c",
+    "status": "ok",
+    "ms": 0
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-03 16:07:02",
+  "ok": true,
+  "ok_count": 2,
+  "failed_count": 0,
+  "skipped_count": 0,
+  "scheduled": "test-clock",
+  "log": [
+   {
+    "node": "s",
+    "status": "ok",
+    "ms": 0
+   },
+   {
+    "node": "c",
+    "status": "ok",
+    "ms": 0
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-03 16:05:13",
+  "ok": true,
+  "ok_count": 2,
+  "failed_count": 0,
+  "skipped_count": 0,
+  "log": [
+   {
+    "node": "a",
+    "status": "ok",
+    "ms": 0
+   },
+   {
+    "node": "b",
+    "status": "ok",
+    "ms": 1000
+   }
+  ]
+ },
+ {
+  "ts": "2026-12-03 16:05:11",
+  "ok": true,
+  "ok_count": 1,
+  "failed_count": 0,
+  "skipped_count": 0,
+  "log": [
+   {
+    "node": "a",
+    "status": "ok",
+    "ms": 0
+   }
+  ]
+ }
+]

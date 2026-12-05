@@ -1,0 +1,22 @@
+[
+ {
+  "name": "Kenney Furniture/Commercial/Characters packs",
+  "why": "official download link returns 403 for scripts (needs browser session); not bypassed"
+ },
+ {
+  "name": "Poly Pizza",
+  "why": "HTTP 403 to my fetch; licences are per-model anyway"
+ },
+ {
+  "name": "3dassets.dev",
+  "why": "page returned no readable catalogue/licence info to my fetcher; unverified so unused"
+ },
+ {
+  "name": "Quaternius packs",
+  "why": "CC0 per site but downloads need itch/Patreon/Drive click, FBX/OBJ/Blend only for several packs; not fetched"
+ },
+ {
+  "name": "Khronos GlamVelvetSofa, ChairDamaskPurplegold, CommercialRefrigerator",
+  "why": "CC BY; usable with attribution but not yet integrated"
+ }
+]

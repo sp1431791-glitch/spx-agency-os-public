@@ -1,0 +1,340 @@
+{
+ "note": "Defined roles (prompt-driven sessions). State is idle until a real task is assigned.",
+ "roster": [
+  {
+   "id": "researcher-lead",
+   "name": "Researcher Lead",
+   "dept": "Research",
+   "kind": "lead",
+   "voice": "F",
+   "state": "idle",
+   "detail": "role defined, no task assigned"
+  },
+  {
+   "id": "customer-finder",
+   "name": "Customer Finder",
+   "dept": "Research",
+   "kind": "helper",
+   "voice": "M",
+   "state": "idle",
+   "detail": "role defined, no task assigned"
+  },
+  {
+   "id": "market-analyst",
+   "name": "Market Analyst",
+   "dept": "Research",
+   "kind": "helper",
+   "voice": "F",
+   "state": "idle",
+   "detail": "role defined, no task assigned"
+  },
+  {
+   "id": "growth-helper",
+   "name": "Growth Helper",
+   "dept": "Growth",
+   "kind": "helper",
+   "voice": "M",
+   "state": "idle",
+   "detail": "role defined, no task assigned"
+  },
+  {
+   "id": "content-helper",
+   "name": "Content Helper",
+   "dept": "Growth",
+   "kind": "helper",
+   "voice": "F",
+   "state": "idle",
+   "detail": "role defined, no task assigned"
+  },
+  {
+   "id": "outreach-drafter",
+   "name": "Outreach Drafter",
+   "dept": "Growth",
+   "kind": "lead",
+   "voice": "F",
+   "state": "idle",
+   "detail": "role defined, no task assigned"
+  },
+  {
+   "id": "build-lead",
+   "name": "Build Lead",
+   "dept": "Build",
+   "kind": "lead",
+   "voice": "M",
+   "state": "idle",
+   "detail": "role defined, no task assigned"
+  },
+  {
+   "id": "web-coder",
+   "name": "Web Coder",
+   "dept": "Build",
+   "kind": "helper",
+   "voice": "M",
+   "state": "idle",
+   "detail": "role defined, no task assigned"
+  },
+  {
+   "id": "app-coder",
+   "name": "App Coder",
+   "dept": "Build",
+   "kind": "helper",
+   "voice": "F",
+   "state": "idle",
+   "detail": "role defined, no task assigned"
+  },
+  {
+   "id": "designer",
+   "name": "Designer",
+   "dept": "Build",
+   "kind": "helper",
+   "voice": "F",
+   "state": "idle",
+   "detail": "role defined, no task assigned"
+  },
+  {
+   "id": "qa-lead",
+   "name": "QA Lead",
+   "dept": "QA",
+   "kind": "lead",
+   "voice": "M",
+   "state": "idle",
+   "detail": "role defined, no task assigned"
+  },
+  {
+   "id": "render-tester",
+   "name": "Render Tester",
+   "dept": "QA",
+   "kind": "helper",
+   "voice": "F",
+   "state": "idle",
+   "detail": "role defined, no task assigned"
+  },
+  {
+   "id": "bug-hunter",
+   "name": "Bug Hunter",
+   "dept": "QA",
+   "kind": "helper",
+   "voice": "M",
+   "state": "idle",
+   "detail": "role defined, no task assigned"
+  },
+  {
+   "id": "sales-lead",
+   "name": "Sales Lead",
+   "dept": "Sales",
+   "kind": "lead",
+   "voice": "F",
+   "state": "idle",
+   "detail": "role defined, no task assigned"
+  },
+  {
+   "id": "call-agent",
+   "name": "Call Agent",
+   "dept": "Sales",
+   "kind": "helper",
+   "voice": "M",
+   "state": "idle",
+   "detail": "role defined, no task assigned"
+  },
+  {
+   "id": "whatsapp-agent",
+   "name": "WhatsApp Agent",
+   "dept": "Sales",
+   "kind": "helper",
+   "voice": "F",
+   "state": "idle",
+   "detail": "role defined, no task assigned"
+  },
+  {
+   "id": "follow-up-helper",
+   "name": "Follow-up Helper",
+   "dept": "Sales",
+   "kind": "helper",
+   "voice": "M",
+   "state": "idle",
+   "detail": "role defined, no task assigned"
+  },
+  {
+   "id": "ops-lead",
+   "name": "Ops Lead",
+   "dept": "Ops",
+   "kind": "lead",
+   "voice": "M",
+   "state": "idle",
+   "detail": "role defined, no task assigned"
+  },
+  {
+   "id": "deploy-helper",
+   "name": "Deploy Helper",
+   "dept": "Ops",
+   "kind": "helper",
+   "voice": "F",
+   "state": "idle",
+   "detail": "role defined, no task assigned"
+  },
+  {
+   "id": "finance-watch",
+   "name": "Finance Watch",
+   "dept": "Ops",
+   "kind": "helper",
+   "voice": "M",
+   "state": "idle",
+   "detail": "role defined, no task assigned"
+  },
+  {
+   "id": "reporter",
+   "name": "Reporter",
+   "dept": "Ops",
+   "kind": "helper",
+   "voice": "F",
+   "state": "idle",
+   "detail": "role defined, no task assigned"
+  },
+  {
+   "id": "video-director",
+   "name": "Video Director",
+   "dept": "Build",
+   "kind": "helper",
+   "voice": "F",
+   "state": "idle",
+   "detail": "role defined, no task assigned"
+  },
+  {
+   "id": "ceo",
+   "name": "Jarvis (CEO)",
+   "dept": "Ops",
+   "kind": "lead",
+   "voice": "M",
+   "state": "idle",
+   "detail": "role defined, no task assigned"
+  },
+  {
+   "id": "site-builder",
+   "name": "Site Builder",
+   "dept": "Build",
+   "kind": "helper",
+   "voice": "M",
+   "state": "idle",
+   "detail": "role defined, no task assigned"
+  },
+  {
+   "id": "human-behaviour-researcher",
+   "name": "Human-Behaviour Researcher",
+   "dept": "Research",
+   "kind": "helper",
+   "voice": "F",
+   "state": "idle",
+   "detail": "role defined, no task assigned"
+  },
+  {
+   "id": "ads-planner",
+   "name": "Ads Planner",
+   "dept": "Growth",
+   "kind": "helper",
+   "voice": "F",
+   "state": "idle",
+   "detail": "role defined, no task assigned",
+   "head": "CMO"
+  },
+  {
+   "id": "lead-capture",
+   "name": "Lead Capture Designer",
+   "dept": "Growth",
+   "kind": "helper",
+   "voice": "M",
+   "state": "idle",
+   "detail": "role defined, no task assigned",
+   "head": "CMO"
+  },
+  {
+   "id": "onboarding-agent",
+   "name": "Onboarding Agent",
+   "dept": "Support",
+   "kind": "helper",
+   "voice": "F",
+   "state": "idle",
+   "detail": "role defined, no task assigned",
+   "head": "CRO"
+  },
+  {
+   "id": "proposal-writer",
+   "name": "Proposal Writer",
+   "dept": "Sales",
+   "kind": "helper",
+   "voice": "M",
+   "state": "idle",
+   "detail": "role defined, no task assigned",
+   "head": "CRO"
+  },
+  {
+   "id": "support-agent",
+   "name": "Support Agent",
+   "dept": "Support",
+   "kind": "helper",
+   "voice": "F",
+   "state": "idle",
+   "detail": "role defined, no task assigned",
+   "head": "COO"
+  },
+  {
+   "id": "ticket-router",
+   "name": "Ticket Router",
+   "dept": "Support",
+   "kind": "helper",
+   "voice": "M",
+   "state": "idle",
+   "detail": "role defined, no task assigned",
+   "head": "COO"
+  },
+  {
+   "id": "knowledge-keeper",
+   "name": "Knowledge Keeper",
+   "dept": "Support",
+   "kind": "helper",
+   "voice": "F",
+   "state": "idle",
+   "detail": "role defined, no task assigned",
+   "head": "COO"
+  },
+  {
+   "id": "billing-agent",
+   "name": "Billing Agent",
+   "dept": "Finance",
+   "kind": "helper",
+   "voice": "M",
+   "state": "idle",
+   "detail": "role defined, no task assigned",
+   "head": "CFO"
+  },
+  {
+   "id": "invoice-agent",
+   "name": "Invoice Agent",
+   "dept": "Finance",
+   "kind": "lead",
+   "voice": "F",
+   "state": "idle",
+   "detail": "role defined, no task assigned",
+   "head": "CFO"
+  },
+  {
+   "id": "reminder-agent",
+   "name": "Reminder Agent",
+   "dept": "Finance",
+   "kind": "helper",
+   "voice": "M",
+   "state": "idle",
+   "detail": "role defined, no task assigned",
+   "head": "CFO"
+  },
+  {
+   "id": "payment-matcher",
+   "name": "Payment Matcher",
+   "dept": "Finance",
+   "kind": "helper",
+   "voice": "F",
+   "state": "idle",
+   "detail": "role defined, no task assigned",
+   "head": "CFO"
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+STATUS: DRAFT, NOT SENT. Needs: (1) a specific India target from crm.db, (2) his sender address for the email footer, (3) his approval card via approve.py (token lives in the Eunvera agent's sandbox, so the card must be sent from there).
+Hindi test message (template hi): see outreach_templates.json "hi". Fill {first},{company},{need},{sender_address}. Includes STOP opt-out. Email/form only, no calls/WhatsApp.

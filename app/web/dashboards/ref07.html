@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agency Ops Dashboard</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #040405;
+            color: #ececee;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .top-bar {
+            background-color: #101012;
+            padding: 10px;
+            border-radius: 8px 8px 0 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .left-sidebar {
+            background-color: #101012;
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            width: 200px;
+            height: calc(100vh - 60px);
+            position: fixed;
+            top: 60px;
+            left: 0;
+        }
+        .content {
+            padding: 20px;
+            margin-left: 200px;
+        }
+        .card {
+            background-color: #101012;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .accent {
+            color: #8b5cf6;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th, td {
+            border: 1px solid #ececee;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #101012;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 20px;
+        }
+            .top-bar h1 { color: #8b5cf6; line-height: 1.4; padding-bottom: 6px; margin: 4px 0; }
+        th { color: #8b5cf6; }
+        .left-sidebar h2 { color: #8b5cf6; }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <h1>Agency Ops Dashboard</h1>
+    </div>
+    <div class="left-sidebar">
+        <h2>Roster</h2>
+        <ul id="roster"></ul>
+    </div>
+    <div class="content">
+        <div class="card">
+            <h2>Task Overview</h2>
+            <p id="task-count"></p>
+            <table id="task-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Status</th>
+                        <th>Role</th>
+                    </tr>
+                </thead>
+                <tbody id="task-body">
+                </tbody>
+            </table>
+        </div>
+        <div class="card">
+            <h2>Roster by Department</h2>
+            <ul id="roster-by-dept"></ul>
+        </div>
+        <div class="empty-state" id="empty-state" style="display: none;">
+            <p>No data available.</p>
+        </div>
+    </div>
+    <script>
+        async function fetchData(url) {
+            try {
+                const response = await fetch(url);
+                return await response.json();
+            } catch (error) {
+                console.error(error);
+                return null;
+            }
+        }
+        async function renderDashboard() {
+            const tasksResponse = await fetchData('/tasks.json');
+            const rosterResponse = await fetchData('/roster.json');
+            if (!tasksResponse || !rosterResponse) {
+                document.getElementById('empty-state').style.display = 'block';
+                return;
+            }
+            const tasks = tasksResponse.tasks;
+            const roster = rosterResponse.roster;
+            const taskCount = tasks.length;
+            document.getElementById('task-count').innerText = `Total Tasks: ${taskCount}`;
+            const taskTableBody = document.getElementById('task-body');
+            taskTableBody.innerHTML = '';
+            tasks.forEach(task => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${task.title.substring(0, 60)}</td>
+                    <td>${task.status}</td>
+                    <td>${task.role}</td>
+                `;
+                taskTableBody.appendChild(row);
+            });
+            const rosterList = document.getElementById('roster');
+            rosterList.innerHTML = '';
+            roster.forEach(member => {
+                const listItem = document.createElement('li');
+                listItem.innerText = `${member.name} - ${member.dept}`;
+                rosterList.appendChild(listItem);
+            });
+            const rosterByDept = document.getElementById('roster-by-dept');
+            rosterByDept.innerHTML = '';
+            const deptMap = {};
+            roster.forEach(member => {
+                if (!deptMap[member.dept]) {
+                    deptMap[member.dept] = [];
+                }
+                deptMap[member.dept].push(member.name);
+            });
+            Object.keys(deptMap).forEach(dept => {
+                const listItem = document.createElement('li');
+                listItem.innerHTML = `${dept}: ${deptMap[dept].join(', ')}`;
+                rosterByDept.appendChild(listItem);
+            });
+        }
+        renderDashboard();
+    </script>
+</body>
+</html>

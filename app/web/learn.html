@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learning log - SPX Agency</title>
+<link rel="stylesheet" href="skin.css">
+<style>
+body{margin:0;padding:14px 14px 40px;max-width:860px;margin:0 auto}
+.hd{display:flex;align-items:center;gap:10px;margin:8px 0 4px}
+.hd a{font-size:13px;text-decoration:none}
+.k{color:#93a7c4;font-size:12.5px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:14px}
+.stat{padding:10px 12px;text-align:center}
+.stat b{display:block;font-size:19px}
+.stat span{font-size:11px;color:#93a7c4}
+.item{padding:9px 12px;margin:6px 0;font-size:13px}
+.item .m{font-size:11px;color:#93a7c4;margin-bottom:2px}
+.tag{display:inline-block;font-size:10px;padding:1px 7px;border-radius:8px;margin-left:6px;vertical-align:1px}
+.passed{background:rgba(52,211,153,.16);color:#6ee7b7}
+.failed{background:rgba(248,113,113,.16);color:#fca5a5}
+.review{background:rgba(125,211,252,.14);color:#7dd3fc}
+.blocked{background:rgba(251,191,36,.14);color:#fcd34d}
+.study,.built,.incomplete{background:rgba(196,181,253,.14);color:#c4b5fd}
+h2{font-size:14px;margin:16px 0 4px;color:#8fb2d8;letter-spacing:.06em;text-transform:uppercase}
+input{width:100%;padding:9px 12px;font-size:14px;margin:6px 0 10px;box-sizing:border-box}
+</style><link rel="stylesheet" href="skeleton.css"></head><body>
+<div class="hd"><a href="shell.html">&larr;</a><h1>Learning log</h1></div>
+<div class="k" id="sub">Loading...</div>
+<div class="grid" id="stats"><div class="sk b"></div><div class="sk b"></div><div class="sk b"></div></div>
+<input id="q" aria-label="Filter lessons (role, word, outcome)" placeholder="Filter lessons (role, word, outcome)" oninput="draw()">
+<div id="list"><div class="skrow"><div class="sk l m"></div><div class="sk l s"></div></div><div class="skrow"><div class="sk l m"></div><div class="sk l s"></div></div><div class="skrow"><div class="sk l m"></div><div class="sk l s"></div></div><div class="skrow"><div class="sk l m"></div><div class="sk l s"></div></div><div class="skrow"><div class="sk l m"></div><div class="sk l s"></div></div><div class="skrow"><div class="sk l m"></div><div class="sk l s"></div></div></div>
+<script>
+var rows=[];
+fetch('learning.jsonl?'+Date.now()).then(function(r){return r.text()}).then(function(t){
+ rows=t.trim().split('\n').filter(Boolean).map(function(l){try{return JSON.parse(l)}catch(e){return null}}).filter(Boolean).reverse();
+ var c={};rows.forEach(function(r){c[r.outcome]=(c[r.outcome]||0)+1});
+ var roles={};rows.forEach(function(r){roles[r.role]=(roles[r.role]||0)+1});
+ document.getElementById('sub').textContent='Continuous learning is ON. '+rows.length+' lessons across '+Object.keys(roles).length+' roles. Newest first. Lessons feed back into each role\'s future prompts automatically.';
+ document.getElementById('stats').innerHTML=Object.keys(c).sort(function(a,b){return c[b]-c[a]}).map(function(o){
+  return '<div class="stat p"><b>'+c[o]+'</b><span>'+o+'</span></div>'}).join('');
+ draw();}).catch(function(){document.getElementById('sub').textContent='No learning data yet.'});
+function esc(s){return (s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function draw(){
+ var q=(document.getElementById('q').value||'').toLowerCase();
+ var f=rows.filter(function(r){return !q||((r.role||'')+' '+(r.lesson||'')+' '+(r.outcome||'')+' '+(r.task||'')).toLowerCase().indexOf(q)>=0});
+ document.getElementById('list').innerHTML=f.slice(0,150).map(function(r){
+  return '<div class="item p"><div class="m">'+esc(r.ts)+' | '+esc(r.role)+'<span class="tag '+esc(r.outcome)+'">'+esc(r.outcome)+'</span></div>'+esc(r.lesson)+'<div class="m">'+esc(r.task)+'</div></div>'}).join('')||'<div class="k">Nothing matches.</div>'}
+</script><script src="nav.js" defer></script></body></html>

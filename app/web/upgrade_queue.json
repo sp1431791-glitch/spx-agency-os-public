@@ -1,0 +1,63 @@
+{
+ "queue": [
+  {
+   "id": 1,
+   "kind": "theme",
+   "title": "add theme ember",
+   "params": {
+    "name": "ember",
+    "a": "#ea580c",
+    "b": "#facc15",
+    "bg": "#120c07",
+    "light": false
+   },
+   "status": "rolled back",
+   "finished": "2026-12-04 19:54:52"
+  },
+  {
+   "id": 2,
+   "kind": "theme",
+   "title": "add theme iris",
+   "params": {
+    "name": "iris",
+    "a": "#6366f1",
+    "b": "#22d3ee",
+    "bg": "#0a0b18",
+    "light": false
+   },
+   "status": "pending"
+  },
+  {
+   "id": 3,
+   "kind": "skills",
+   "title": "audit+ingest 8 skill repos",
+   "params": {
+    "repos": [
+     "VoltAgent/awesome-openclaw-skills",
+     "VoltAgent/awesome-agent-skills",
+     "agentskills/agentskills",
+     "alibaba/zvec",
+     "patch-gg/pixelfx",
+     "heilcheng/awesome-agent-skills",
+     "UnderleveledBuilder/awesome-short-drama-skills",
+     "iart-ai/motion-skills"
+    ]
+   },
+   "status": "pending"
+  },
+  {
+   "id": 4,
+   "kind": "lint",
+   "title": "layout lint of own pages at 390px",
+   "params": {},
+   "status": "pending"
+  },
+  {
+   "id": 5,
+   "kind": "map",
+   "title": "refresh India city map data (OSM)",
+   "params": {},
+   "status": "pending"
+  }
+ ]
+}

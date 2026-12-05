@@ -1,0 +1,4 @@
+- Single self-contained html, closes </html>
+- Renders at 420px width without horizontal scroll (headless screenshot)
+- Requested sections all present; no external files; no invented claims/prices/contacts
+- Language matches the request

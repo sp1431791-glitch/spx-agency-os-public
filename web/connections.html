@@ -1,0 +1,32 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>App Connections</title>
+
+<style>
+*{box-sizing:border-box}body{margin:0;padding:16px;max-width:900px;margin:auto;font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+h1{font-size:20px;margin:4px 0;font-weight:600}.sub{font-size:12.5px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.pill{border:1px solid #23262b;border-radius:999px;padding:8px 14px;font-size:12.5px;cursor:pointer;min-height:36px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
+.c{border:1px solid #23262b;border-radius:12px;padding:12px}.c h3{margin:0 0 2px;font-size:14.5px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.s{font-size:11px;border-radius:6px;padding:2px 8px;white-space:nowrap}.k{font-size:12px}.row{margin-top:6px;font-size:12.5px}.row b{color:#8b9097;font-weight:600}
+.b{display:inline-block;margin:8px 6px 0 0;padding:10px 14px;border-radius:10px;font-size:13px;text-decoration:none;min-height:40px}
+</style><link rel=stylesheet href=black.css>
+<h1>App Connections <span class=sub id=gen></span></h1><div class=sub id=note></div>
+<div class=bar id=bar></div><div class=g id=g></div>
+<script>
+let D,F='ALL';const e=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+fetch('connections.json?'+Date.now()).then(r=>r.json()).then(d=>{D=d;gen.textContent='verified '+d.generated;note.textContent=d.note+' '+d.connect_help;
+const cats=['ALL','CONNECTED','NOT CONNECTED','PERMISSION LIMITED','UNKNOWN','SOCIAL'];bar.innerHTML=cats.map(c=>`<span class=pill data-f="${c}">${c}</span>`).join('')+'<span class=pill id=th>Light / Dark</span>';
+bar.onclick=ev=>{if(ev.target.id=='th')document.body.classList.toggle('light');else if(ev.target.dataset.f){F=ev.target.dataset.f;draw()}};draw()});
+function draw(){document.querySelectorAll('.pill[data-f]').forEach(p=>p.classList.toggle('on',p.dataset.f==F));
+g.innerHTML=bridgeHtml()+D.providers.filter(p=>F=='ALL'||p.status==F||(F=='SOCIAL'&&p.category=='Social')).map(p=>{const k=p.status.split(' ')[0];
+const conn=p.status=='CONNECTED';
+const link=(p.id=='calendar'||p.id=='drive'||p.id=='sheets'||p.id=='docs')?D.google_reconnect:'';
+return `<div class=c><h3>${e(p.name)}<span class="s ${k}">${e(p.status)}</span></h3><div class=k>${e(p.category)} · ${e(p.auth)}</div>
+${p.account?`<div class=row><b>Account</b> ${e(p.account)}</div>`:''}<div class=row>${e(p.detail)}</div>
+${p.owner_setup?`<div class=row><b>You must</b> ${e(p.owner_setup)}</div>`:''}
+<div class=row><b>Permission</b> ${e(p.permission)}${p.actions?' · '+e(p.actions):''}</div>
+<div class=row><b>Last verified</b> ${p.last_verified?e(p.last_verified):'never'}</div>
+${link?`<a class=b href="${link}" target=_blank rel=noopener>Connect on Google's page</a>`:`<span class="b off">${conn?'Reconnect (ask assistant)':'Connect (ask assistant)'}</span>`}
+${conn?'<span class="b off">Disconnect (ask assistant)</span>':''}</div>`}).join('')}
+function bridgeHtml(){const b=D.bridge,a=D.agent_access;if(!b)return'';return `<div class=c style="grid-column:1/-1"><h3>Connector bridge: ${e(b.engine)}<span class="s NOT">${e(b.status)}</span></h3><div class=row><b>Account</b> ${e(b.account)}</div><div class=row><b>Replaceable</b> ${e(b.replaceable)}</div><div class=row><b>Free credits</b> ${b.quota.credits_per_month}/month, used: ${e(b.quota.used)}, alert at ${b.quota.alert_at_percent}%</div><div class=row><b>Next step</b> ${e(b.next_step)}</div><a class=b href="${b.signup}" target=_blank rel=noopener>Sign up free on Activepieces</a><div class=row style="margin-top:10px"><b>Agent access</b> ${e(a.note)}</div><div class=row>${a.grants.map(x=>e(x.agent)+': '+e(x.level)+' ('+x.apps.join(', ')+')').join(' &middot; ')}</div></div>`}
+</script>
+<script src="nav.js" defer></script>

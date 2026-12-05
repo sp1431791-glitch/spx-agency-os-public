@@ -1,0 +1,3 @@
+# scroll-product-site
+Use for premium landing and product sites (landing web frontend html ui-ux site design animation).
+Pattern, in our own code only: a centred hero product stays pinned while scroll position drives CSS/SVG layers that build up inside it; thin-line callouts appear per step; a small sticky order panel updates per step; sections: nav with search, hero, story, scroll reveal, features or specs, gallery, how it works, FAQ, contact block, footer with legal links. Rules: true black + silver, no purple or blue, no emoji, no copied logos or images, no fake reviews or numbers (mark placeholders), keyboard and reduced-motion support, 390 px first. Contact block must hold real address, phone, email, hours, map link and WhatsApp link supplied by the client.

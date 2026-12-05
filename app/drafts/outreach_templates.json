@@ -1,0 +1,9 @@
+{"status":"DRAFT. Machine-written, NOT native-reviewed, NOT approved. Each send needs an approve.py card. Email/web-form only; no calls/WhatsApp without his explicit card.",
+"required_in_every_message":{"en":"Sender identity + postal/business address, why you are contacted, one-line opt-out ('reply STOP and I will not write again').","ja":"Same; Japan requires prior opt-in for ads by email (see guardrails), so Japan = only contacts who published business email for inquiries, or via their inquiry form."},
+"templates":{
+"en":"Hi {first}, I saw {company} is looking for {need}. I build websites, apps and automations end to end (design, code, testing). Happy to share 2 relevant examples and a fixed quote. If this is not relevant, reply STOP and I will not write again. - Owner, {sender_address}",
+"hi":"नमस्ते {first}, मैंने देखा कि {company} को {need} चाहिए। मैं वेबसाइट, ऐप और ऑटोमेशन शुरू से अंत तक बनाता हूँ। चाहें तो 2 उदाहरण और तय कीमत भेज दूँ। अगर ज़रूरत नहीं है तो STOP लिख दें, दोबारा संदेश नहीं भेजूँगा। - शुभम, {sender_address}",
+"es":"Hola {first}, vi que {company} busca {need}. Creo sitios web, apps y automatizaciones de principio a fin. Puedo enviar 2 ejemplos y un presupuesto fijo. Si no le interesa, responda STOP y no volveré a escribir. - Owner, {sender_address}",
+"de":"Hallo {first}, ich habe gesehen, dass {company} {need} sucht. Ich entwickle Websites, Apps und Automatisierungen komplett. Gern sende ich 2 Beispiele und ein Festpreisangebot. Falls kein Interesse besteht, antworten Sie STOP, dann schreibe ich nicht mehr. - Owner, {sender_address}",
+"ja":"{first}様 {company}様が{need}を探していると拝見しました。ウェブサイト、アプリ、自動化を一括で制作しています。事例2件と固定見積もりをお送りできます。不要でしたらSTOPとご返信ください。今後ご連絡しません。 - Owner, {sender_address}"},
+"translation_path":"Draft in target language by the LLM provider router, then flag needs_native_review=true. Never auto-send a machine translation to a market (esp. ja/de) without his OK; offer a paid native review for first 5 per language."}

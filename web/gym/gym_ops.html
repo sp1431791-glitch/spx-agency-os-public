@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gym Fix Ops</title>
+<style>
+:root {
+  --bg: #000000;
+  --surface: #111111;
+  --border: #333333;
+  --text: #C0C0C0;
+  --text-dim: #777777;
+  --highlight: #444444;
+  --active: #555555;
+  --danger: #8B0000;
+  --success: #2E4A2E;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  font-size: 16px;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+.container {
+  width: 100%;
+  max-width: 390px;
+  padding: 16px;
+}
+header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+h1 { font-size: 1.25rem; font-weight: 600; letter-spacing: 0.05em; }
+nav[role="tablist"] {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+nav button {
+  flex: 1;
+  background: var(--surface);
+  color: var(--text-dim);
+  border: none;
+  padding: 10px 0;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+nav button[aria-selected="true"] {
+  background: var(--highlight);
+  color: var(--text);
+}
+nav button:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
+.section { display: none; }
+.section[aria-hidden="false"] { display: block; animation: fade 0.2s ease; }
+@keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.card h3 { font-size: 1rem; font-weight: 500; margin-bottom: 4px; }
+.card p { font-size: 0.875rem; color: var(--text-dim); }
+button.action {
+  background: var(--highlight);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: background 0.2s;
+}
+button.action:hover { background: var(--active); }
+button.action.primary { background: var(--text); color: var(--bg); }
+button.action.primary:hover { background: #999; }
+button.action.danger { background: var(--danger); color: #eee; }
+button.action.success { background: var(--success); color: #eee; }
+.form-group { margin-bottom: 12px; }
+label { display: block; font-size: 0.875rem; margin-bottom: 4px; color: var(--text-dim); }
+input, select {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 10px;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+input:focus, select:focus { outline: 2px solid var(--highlight); border-color: var(--text-dim); }
+.warning {
+  background: #220000;
+  border: 1px solid var(--danger);
+  color: #ff6b6b;
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+  font-size: 0.875rem;
+  display: none;
+}
+.warning.visible { display: block; }
+.badge {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-left: 6px;
+}
+.badge.pending { background: #444; color: #aaa; }
+.badge.paid { background: var(--success); color: #ccc; }
+.badge.absent { background: var(--danger); color: #ccc; }
+.badge.present { background: var(--success); color: #ccc; }
+.empty { color: var(--text-dim); font-style: italic; padding: 20px 0; text-align: center; }
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>GYM FIX OPS</h1>
+    <span style="font-size:0.75rem; color:var(--text-dim);">SYS v1.0</span>
+  </header>
+
+  <nav role="tablist" aria-label="Main Navigation">
+    <button role="tab" aria-selected="true" aria-controls="panel-attendance" id="tab-attendance">Attendance</button>
+    <button role="tab" aria-selected="false" aria-controls="panel-classes" id="tab-classes">Classes</button>
+    <button role="tab" aria-selected="false" aria-controls="panel-payments" id="tab-payments">Payments</button>
+  </nav>
+
+  <section id="panel-attendance" role="tabpanel" aria-labelledby="tab-attendance" class="section" aria-hidden="false">
+    <div id="attendance-list"></div>
+  </section>
+
+  <section id="panel-classes" role="tabpanel" aria-labelledby="tab-classes" class="section" aria-hidden="true">
+    <form id="class-form">
+      <div class="warning" id="conflict-msg" role="alert"></div>
+      <div class="form-group">
+        <label for="class-name">Class Name</label>
+        <input type="text" id="class-name" required placeholder="e.g. Spin">
+      </div>
+      <div class="form-group">
+        <label for="class-time">Time Slot</label>
+        <input type="text" id="class-time" required placeholder="18:00-19:00">
+      </div>
+      <div class="form-group">
+        <label for="class-instructor">Instructor</label>
+        <input type="text" id="class-instructor" required placeholder="e.g. Instructor A">
+      </div>
+      <div class="form-group">
+        <label for="class-room">Room</label>
+        <input type="text" id="class-room" required placeholder="e.g. Room 1">
+      </div>
+      <button type="submit" class="action primary" style="width:100%">Schedule Class</button>
+    </form>
+    <div style="margin-top:20px; border-top:1px solid var(--border); padding-top:16px;">
+      <h2 style="font-size:1rem; margin-bottom:12px; color:var(--text-dim);">Scheduled</h2>
+      <div id="classes-list"></div>
+    </div>
+  </section>
+
+  <section id="panel-payments" role="tabpanel" aria-labelledby="tab-payments" class="section" aria-hidden="true">
+    <div id="payments-list"></div>
+  </section>
+</div>
+
+<script>
+// Mock window.SPX (simulates spxdb.js injection)
+window.SPX = {
+  members: [
+    { id: 101, name: "Member 101" },
+    { id: 102, name: "Member 102" },
+    { id: 103, name: "Member 103" }
+  ],
+  classes: [
+    { id: 1, name: "Spin", time: "18:00-19:00", instructor: "Instructor A", room: "Room 1" },
+    { id: 2, name: "Yoga", time: "18:00-19:00", instructor: "Instructor B", room: "Room 2" }
+  ],
+  payments: [
+    { id: 1, member_id: 101, status: "pending" },
+    { id: 2, member_id: 102, status: "pending" },
+    { id: 3, member_id: 103, status: "paid" }
+  ],
+  attendance: { 101: "present", 102: "absent", 103: "present" }
+};
+
+// Utility
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => document.querySelectorAll(sel);
+
+// Tabs
+$$('nav button').forEach(tab => {
+  tab.addEventListener('click', () => {
+    $$('[role="tab"]').forEach(t => {
+      t.setAttribute('aria-selected', 'false');
+      t.setAttribute('tabindex', '-1');
+    });
+    $$('[role="tabpanel"]').forEach(p => p.setAttribute('aria-hidden', 'true'));
+    tab.setAttribute('aria-selected', 'true');
+    tab.setAttribute('tabindex', '0');
+    const panel = $(`[aria-labelledby="${tab.id}"]`);
+    panel.setAttribute('aria-hidden', 'false');
+  });
+});
+
+// Attendance
+function renderAttendance() {
+  const list = $('#attendance-list');
+  list.innerHTML = '';
+  window.SPX.members.forEach(m => {
+    const status = window.SPX.attendance[m.id] || 'absent';
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div>
+        <h3>${m.name}</h3>
+        <p>ID: ${m.id}</p>
+      </div>
+      <button class="action ${status === 'present' ? 'success' : 'danger'}" data-id="${m.id}">
+        ${status.toUpperCase()}
+      </button>
+    `;
+    list.appendChild(card);
+  });
+  list.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = parseInt(btn.dataset.id);
+      const current = window.SPX.attendance[id];
+      window.SPX.attendance[id] = current === 'present' ? 'absent' : 'present';
+      renderAttendance();
+    });
+  });
+}
+
+// Classes & Conflict Check
+function timeOverlap(t1, t2) {
+  const [s1, e1] = t1.split('-').map(t => {
+    const [h, m] = t.trim().split(':');
+    return parseInt(h) * 60 + parseInt(m);
+  });
+  const [s2, e2] = t2.split('-').map(t => {
+    const [h, m] = t.trim().split(':');
+    return parseInt(h) * 60 + parseInt(m);
+  });
+  return s1 < e2 && s2 < e1;
+}
+
+function checkConflict(newClass) {
+  return window.SPX.classes.some(c => 
+    c.instructor === newClass.instructor && timeOverlap(c.time, newClass.time)
+  );
+}
+
+function renderClasses() {
+  const list = $('#classes-list');
+  list.innerHTML = '';
+  if (window.SPX.classes.length === 0) {
+    list.innerHTML = '<div class="empty">No classes scheduled.</div>';
+    return;
+  }
+  window.SPX.classes.forEach(c => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div>
+        <h3>${c.name}</h3>
+        <p>${c.time} | ${c.instructor} | ${c.room}</p>
+      </div>
+    `;
+    list.appendChild(card);
+  });
+}
+
+$('#class-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#class-name').value.trim();
+  const time = $('#class-time').value.trim();
+  const instructor = $('#class-instructor').value.trim();
+  const room = $('#class-room').value.trim();
+  const warn = $('#conflict-msg');
+
+  if (!name || !time || !instructor || !room) {
+    warn.textContent = "All fields required.";
+    warn.classList.add('visible');
+    return;
+  }
+
+  const conflict = checkConflict({ time, instructor });
+  if (conflict) {
+    warn.textContent = `Conflict: ${instructor} already booked during ${time}.`;
+    warn.classList.add('visible');
+    return;
+  }
+
+  window.SPX.classes.push({
+    id: Date.now(),
+    name, time, instructor, room
+  });
+  warn.classList.remove('visible');
+  e.target.reset();
+  renderClasses();
+});
+
+// Payments
+function renderPayments() {
+  const list = $('#payments-list');
+  list.innerHTML = '';
+  window.SPX.payments.forEach(p => {
+    const member = window.SPX.members.find(m => m.id === p.member_id) || { name: `Member ${p.member_id}` };
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div>
+        <h3>Invoice #${p.id} <span class="badge ${p.status}">${p.status}</span></h3>
+        <p>${member.name} | Amount: —</p>
+      </div>
+      ${p.status === 'pending' ? 
+        `<button class="action success" data-id="${p.id}">Mark Paid</button>` : 
+        `<button class="action" disabled>Complete</button>`
+      }
+    `;
+    list.appendChild(card);
+  });
+  list.querySelectorAll('button:not([disabled])').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = parseInt(btn.dataset.id);
+      const payment = window.SPX.payments.find(p => p.id === id);
+      if (payment) {
+        payment.status = 'paid';
+        renderPayments();
+      }
+    });
+  });
+}
+
+// Init
+renderAttendance();
+renderClasses();
+renderPayments();
+</script>
+</body>
+</html>

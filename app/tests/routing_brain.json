@@ -1,0 +1,13 @@
+[
+["Plan a paid ads test with three creatives and an audience","ads-planner"],
+["Design a signup form and funnel to capture new enquiries","lead-capture"],
+["Draft the onboarding welcome and intake questions for a new client","onboarding-agent"],
+["Write a proposal with scope and deliverables for a cafe website","proposal-writer"],
+["Answer this customer support question about the delivery time","support-agent"],
+["Triage this ticket and set its priority and queue","ticket-router"],
+["Turn the finished task notes into a playbook entry for the wiki","knowledge-keeper"],
+["Prepare the monthly billing renewal line for the retainer client","billing-agent"],
+["Generate an invoice pdf and bill for the website job","invoice-agent"],
+["Draft a payment reminder for the overdue unpaid invoice","reminder-agent"],
+["Reconcile these bank statement entries against open invoices","payment-matcher"]
+]

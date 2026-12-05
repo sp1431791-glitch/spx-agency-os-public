@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Role scorecard</title>
+<style>
+:root{--bg:#000;--card:#0b0c0e;--ln:#23262b;--tx:#e9e9ea;--mu:#8b9097}
+*{box-sizing:border-box}body{margin:0;background:#000;color:var(--tx);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:16px;max-width:760px;margin:auto}
+h1{font-size:20px;margin:4px 0}p.s{color:var(--mu);margin:0 0 14px;font-size:13px}
+.r{display:grid;grid-template-columns:1fr auto;gap:2px 12px;background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:12px;margin-bottom:8px}
+.n{font-weight:600}.m{color:var(--mu);font-size:13px}.f{align-self:center;border:1px solid #2c3036;border-radius:999px;padding:2px 10px;font-size:12px;color:#c9ccd1}
+.f.WATCH{border-color:#7a5a12;color:#f0c46a}.f.REVIEW{border-color:#7a2230;color:#ff9aa8}
+.bar{grid-column:1/3;height:4px;background:#16181b;border-radius:2px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:#8b9097}
+.k{display:flex;gap:8px;margin-bottom:14px}.k div{flex:1;background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:10px}.k b{display:block;font-size:20px}
+</style></head><body><h1>Role scorecard</h1><p class="s" id="rule">Loading...</p>
+<div class="k"><div><b id="a">-</b><span class="m">roles</span></div><div><b id="w">-</b><span class="m">watch</span></div><div><b id="v">-</b><span class="m">review</span></div></div>
+<div id="l"></div>
+<script>
+fetch('scorecard.json?'+Date.now()).then(r=>r.json()).then(d=>{
+ document.getElementById('rule').textContent=d.rule+' Updated '+d.generated+'.';
+ const R=d.roles;document.getElementById('a').textContent=R.length;
+ document.getElementById('w').textContent=R.filter(x=>x.flag=='WATCH').length;document.getElementById('v').textContent=R.filter(x=>x.flag=='REVIEW').length;
+ document.getElementById('l').innerHTML=R.map(x=>{const g=x.runs?Math.round(100*(x.runs-x.bad)/x.runs):0;
+  return '<div class="r"><div><div class="n">'+x.name+'</div><div class="m">'+x.dept+' | '+x.runs+' runs, '+x.bad+' bad, '+x.soft+' retried or escalated, streak '+x.streak+' | principles checked '+(x.p_checked||0)+', flagged '+(x.p_flagged||0)+'</div></div><span class="f '+x.flag+'">'+x.flag+'</span><div class="bar"><i style="width:'+g+'%"></i></div></div>'}).join('')
+}).catch(e=>{document.getElementById('rule').textContent='Could not load scorecard.json'});
+</script><script src="nav.js" defer></script></body></html>

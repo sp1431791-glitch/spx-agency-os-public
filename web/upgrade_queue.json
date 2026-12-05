@@ -1,0 +1,645 @@
+{
+ "queue": [
+  {
+   "id": 1,
+   "kind": "theme",
+   "title": "add theme graphite",
+   "params": {
+    "name": "graphite",
+    "a": "#64748b",
+    "b": "#94a3b8",
+    "bg": "#0f1115",
+    "light": false
+   },
+   "status": "kept",
+   "finished": "2026-11-30 18:52:27"
+  },
+  {
+   "id": 2,
+   "kind": "theme",
+   "title": "add theme lavender",
+   "params": {
+    "name": "lavender",
+    "a": "#7c3aed",
+    "b": "#c026d3",
+    "bg": "#f6f2fc",
+    "light": true
+   },
+   "status": "kept",
+   "finished": "2026-11-30 18:52:28"
+  },
+  {
+   "id": 6,
+   "kind": "rollback-test",
+   "title": "TEST ONLY: deliberately broken change to prove rollback works",
+   "params": {},
+   "status": "rolled back",
+   "finished": "2026-11-30 18:52:28"
+  },
+  {
+   "id": 3,
+   "kind": "theme",
+   "title": "add theme crimson",
+   "params": {
+    "name": "crimson",
+    "a": "#dc2626",
+    "b": "#f97316",
+    "bg": "#140a0a",
+    "light": false
+   },
+   "status": "kept",
+   "finished": "2026-11-30 18:52:55"
+  },
+  {
+   "id": 4,
+   "kind": "theme",
+   "title": "add theme sand",
+   "params": {
+    "name": "sand",
+    "a": "#b45309",
+    "b": "#d97706",
+    "bg": "#fbf7ee",
+    "light": true
+   },
+   "status": "kept",
+   "finished": "2026-11-30 18:52:56"
+  },
+  {
+   "id": 5,
+   "kind": "theme",
+   "title": "add theme teal-dark",
+   "params": {
+    "name": "teal-dark",
+    "a": "#0d9488",
+    "b": "#2dd4bf",
+    "bg": "#061312",
+    "light": false
+   },
+   "status": "kept",
+   "finished": "2026-11-30 18:52:57"
+  },
+  {
+   "id": 7,
+   "kind": "lint",
+   "title": "layout lint of the agency's own pages at 390px",
+   "params": {},
+   "status": "kept",
+   "finished": "2026-11-30 18:53:10"
+  },
+  {
+   "id": 8,
+   "kind": "study",
+   "title": "design study (facts only) of a public docs page",
+   "params": {
+    "url": "https://docs.python.org/3/"
+   },
+   "status": "kept",
+   "finished": "2026-11-30 18:53:11"
+  },
+  {
+   "id": 9,
+   "kind": "study",
+   "title": "design study (facts only) of a public news page",
+   "params": {
+    "url": "https://news.ycombinator.com/"
+   },
+   "status": "rolled back",
+   "finished": "2026-11-30 18:53:11"
+  },
+  {
+   "id": 10,
+   "kind": "theme",
+   "title": "add theme ember",
+   "params": {
+    "name": "ember",
+    "a": "#ea580c",
+    "b": "#facc15",
+    "bg": "#120c07",
+    "light": false
+   },
+   "status": "kept",
+   "finished": "2026-11-30 18:55:40"
+  },
+  {
+   "id": 11,
+   "kind": "theme",
+   "title": "add theme iris",
+   "params": {
+    "name": "iris",
+    "a": "#6366f1",
+    "b": "#22d3ee",
+    "bg": "#0a0b18",
+    "light": false
+   },
+   "status": "kept",
+   "finished": "2026-11-30 19:05:41"
+  },
+  {
+   "id": 12,
+   "kind": "skills",
+   "title": "audit+ingest 8 skill repos",
+   "params": {
+    "repos": [
+     "VoltAgent/awesome-openclaw-skills",
+     "VoltAgent/awesome-agent-skills",
+     "agentskills/agentskills",
+     "alibaba/zvec",
+     "patch-gg/pixelfx",
+     "heilcheng/awesome-agent-skills",
+     "UnderleveledBuilder/awesome-short-drama-skills",
+     "iart-ai/motion-skills"
+    ]
+   },
+   "status": "kept",
+   "finished": "2026-11-30 19:08:40"
+  },
+  {
+   "id": 13,
+   "kind": "theme",
+   "title": "add theme moss",
+   "params": {
+    "name": "moss",
+    "a": "#4d7c0f",
+    "b": "#a3e635",
+    "bg": "#f4f8ee",
+    "light": true
+   },
+   "status": "kept",
+   "finished": "2026-11-30 19:08:45"
+  },
+  {
+   "id": 14,
+   "kind": "theme",
+   "title": "add theme berry",
+   "params": {
+    "name": "berry",
+    "a": "#be185d",
+    "b": "#7c3aed",
+    "bg": "#fbf1f7",
+    "light": true
+   },
+   "status": "kept",
+   "finished": "2026-11-30 19:18:47"
+  },
+  {
+   "id": 15,
+   "kind": "map",
+   "title": "refresh India city map data (OSM)",
+   "params": {},
+   "status": "rolled back",
+   "finished": "2026-11-30 19:28:50"
+  },
+  {
+   "id": 16,
+   "kind": "theme",
+   "title": "add theme steel",
+   "params": {
+    "name": "steel",
+    "a": "#475569",
+    "b": "#38bdf8",
+    "bg": "#0b1118",
+    "light": false
+   },
+   "status": "kept",
+   "finished": "2026-11-30 19:48:26"
+  },
+  {
+   "id": 17,
+   "kind": "theme",
+   "title": "add theme peach",
+   "params": {
+    "name": "peach",
+    "a": "#fb7185",
+    "b": "#fdba74",
+    "bg": "#fff5f2",
+    "light": true
+   },
+   "status": "kept",
+   "finished": "2026-11-30 19:58:28"
+  },
+  {
+   "id": 18,
+   "kind": "theme",
+   "title": "add theme jade",
+   "params": {
+    "name": "jade",
+    "a": "#047857",
+    "b": "#34d399",
+    "bg": "#06120d",
+    "light": false
+   },
+   "status": "kept",
+   "finished": "2026-11-30 20:06:06"
+  },
+  {
+   "id": 19,
+   "kind": "theme",
+   "title": "add theme cobalt",
+   "params": {
+    "name": "cobalt",
+    "a": "#1d4ed8",
+    "b": "#60a5fa",
+    "bg": "#f2f6ff",
+    "light": true
+   },
+   "status": "kept",
+   "finished": "2026-11-30 20:16:08"
+  },
+  {
+   "id": 20,
+   "kind": "theme",
+   "title": "add theme plum",
+   "params": {
+    "name": "plum",
+    "a": "#86198f",
+    "b": "#e879f9",
+    "bg": "#150816",
+    "light": false
+   },
+   "status": "kept",
+   "finished": "2026-11-30 20:52:37"
+  },
+  {
+   "id": 21,
+   "kind": "theme",
+   "title": "add theme amber",
+   "params": {
+    "name": "amber",
+    "a": "#b45309",
+    "b": "#fbbf24",
+    "bg": "#fdf8ec",
+    "light": true
+   },
+   "status": "kept",
+   "finished": "2026-11-30 21:02:58"
+  },
+  {
+   "id": 22,
+   "kind": "lint",
+   "title": "layout lint of own pages at 390px",
+   "params": {},
+   "status": "kept",
+   "finished": "2026-12-01 01:02:18"
+  },
+  {
+   "id": 23,
+   "kind": "map",
+   "title": "refresh India city map data (OSM)",
+   "params": {},
+   "status": "kept",
+   "finished": "2026-12-01 01:29:13"
+  },
+  {
+   "id": 24,
+   "kind": "lint",
+   "title": "layout lint of own pages at 390px",
+   "params": {},
+   "status": "running"
+  },
+  {
+   "id": 25,
+   "kind": "lint",
+   "title": "layout lint of own pages at 390px",
+   "params": {},
+   "status": "running"
+  },
+  {
+   "id": 26,
+   "kind": "lint",
+   "title": "layout lint of own pages at 390px",
+   "params": {},
+   "status": "kept",
+   "finished": "2026-12-01 07:28:16"
+  },
+  {
+   "id": 27,
+   "kind": "map",
+   "title": "refresh India city map data (OSM)",
+   "params": {},
+   "status": "kept",
+   "finished": "2026-12-01 07:37:32"
+  },
+  {
+   "id": 28,
+   "kind": "lint",
+   "title": "layout lint of own pages at 390px",
+   "params": {},
+   "status": "kept",
+   "finished": "2026-12-01 13:30:01"
+  },
+  {
+   "id": 29,
+   "kind": "map",
+   "title": "refresh India city map data (OSM)",
+   "params": {},
+   "status": "kept",
+   "finished": "2026-12-01 13:39:17"
+  },
+  {
+   "id": 30,
+   "kind": "lint",
+   "title": "layout lint of own pages at 390px",
+   "params": {},
+   "status": "kept",
+   "finished": "2026-12-01 19:33:14"
+  },
+  {
+   "id": 31,
+   "kind": "map",
+   "title": "refresh India city map data (OSM)",
+   "params": {},
+   "status": "kept",
+   "finished": "2026-12-01 19:43:02"
+  },
+  {
+   "id": 32,
+   "kind": "lint",
+   "title": "layout lint of own pages at 390px",
+   "params": {},
+   "status": "rolled back",
+   "finished": "2026-12-02 01:37:16"
+  },
+  {
+   "id": 33,
+   "kind": "map",
+   "title": "refresh India city map data (OSM)",
+   "params": {},
+   "status": "kept",
+   "finished": "2026-12-02 01:46:41"
+  },
+  {
+   "id": 34,
+   "kind": "lint",
+   "title": "layout lint of own pages at 390px",
+   "params": {},
+   "status": "running"
+  },
+  {
+   "id": 35,
+   "kind": "lint",
+   "title": "layout lint of own pages at 390px",
+   "params": {},
+   "status": "rolled back",
+   "finished": "2026-12-02 07:46:58"
+  },
+  {
+   "id": 36,
+   "kind": "map",
+   "title": "refresh India city map data (OSM)",
+   "params": {},
+   "status": "kept",
+   "finished": "2026-12-02 07:51:51"
+  },
+  {
+   "id": 37,
+   "kind": "lint",
+   "title": "layout lint of own pages at 390px",
+   "params": {},
+   "status": "running"
+  },
+  {
+   "id": 38,
+   "kind": "lint",
+   "title": "layout lint of own pages at 390px",
+   "params": {},
+   "status": "running"
+  },
+  {
+   "id": 39,
+   "kind": "map",
+   "title": "refresh India city map data (OSM)",
+   "params": {},
+   "status": "kept",
+   "finished": "2026-12-02 13:58:54"
+  },
+  {
+   "id": 40,
+   "kind": "lint",
+   "title": "layout lint of own pages at 390px",
+   "params": {},
+   "status": "running"
+  },
+  {
+   "id": 41,
+   "kind": "lint",
+   "title": "layout lint of own pages at 390px",
+   "params": {},
+   "status": "running"
+  },
+  {
+   "id": 42,
+   "kind": "lint",
+   "title": "layout lint of own pages at 390px",
+   "params": {},
+   "status": "rolled back",
+   "finished": "2026-12-02 14:16:52"
+  },
+  {
+   "id": 43,
+   "kind": "map",
+   "title": "refresh India city map data (OSM)",
+   "params": {},
+   "status": "kept",
+   "finished": "2026-12-02 20:02:42"
+  },
+  {
+   "id": 44,
+   "kind": "lint",
+   "title": "layout lint of own pages at 390px",
+   "params": {},
+   "status": "running"
+  },
+  {
+   "id": 45,
+   "kind": "lint",
+   "title": "layout lint of own pages at 390px",
+   "params": {},
+   "status": "rolled back",
+   "finished": "2026-12-02 20:24:57"
+  },
+  {
+   "id": 46,
+   "kind": "map",
+   "title": "refresh India city map data (OSM)",
+   "params": {},
+   "status": "kept",
+   "finished": "2026-12-03 02:04:38"
+  },
+  {
+   "id": 47,
+   "kind": "lint",
+   "title": "layout lint of own pages at 390px",
+   "params": {},
+   "status": "running"
+  },
+  {
+   "id": 48,
+   "kind": "lint",
+   "title": "layout lint of own pages at 390px",
+   "params": {},
+   "status": "rolled back",
+   "finished": "2026-12-03 02:32:34"
+  },
+  {
+   "id": 49,
+   "kind": "map",
+   "title": "refresh India city map data (OSM)",
+   "params": {},
+   "status": "kept",
+   "finished": "2026-12-03 08:06:22"
+  },
+  {
+   "id": 50,
+   "kind": "lint",
+   "title": "layout lint of own pages at 390px",
+   "params": {},
+   "status": "running"
+  },
+  {
+   "id": 51,
+   "kind": "lint",
+   "title": "layout lint of own pages at 390px",
+   "params": {},
+   "status": "running"
+  },
+  {
+   "id": 52,
+   "kind": "lint",
+   "title": "layout lint of own pages at 390px",
+   "params": {},
+   "status": "rolled back",
+   "finished": "2026-12-03 08:45:25"
+  },
+  {
+   "id": 53,
+   "kind": "map",
+   "title": "refresh India city map data (OSM)",
+   "params": {},
+   "status": "kept",
+   "finished": "2026-12-03 14:08:45"
+  },
+  {
+   "id": 54,
+   "kind": "lint",
+   "title": "layout lint of own pages at 390px",
+   "params": {},
+   "status": "running"
+  },
+  {
+   "id": 55,
+   "kind": "lint",
+   "title": "layout lint of own pages at 390px",
+   "params": {},
+   "status": "running"
+  },
+  {
+   "id": 56,
+   "kind": "lint",
+   "title": "layout lint of own pages at 390px",
+   "params": {},
+   "status": "running"
+  },
+  {
+   "id": 57,
+   "kind": "lint",
+   "title": "layout lint of own pages at 390px",
+   "params": {},
+   "status": "running"
+  },
+  {
+   "id": 58,
+   "kind": "lint",
+   "title": "layout lint of own pages at 390px",
+   "params": {},
+   "status": "kept",
+   "finished": "2026-12-03 15:11:05"
+  },
+  {
+   "id": 59,
+   "kind": "map",
+   "title": "refresh India city map data (OSM)",
+   "params": {},
+   "status": "kept",
+   "finished": "2026-12-03 20:10:39"
+  },
+  {
+   "id": 60,
+   "kind": "lint",
+   "title": "layout lint of own pages at 390px",
+   "params": {},
+   "status": "rolled back",
+   "finished": "2026-12-03 21:22:49"
+  },
+  {
+   "id": 61,
+   "kind": "map",
+   "title": "refresh India city map data (OSM)",
+   "params": {},
+   "status": "kept",
+   "finished": "2026-12-04 02:12:37"
+  },
+  {
+   "id": 62,
+   "kind": "lint",
+   "title": "layout lint of own pages at 390px",
+   "params": {},
+   "status": "rolled back",
+   "finished": "2026-12-04 03:29:15"
+  },
+  {
+   "id": 63,
+   "kind": "map",
+   "title": "refresh India city map data (OSM)",
+   "params": {},
+   "status": "kept",
+   "finished": "2026-12-04 08:15:04"
+  },
+  {
+   "id": 64,
+   "kind": "lint",
+   "title": "layout lint of own pages at 390px",
+   "params": {},
+   "status": "running"
+  },
+  {
+   "id": 65,
+   "kind": "lint",
+   "title": "layout lint of own pages at 390px",
+   "params": {},
+   "status": "rolled back",
+   "finished": "2026-12-04 09:36:40"
+  },
+  {
+   "id": 66,
+   "kind": "map",
+   "title": "refresh India city map data (OSM)",
+   "params": {},
+   "status": "kept",
+   "finished": "2026-12-04 14:20:28"
+  },
+  {
+   "id": 67,
+   "kind": "lint",
+   "title": "layout lint of own pages at 390px",
+   "params": {},
+   "status": "rolled back",
+   "finished": "2026-12-04 15:39:17"
+  },
+  {
+   "id": 68,
+   "kind": "map",
+   "title": "refresh India city map data (OSM)",
+   "params": {},
+   "status": "kept",
+   "finished": "2026-12-04 20:24:18"
+  },
+  {
+   "id": 69,
+   "kind": "lint",
+   "title": "layout lint of own pages at 390px",
+   "params": {},
+   "status": "rolled back",
+   "finished": "2026-12-04 21:41:15"
+  }
+ ]
+}
