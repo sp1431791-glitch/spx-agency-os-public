@@ -182,7 +182,7 @@ async function build(){
       const rb = new THREE.Box3().setFromObject(rug); const rs = rb.getSize(new THREE.Vector3());
       rug.scale.set(zw*0.82/(rs.x||1), 1, zd*0.78/(rs.z||1));
       rug.position.set(cx, 0.02, cz);
-      rug.traverse(o => { if(o.isMesh){ o.material = o.material.clone(); o.material.color.lerp(new THREE.Color(col), 0.45); }});
+      rug.traverse(o => { if(o.isMesh){ o.material = new THREE.MeshStandardMaterial({color:col, roughness:.9}); }});
       scene.add(rug);
     } else {
       const rug = new THREE.Mesh(new THREE.PlaneGeometry(zw*0.82, zd*0.78), new THREE.MeshStandardMaterial({color:col, roughness:.9}));
