@@ -1,0 +1,444 @@
+{
+ "note": "Status is only CONNECTED when a real read call succeeded at 'last verified'. Everything else says why. Permission levels are stored settings: READ ONLY / READ+DRAFT / LIMITED ACTIONS / APPROVAL REQUIRED. Code does not enforce them per role yet.",
+ "generated": "2026-12-01 10:30",
+ "states": [
+  "NOT CONNECTED",
+  "CONNECTING",
+  "CONNECTED",
+  "EXPIRED",
+  "ERROR",
+  "RECONNECT REQUIRED",
+  "PERMISSION LIMITED",
+  "DISABLED",
+  "SIMULATED",
+  "UNKNOWN"
+ ],
+ "connect_help": "Connect: Google, GitHub, Notion, Slack, Linear, Outlook use official platform sign-in links (ask the assistant). Social apps go through Activepieces: sign in on the provider's page inside Activepieces. No token is typed here or in chat.",
+ "google_reconnect": "https://app.instinct.com/session/connect/google-workspace?r=request_JVTFZMAQ4MVIUV3PQ4R4WQJ6CX6B4CQP&src=imessage",
+ "providers": [
+  {
+   "id": "gmail",
+   "name": "Gmail",
+   "category": "Google",
+   "auth": "Official Google sign-in (Instinct platform OAuth)",
+   "status": "CONNECTED",
+   "account": "s…(account hidden)",
+   "detail": "Real test: listed Gmail labels, 14 returned.",
+   "owner_setup": "",
+   "actions": "read, search, draft (send only with approval card)",
+   "permission": "READ+DRAFT",
+   "last_verified": "2026-12-01 10:05",
+   "agents": []
+  },
+  {
+   "id": "calendar",
+   "name": "Google Calendar",
+   "category": "Google",
+   "auth": "Official Google sign-in (same Google connect)",
+   "status": "CONNECTED",
+   "account": "same Google account (read-only grant)",
+   "detail": "Real test: listed calendars, 2 returned. The platform grant is read-only, so creating events is not possible.",
+   "owner_setup": "",
+   "actions": "read events (create needs a write grant)",
+   "permission": "READ ONLY",
+   "last_verified": "2026-12-01 10:20",
+   "agents": []
+  },
+  {
+   "id": "drive",
+   "name": "Google Drive",
+   "category": "Google",
+   "auth": "Official Google sign-in (platform) or Activepieces Drive piece",
+   "status": "NOT CONNECTED",
+   "account": "",
+   "detail": "Platform says Drive is not connected.",
+   "owner_setup": "Same Google reconnect as Calendar",
+   "actions": "",
+   "permission": "READ ONLY",
+   "last_verified": "2026-12-01 10:20",
+   "agents": []
+  },
+  {
+   "id": "sheets",
+   "name": "Google Sheets",
+   "category": "Google",
+   "auth": "Official Google sign-in",
+   "status": "NOT CONNECTED",
+   "account": "",
+   "detail": "Platform says not connected.",
+   "owner_setup": "Same Google reconnect",
+   "actions": "",
+   "permission": "READ ONLY",
+   "last_verified": "2026-12-01 10:20",
+   "agents": []
+  },
+  {
+   "id": "docs",
+   "name": "Google Docs",
+   "category": "Google",
+   "auth": "Official Google sign-in",
+   "status": "NOT CONNECTED",
+   "account": "",
+   "detail": "Not connected.",
+   "owner_setup": "Same Google reconnect",
+   "actions": "",
+   "permission": "READ ONLY",
+   "last_verified": "2026-12-01 10:20",
+   "agents": []
+  },
+  {
+   "id": "github",
+   "name": "GitHub",
+   "category": "Dev",
+   "auth": "Official GitHub sign-in (Instinct platform OAuth)",
+   "status": "CONNECTED",
+   "account": "(account hidden)",
+   "detail": "Real test: listed repos, 3 returned (read). I will not push to GitHub until you say so.",
+   "owner_setup": "",
+   "actions": "read repos, issues; write only on your go-ahead",
+   "permission": "READ ONLY",
+   "last_verified": "2026-12-01 10:05",
+   "agents": []
+  },
+  {
+   "id": "telegram",
+   "name": "Telegram bot @spx_lko_agency_bot",
+   "category": "Messaging",
+   "auth": "Bot token (vault, server-side only)",
+   "status": "CONNECTED",
+   "account": "owner chat only",
+   "detail": "Verified live by getMe earlier today and the bot answers. Token was pasted in chat once, rotation pending.",
+   "owner_setup": "Revoke old token in BotFather, save new one by vault link",
+   "actions": "dashboard, tasks, approval cards, voice",
+   "permission": "APPROVAL REQUIRED",
+   "last_verified": "2026-12-01 10:02 (guide messages accepted by Telegram)",
+   "agents": []
+  },
+  {
+   "id": "instagram",
+   "name": "Instagram",
+   "category": "Social",
+   "auth": "OAuth via Activepieces (Meta page)",
+   "status": "NOT CONNECTED",
+   "account": "",
+   "detail": "Activepieces \"Instagram for Business\" piece: 27 actions incl. upload photo and reel, OAuth 2.0, but its actions ask for a Facebook Page, so a Creator/Business account linked to a Page is required.",
+   "owner_setup": "Professional Instagram + Facebook Page linked; then Connect inside Activepieces.",
+   "actions": "account info, insights, upload photo/reel (approval only)",
+   "permission": "APPROVAL REQUIRED",
+   "last_verified": "",
+   "agents": []
+  },
+  {
+   "id": "youtube",
+   "name": "YouTube",
+   "category": "Social",
+   "auth": "OAuth via Activepieces (his sign-in on Google page)",
+   "status": "NOT CONNECTED",
+   "account": "",
+   "detail": "Activepieces has a YouTube piece. Nothing connected: no Activepieces account detected. Google may keep uploads of new API projects private.",
+   "owner_setup": "1) Create free Activepieces account. 2) Press Connect on YouTube there and sign in on Google.",
+   "actions": "read channel/videos, upload (approval only)",
+   "permission": "APPROVAL REQUIRED",
+   "last_verified": "",
+   "agents": []
+  },
+  {
+   "id": "linkedin",
+   "name": "LinkedIn",
+   "category": "Social",
+   "auth": "OAuth via Activepieces",
+   "status": "NOT CONNECTED",
+   "account": "",
+   "detail": "Activepieces LinkedIn piece exists. Not connected.",
+   "owner_setup": "Connect inside Activepieces after sign-up.",
+   "actions": "",
+   "permission": "APPROVAL REQUIRED",
+   "last_verified": "",
+   "agents": []
+  },
+  {
+   "id": "slack",
+   "name": "Slack",
+   "category": "Messaging",
+   "auth": "Slack OAuth",
+   "status": "NOT CONNECTED",
+   "account": "",
+   "detail": "Platform has a Slack connector; not connected.",
+   "owner_setup": "Ask to get the official sign-in link",
+   "actions": "",
+   "permission": "READ ONLY",
+   "last_verified": "",
+   "agents": []
+  },
+  {
+   "id": "discord",
+   "name": "Discord",
+   "category": "Messaging",
+   "auth": "Bot token or OAuth",
+   "status": "NOT CONNECTED",
+   "account": "",
+   "detail": "Nothing built.",
+   "owner_setup": "You create a Discord application",
+   "actions": "",
+   "permission": "READ ONLY",
+   "last_verified": "",
+   "agents": []
+  },
+  {
+   "id": "notion",
+   "name": "Notion",
+   "category": "Workspace",
+   "auth": "Notion OAuth (Instinct platform)",
+   "status": "CONNECTED",
+   "account": "Owner workspace (workspace)",
+   "detail": "Real test: searched shared pages, 3 found (titles only read). Only pages he shares with the connection are visible.",
+   "owner_setup": "",
+   "actions": "search, read pages; writes only on your go-ahead",
+   "permission": "READ ONLY",
+   "last_verified": "2026-12-01 10:17",
+   "agents": []
+  },
+  {
+   "id": "linear",
+   "name": "Linear",
+   "category": "Dev",
+   "auth": "Linear OAuth (Instinct platform)",
+   "status": "NOT CONNECTED",
+   "account": "",
+   "detail": "Platform says not connected.",
+   "owner_setup": "",
+   "actions": "",
+   "permission": "READ ONLY",
+   "last_verified": "",
+   "agents": []
+  },
+  {
+   "id": "outlook",
+   "name": "Outlook",
+   "category": "Email",
+   "auth": "Microsoft OAuth (Instinct platform)",
+   "status": "NOT CONNECTED",
+   "account": "",
+   "detail": "Platform says not connected.",
+   "owner_setup": "",
+   "actions": "",
+   "permission": "READ ONLY",
+   "last_verified": "",
+   "agents": []
+  },
+  {
+   "id": "gitlab",
+   "name": "GitLab",
+   "category": "Dev",
+   "auth": "GitLab OAuth",
+   "status": "NOT CONNECTED",
+   "account": "",
+   "detail": "Nothing built, no platform connector.",
+   "owner_setup": "You create a GitLab OAuth application",
+   "actions": "",
+   "permission": "READ ONLY",
+   "last_verified": "",
+   "agents": []
+  },
+  {
+   "id": "canva",
+   "name": "Canva",
+   "category": "Design",
+   "auth": "OAuth via Activepieces (Canva piece exists)",
+   "status": "NOT CONNECTED",
+   "account": "",
+   "detail": "Activepieces has a Canva piece. Not connected.",
+   "owner_setup": "Connect inside Activepieces after sign-up.",
+   "actions": "",
+   "permission": "READ ONLY",
+   "last_verified": "",
+   "agents": []
+  },
+  {
+   "id": "activepieces",
+   "name": "Activepieces",
+   "category": "Automation",
+   "auth": "Activepieces account connections",
+   "status": "UNKNOWN",
+   "account": "",
+   "detail": "I cannot see your Activepieces account, so I will not claim anything.",
+   "owner_setup": "Tell me if you have an account; sign-in is yours",
+   "actions": "",
+   "permission": "APPROVAL REQUIRED",
+   "last_verified": "",
+   "agents": []
+  },
+  {
+   "id": "webhooks",
+   "name": "Webhooks (incoming)",
+   "category": "Automation",
+   "auth": "Secret URL",
+   "status": "NOT CONNECTED",
+   "account": "",
+   "detail": "No webhook endpoint exists on the agency server.",
+   "owner_setup": "",
+   "actions": "",
+   "permission": "READ ONLY",
+   "last_verified": "",
+   "agents": []
+  },
+  {
+   "id": "mcp",
+   "name": "MCP servers",
+   "category": "Automation",
+   "auth": "Per server",
+   "status": "NOT CONNECTED",
+   "account": "",
+   "detail": "No MCP client in the agency app.",
+   "owner_setup": "",
+   "actions": "",
+   "permission": "READ ONLY",
+   "last_verified": "",
+   "agents": []
+  },
+  {
+   "id": "whatsapp",
+   "name": "WhatsApp Business",
+   "category": "Messaging",
+   "auth": "Meta Cloud API (your Meta app)",
+   "status": "NOT CONNECTED",
+   "account": "",
+   "detail": "Nothing built.",
+   "owner_setup": "Meta app + number",
+   "actions": "",
+   "permission": "APPROVAL REQUIRED",
+   "last_verified": "",
+   "agents": []
+  },
+  {
+   "id": "facebook",
+   "name": "Facebook Pages",
+   "category": "Social",
+   "auth": "OAuth via Activepieces",
+   "status": "NOT CONNECTED",
+   "account": "",
+   "detail": "Activepieces Facebook Pages piece exists. Not connected.",
+   "owner_setup": "Facebook Page you admin; connect inside Activepieces.",
+   "actions": "page info, post (approval only)",
+   "permission": "APPROVAL REQUIRED",
+   "last_verified": "",
+   "agents": []
+  },
+  {
+   "id": "tiktok",
+   "name": "TikTok",
+   "category": "Social",
+   "auth": "TikTok official Content Posting API",
+   "status": "NOT CONNECTED",
+   "account": "",
+   "detail": "Official API exists but needs a registered TikTok developer app and an audit before public posting. NOT eligible for quick personal use. No piece checked.",
+   "owner_setup": "Developer app + TikTok audit. I recommend skipping for now.",
+   "actions": "none",
+   "permission": "APPROVAL REQUIRED",
+   "last_verified": "",
+   "agents": []
+  }
+ ],
+ "bridge": {
+  "engine": "Activepieces Cloud, Free plan ($0, no card, 1,000 credits/month per activepieces.com/pricing)",
+  "status": "NOT CONNECTED",
+  "account": "none detected (no Activepieces account or webhook secret exists)",
+  "replaceable": "Design: the agency will call one small bridge adapter (connect, status, test, run action), so Activepieces can be swapped by changing that adapter. NOT BUILT yet: no agency code calls Activepieces today.",
+  "signup": "https://cloud.activepieces.com/sign-up (he signs up himself; email or Google sign-in)",
+  "quota": {
+   "credits_per_month": 1000,
+   "used": "UNKNOWN until connected",
+   "alert_at_percent": 80
+  },
+  "next_step": "He signs up, then connects YouTube/Instagram/Facebook/LinkedIn/Canva on Activepieces' own pages. I never see his passwords. The only secret the agency needs is one webhook URL, saved by vault link."
+ },
+ "agent_access": {
+  "note": "Stored policy, NOT yet enforced by code. Default for every agent: no access to connected apps.",
+  "levels": [
+   "READ ONLY",
+   "READ+DRAFT",
+   "LIMITED ACTIONS",
+   "APPROVAL REQUIRED"
+  ],
+  "rules": [
+   "publish, send, reply, delete, change settings, purchases: ALWAYS owner approval card",
+   "no agent gets write access without it being listed here"
+  ],
+  "grants": [
+   {
+    "agent": "outreach-drafter",
+    "apps": [
+     "youtube",
+     "instagram",
+     "facebook",
+     "linkedin"
+    ],
+    "level": "READ+DRAFT"
+   },
+   {
+    "agent": "content-helper",
+    "apps": [
+     "youtube",
+     "instagram",
+     "facebook",
+     "linkedin"
+    ],
+    "level": "READ+DRAFT"
+   },
+   {
+    "agent": "growth-helper",
+    "apps": [
+     "youtube",
+     "instagram",
+     "facebook",
+     "linkedin"
+    ],
+    "level": "READ+DRAFT"
+   },
+   {
+    "agent": "ads-planner",
+    "apps": [
+     "youtube",
+     "instagram",
+     "facebook",
+     "linkedin"
+    ],
+    "level": "READ+DRAFT"
+   },
+   {
+    "agent": "video-director",
+    "apps": [
+     "youtube",
+     "instagram",
+     "facebook",
+     "linkedin"
+    ],
+    "level": "READ+DRAFT"
+   },
+   {
+    "agent": "reporter",
+    "apps": [
+     "youtube",
+     "instagram",
+     "facebook",
+     "linkedin"
+    ],
+    "level": "READ+DRAFT"
+   },
+   {
+    "agent": "knowledge-keeper",
+    "apps": [
+     "notion"
+    ],
+    "level": "READ ONLY"
+   },
+   {
+    "agent": "reminder-agent",
+    "apps": [
+     "calendar"
+    ],
+    "level": "READ ONLY"
+   }
+  ]
+ }
+}

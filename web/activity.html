@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><title>SPX Agency OS - Agent Activity</title><link rel="stylesheet" href="skin.css"></head><body>
+<h2>Agent activity</h2>
+<p>Task text, approvals and logs stay in the private build sandbox. This public server only shows aggregate status.</p>
+<div id="wrap">Loading...</div>
+<script>
+fetch('status.json?x='+Date.now()).then(r=>r.json()).then(d=>{
+ let c=d.counts||{};
+ document.getElementById('wrap').innerHTML='<p>Last sync: '+d.generated_at+'</p><p>Tasks: '+c.tasks_total+' (doing '+c.doing+', in review '+c.review+', done '+c.done+')</p>';
+}).catch(()=>{document.getElementById('wrap').textContent='No live status data on the public server.';});
+</script></body></html>

@@ -1,0 +1,35 @@
+{
+ "generated_at": "2026-12-06 05:53:42 IST",
+ "scope": "aggregate only; task text, approvals and logs stay private",
+ "counts": {
+  "tasks_total": 30,
+  "todo": 0,
+  "doing": 2,
+  "review": 26,
+  "done": 0,
+  "roles": 22
+ },
+ "roles_by_state": {
+  "active": 2,
+  "review": 20,
+  "idle": 0
+ },
+ "kanban": {
+  "todo": 0,
+  "doing": 2,
+  "review": 26,
+  "done": 0
+ },
+ "agents": [
+  {
+   "name": "Telegram bridge",
+   "role": "Command intake",
+   "state": "online"
+  },
+  {
+   "name": "Hermes (Oregon)",
+   "role": "CEO brain service",
+   "state": "online"
+  }
+ ]
+}
