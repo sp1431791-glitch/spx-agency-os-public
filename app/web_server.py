@@ -5,6 +5,7 @@ GET  /api/last_run -> last run log JSON.
 Everything else serves static files from /tmp/sc.
 """
 import json, os, subprocess, sys, threading, time
+import hmac, secrets, urllib.parse
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 AGENCY_APP = os.environ.get("AGENCY_APP", os.path.expanduser("~/agency_deploy/app"))
@@ -17,6 +18,14 @@ SCHEDULES = os.path.join(AGENCY_APP, "flow", "schedules.json")
 MIN_EVERY = 30
 TMP_FLOW = "/tmp/flow_api_request.json"
 MAX_BODY = 256 * 1024
+
+# Sonic intake (owner's Android app): queues spoken task text as DRAFTS for owner review.
+# Intake only: nothing here executes, sends or approves anything. Drafts are pulled into the
+# private sandbox store by bridge/sonic_pull.py and wait for the owner as status "draft".
+SONIC_KEY = os.environ.get("SONIC_INTAKE_KEY", "")
+SONIC_QUEUE = os.path.join(os.environ.get("AGENCY_DATA", "/data"), "sonic_queue.jsonl")
+SONIC_RL = {}
+SONIC_RL_LOCK = threading.Lock()
 
 def load_schedules():
     if not os.path.exists(SCHEDULES):
@@ -108,9 +117,116 @@ class Handler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _sonic_ok(self):
+        if not SONIC_KEY:
+            self._json({"error": "intake not configured"}, 503)
+            return False
+        auth = self.headers.get("Authorization", "")
+        tok = auth[7:] if auth.startswith("Bearer ") else ""
+        if not tok or not hmac.compare_digest(tok, SONIC_KEY):
+            self._json({"error": "unauthorized"}, 401)
+            return False
+        return True
+
+    def _sonic_limited(self, bucket, cap):
+        now = time.time()
+        with SONIC_RL_LOCK:
+            w = [t for t in SONIC_RL.get(bucket, []) if now - t < 60]
+            if len(w) >= cap:
+                SONIC_RL[bucket] = w
+                return True
+            w.append(now)
+            SONIC_RL[bucket] = w
+        return False
+
+    def _sonic_queue_read(self):
+        items = []
+        if os.path.exists(SONIC_QUEUE):
+            try:
+                with open(SONIC_QUEUE) as fh:
+                    for ln in fh:
+                        try:
+                            items.append(json.loads(ln))
+                        except Exception:
+                            pass
+            except Exception:
+                pass
+        return items
+
+    def _sonic(self, path):
+        if not self._sonic_ok():
+            return
+        client = self.client_address[0] if self.client_address else "unknown"
+        if path == "/api/sonic/task":
+            if self._sonic_limited("task:" + client, 10) or self._sonic_limited("task:*", 30):
+                self._json({"error": "rate limited, retry in a minute"}, 429)
+                return
+            try:
+                length = int(self.headers.get("Content-Length") or 0)
+            except ValueError:
+                length = 0
+            if length <= 0 or length > 8192:
+                self._json({"error": "bad body size"}, 400)
+                return
+            try:
+                body = json.loads(self.rfile.read(length))
+            except Exception:
+                self._json({"error": "invalid JSON"}, 400)
+                return
+            task = str(body.get("task") or "").strip()
+            if not task or len(task) > 1000:
+                self._json({"error": "need task text (1-1000 chars)"}, 400)
+                return
+            item = {
+                "id": "sonic-%d-%s" % (int(time.time() * 1000), secrets.token_hex(3)),
+                "source": str(body.get("source") or "sonic")[:20],
+                "lang": str(body.get("lang") or "hi")[:8],
+                "task": task,
+                "ts": str(body.get("ts") or "")[:40],
+                "queued_at": time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime()),
+            }
+            try:
+                os.makedirs(os.path.dirname(SONIC_QUEUE), exist_ok=True)
+                with open(SONIC_QUEUE, "a") as fh:
+                    fh.write(json.dumps(item, ensure_ascii=False) + "\n")
+                    fh.flush()
+                    os.fsync(fh.fileno())
+            except Exception:
+                self._json({"error": "queue write failed"}, 500)
+                return
+            try:
+                items = self._sonic_queue_read()
+                if len(items) > 500:
+                    tmp = SONIC_QUEUE + ".tmp"
+                    with open(tmp, "w") as fh:
+                        for it in items[-500:]:
+                            fh.write(json.dumps(it, ensure_ascii=False) + "\n")
+                    os.replace(tmp, SONIC_QUEUE)
+            except Exception:
+                pass
+            self._json({"status": "queued", "id": item["id"]})
+            return
+        # /api/sonic/drain: returns items after the caller's cursor; the caller stores its own
+        # cursor, so a crash between drain and local insert never loses an item.
+        if self._sonic_limited("drain:" + client, 60):
+            self._json({"error": "rate limited, retry in a minute"}, 429)
+            return
+        after = ""
+        try:
+            after = dict(urllib.parse.parse_qsl(urllib.parse.urlparse(self.path).query)).get("after", "")
+        except Exception:
+            after = ""
+        items = self._sonic_queue_read()
+        if after:
+            items = [it for it in items if str(it.get("id", "")) > after]
+        self._json({"items": items[-200:]})
+
     def do_GET(self):
         if self.path.split("?")[0] == "/health":
             return self._health()
+        if self.path.split("?")[0].startswith("/api/sonic"):
+            self._json({"error": "not found"}, 404)
+            return
         if self.path.split("?")[0] == "/api/schedules":
             self._json({"schedules": load_schedules()})
             return
@@ -142,6 +258,8 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_POST(self):
         path = self.path.split("?")[0]
+        if path in ("/api/sonic/task", "/api/sonic/drain"):
+            return self._sonic(path)
         if path in ("/api/schedule", "/api/schedule/delete"):
             try:
                 length = int(self.headers.get("Content-Length") or 0)
