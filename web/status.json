@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06 05:53:42 IST",
+ "generated_at": "2026-12-10 21:31:45 IST",
  "scope": "aggregate only; task text, approvals and logs stay private",
  "counts": {
   "tasks_total": 30,
@@ -29,7 +29,7 @@
   {
    "name": "Hermes (Oregon)",
    "role": "CEO brain service",
-   "state": "online"
+   "state": "offline"
   }
  ]
 }
